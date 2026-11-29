@@ -1,0 +1,464 @@
+"""
+Self-paced lessons: a day's class, as screens a student clicks through alone.
+
+For a day the teacher is out, and for a student catching up on a missed
+lesson. One YAML file per lesson in modules/ (see modules/README.md for the
+format). A lesson is sections in order -- new words, the grammar, the
+story, the exit ticket -- and each section is screens: a page to read, or a
+check for understanding.
+
+  page      text (a little markdown), optional audio and image
+  check     choice | type | tap | written
+  words     generated from vocab.yaml: the week's new words, five at a time,
+            each then checked (Latin -> English, and English -> Latin as the
+            "new one" after a miss)
+  story     a Reader passage: the student reads it in the Reader and answers
+            its questions there; the section is done when every question is
+
+A miss on a check outside the exit ticket shows the right answer and a
+one-line reason, then a new question of the same kind (the check's `again`,
+or the same question with its choices reshuffled) before the student moves
+on. The exit ticket gives no help: answers are saved and scored, and its
+written question goes to the teacher.
+
+"Show my progress" is a page a student can open at any point: each section
+done or not, how the checks went, the exit ticket, and a short code, for a
+screenshot emailed to the teacher. The code is worked out from the student,
+the lesson and the results, so a doctored screenshot shows the wrong code;
+the teacher's page shows the right one.
+
+What a student did lives in two places: every answer is an event (context
+"module", left out of homework and every class figure), and the run itself
+-- where they are, what they answered -- is the setting
+"module_run:<student>:<lesson>".
+"""
+
+import hashlib
+import hmac
+import html
+import json
+import os
+import random
+import re
+import time
+
+import yaml
+
+import answercheck
+import lessons
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+FOLDER = os.path.join(ROOT, "modules")
+CONTEXT = "module"
+WORDS_PER_PAGE = 5
+
+SECTION_KINDS = ("vocab", "learn", "reading", "exit")
+SECTION_NAMES = {"vocab": "New words", "learn": "Learn", "reading": "Read", "exit": "Exit ticket"}
+CHECK_TYPES = ("choice", "type", "tap", "written")
+
+
+# --------------------------------------------------------------------------
+# Markdown, the little that slides need
+# --------------------------------------------------------------------------
+
+def md(text):
+    """Paragraphs, "- " lists, "| a | b |" tables, "## " headings, with
+    **bold** and *Latin*. Everything else is escaped."""
+    out = []
+    blocks = re.split(r"\n\s*\n", str(text or "").strip())
+    for block in blocks:
+        lines = [l.rstrip() for l in block.strip().split("\n") if l.strip()]
+        if not lines:
+            continue
+        if all(l.lstrip().startswith("- ") for l in lines):
+            out.append("<ul>%s</ul>" % "".join("<li>%s</li>" % lessons.inline(l.lstrip()[2:]) for l in lines))
+        elif all(l.lstrip().startswith("|") for l in lines):
+            rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in lines
+                    if not re.match(r"^\|?\s*:?-{2,}", l.strip())]
+            head, body = rows[0], rows[1:]
+            out.append('<table class="mod-table"><tr>%s</tr>%s</table>' % (
+                "".join("<th>%s</th>" % lessons.inline(c) for c in head),
+                "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % lessons.inline(c) for c in r) for r in body)))
+        elif lines[0].startswith("## ") and len(lines) == 1:
+            out.append("<h3>%s</h3>" % lessons.inline(lines[0][3:]))
+        else:
+            out.append("<p>%s</p>" % "<br>".join(lessons.inline(l) for l in lines))
+    return "".join(out)
+
+
+def inline(text):
+    return lessons.inline(str(text or ""))
+
+
+# --------------------------------------------------------------------------
+# Loading a lesson
+# --------------------------------------------------------------------------
+
+def _check(raw, sid, n, where):
+    """A check, normalized: {id, kind: check, type, ask, show, options,
+    answer, explain, again}."""
+    t = raw.get("check")
+    if t not in CHECK_TYPES:
+        raise ValueError("%s: check must be one of %s" % (where, ", ".join(CHECK_TYPES)))
+    c = {"id": "%s-%d" % (sid, n), "kind": "check", "type": t, "ask": raw.get("ask") or "",
+         "show": raw.get("show") or raw.get("latin") or "", "latin": bool(raw.get("latin")),
+         "explain": raw.get("explain") or "", "audio": raw.get("audio") or raw.get("latin") or ""}
+    if t == "choice":
+        opts = [str(o) for o in raw.get("options") or []]
+        ans = raw.get("answer")
+        if isinstance(ans, int) and 0 <= ans < len(opts):
+            ans = opts[ans]
+        if str(ans) not in opts:
+            raise ValueError("%s: the answer %r isn't one of the options" % (where, ans))
+        c["options"], c["answer"] = opts, [str(ans)]
+    elif t == "type":
+        ans = raw.get("answer")
+        c["answer"] = [str(a) for a in (ans if isinstance(ans, list) else [ans])] if ans else []
+        if not c["answer"]:
+            raise ValueError("%s: a typed check needs an answer" % where)
+    elif t == "tap":
+        words = (raw.get("latin") or raw.get("show") or "").split()
+        if not words:
+            raise ValueError("%s: a tap check needs the sentence in latin:" % where)
+        want = raw.get("answer")
+        want = want if isinstance(want, list) else [want]
+        idx = [i for i, w in enumerate(words) if _bare(w) in {_bare(a) for a in want}]
+        if not idx:
+            raise ValueError("%s: none of %r is in the sentence" % (where, want))
+        c["words"], c["answer"] = words, [str(i) for i in idx]
+        c["show"] = ""
+    else:                                                # written: read by the teacher
+        c["answer"] = []
+        c["model"] = raw.get("model") or ""
+    if raw.get("again"):
+        again = dict(raw["again"])
+        again.setdefault("check", t)
+        c["again"] = _check(again, sid, n, where + " (again)")
+        c["again"]["id"] = c["id"] + "-again"
+    return c
+
+
+def _bare(word):
+    return answercheck.strip_macrons(re.sub(r"[^\wĀ-ſ]", "", word)).lower()
+
+
+def _vocab_screens(sid, words, all_words):
+    """Five words to a page, then a check on each. The "new one" after a miss
+    is the same word the other way round."""
+    out = []
+    pool = [w for w in all_words if w.get("en")]
+    for start in range(0, len(words), WORDS_PER_PAGE):
+        chunk = words[start:start + WORDS_PER_PAGE]
+        out.append({"id": "%s-w%d" % (sid, start), "kind": "words",
+                    "words": [{"latin": w["latin"], "entry": w.get("entry") or w["latin"],
+                               "en": ", ".join(w["en"][:3])} for w in chunk]})
+        for k, w in enumerate(chunk):
+            rnd = random.Random("%s|%s" % (sid, w["latin"]))
+            others = [o for o in pool if o["en"][0] != w["en"][0] and o["latin"] != w["latin"]]
+            same_week = [o for o in others if o.get("week") == w.get("week")]
+            picks = rnd.sample(same_week, 2) if len(same_week) >= 2 else rnd.sample(others, 2)
+            entry = w.get("entry") or w["latin"]
+            check = {"id": "%s-v%d" % (sid, start + k), "kind": "check", "type": "choice",
+                     "ask": "What does it mean?", "show": "*%s*" % entry, "latin": True,
+                     "options": [w["en"][0]] + [p["en"][0] for p in picks], "answer": [w["en"][0]],
+                     "explain": "*%s* means **%s**." % (entry, ", ".join(w["en"][:3])), "audio": w["latin"],
+                     "word": w["latin"]}
+            check["again"] = {"id": check["id"] + "-again", "kind": "check", "type": "choice",
+                              "ask": "Which Latin word means “%s”?" % w["en"][0], "show": "", "latin": False,
+                              "options": [entry] + [p.get("entry") or p["latin"] for p in picks],
+                              "answer": [entry], "explain": "“%s” is *%s*." % (w["en"][0], entry),
+                              "audio": w["latin"], "word": w["latin"]}
+            out.append(check)
+    return out
+
+
+def build(raw, words_by_week=None, all_words=()):
+    """A lesson file -> {slug, title, date, sections: [{id, kind, title,
+    why, screens}], screens: [every screen in order]}."""
+    words_by_week = words_by_week or {}
+    m = {"slug": str(raw["slug"]), "title": raw.get("title") or raw["slug"],
+         "date": str(raw.get("date") or ""), "week": str(raw.get("week") or ""),
+         "intro": raw.get("intro") or "", "source": raw.get("source") or "", "sections": []}
+    for si, sraw in enumerate(raw.get("sections") or []):
+        kind = sraw.get("kind") or "learn"
+        if kind not in SECTION_KINDS:
+            raise ValueError("section %d: kind must be one of %s" % (si + 1, ", ".join(SECTION_KINDS)))
+        sid = "s%d" % (si + 1)
+        sec = {"id": sid, "kind": kind, "title": sraw.get("title") or SECTION_NAMES[kind],
+               "why": sraw.get("why") or "", "stories": [], "screens": []}
+        if kind == "vocab":
+            spec = sraw.get("words")
+            if isinstance(spec, str):                   # a week key: every word that week
+                chosen = list(words_by_week.get(spec, []))
+            else:
+                by_latin = {w["latin"]: w for w in all_words}
+                chosen = [by_latin[x] for x in spec or [] if x in by_latin]
+                missing = [x for x in spec or [] if x not in by_latin]
+                if missing:
+                    raise ValueError("%s: not in vocab.yaml: %s" % (sid, ", ".join(missing)))
+            if not chosen:
+                raise ValueError("%s: no words found for %r" % (sid, spec))
+            sec["screens"] += _vocab_screens(sid, chosen, all_words)
+        n = 0
+        for scr in sraw.get("screens") or []:
+            n += 1
+            where = "%s screen %d" % (sid, n)
+            if "page" in scr:
+                sec["screens"].append({"id": "%s-%d" % (sid, n), "kind": "page", "text": scr["page"],
+                                       "audio": scr.get("audio") or "", "image": scr.get("image") or ""})
+            elif "check" in scr:
+                c = _check(scr, sid, n, where)
+                if kind == "exit":
+                    c.pop("again", None)
+                sec["screens"].append(c)
+            else:
+                raise ValueError("%s: a screen is a page: or a check:" % where)
+        if kind == "reading":
+            for slug in sraw.get("stories") or []:
+                sec["stories"].append(slug)
+                sec["screens"].append({"id": "%s-story-%s" % (sid, slug), "kind": "story", "story": slug})
+        if not sec["screens"]:
+            raise ValueError("%s has no screens" % sid)
+        m["sections"].append(sec)
+    m["screens"] = [dict(s, section=sec["id"]) for sec in m["sections"] for s in sec["screens"]]
+    m["by_id"] = {s["id"]: s for s in m["screens"]}
+    for s in m["screens"]:
+        if s.get("again"):
+            m["by_id"][s["again"]["id"]] = dict(s["again"], section=s["section"])
+    return m
+
+
+def load_all(words, folder=FOLDER):
+    """{slug: lesson} for every modules/*.yaml; a file with a problem is
+    reported in problems, not loaded."""
+    by_week = {}
+    for w in words:
+        by_week.setdefault(w.get("week"), []).append(w)
+    out, problems = {}, {}
+    if not os.path.isdir(folder):
+        return out, problems
+    for name in sorted(os.listdir(folder)):
+        if not name.endswith(".yaml"):
+            continue
+        try:
+            with open(os.path.join(folder, name), encoding="utf-8") as f:
+                raw = yaml.safe_load(f)
+            m = build(raw, by_week, words)
+            out[m["slug"]] = m
+        except Exception as exc:                        # noqa: BLE001
+            problems[name] = str(exc)
+    return out, problems
+
+
+# --------------------------------------------------------------------------
+# A student's run
+# --------------------------------------------------------------------------
+
+def run_key(student, slug):
+    return "module_run:%s:%s" % (student, slug)
+
+
+def new_run():
+    return {"v": 1, "pos": 0, "reached": 0, "pending": None, "answers": {}, "written": {},
+            "started": time.time(), "finished": None}
+
+
+def options_for(check, student, stage="screen"):
+    """A check's choices in an order fixed per student (and a different order
+    when the same question comes back after a miss)."""
+    opts = list(check.get("options") or [])
+    random.Random("%s|%s|%s" % (student, check["id"], stage)).shuffle(opts)
+    return opts
+
+
+def current(m, run):
+    """(screen, stage) to show: stage is "screen", "explain" (after a miss),
+    "again" (the new question), or "end"."""
+    p = run.get("pending")
+    if p:
+        c = m["by_id"][p["check"]]
+        return c, p["stage"]
+    if run["pos"] >= len(m["screens"]):
+        return None, "end"
+    return m["screens"][run["pos"]], "screen"
+
+
+def judge(check, value):
+    t = check["type"]
+    if t in ("choice", "tap"):
+        return "right" if str(value) in check["answer"] else "wrong"
+    if t == "type":
+        return answercheck.check(value or "", check["answer"])
+    return "right" if (value or "").strip() else "blank"     # written: anything they write
+
+
+def answer(m, run, value, exit_section=False):
+    """Apply an answer (or "next") to the run. Returns (run, outcome) with
+    outcome {"result", "check", "event"}."""
+    scr, stage = current(m, run)
+    if scr is None:
+        return run, {"result": "next", "event": None}
+    if stage == "explain":                              # read the explanation, then...
+        p = run["pending"]
+        if p.get("then") == "again":
+            # the check's own "new one", or the same question with its choices in a new order
+            run["pending"] = {"stage": "again", "check": scr["again"]["id"] if scr.get("again") else scr["id"],
+                              "base": p["base"]}
+        else:
+            run["pending"] = None
+            _advance(m, run)
+        return run, {"result": "next", "event": None}
+    if scr["kind"] != "check":
+        _advance(m, run)
+        return run, {"result": "next", "event": None}
+    res = judge(scr, value)
+    if res in ("close", "blank"):
+        return run, {"result": res, "event": None}
+    right = res == "right"
+    in_exit = m_section(m, scr["section"])["kind"] == "exit"
+    event = {"check": scr["id"], "right": right, "type": scr["type"], "given": str(value)[:1000],
+             "stage": stage, "section": scr["section"]}
+    if stage == "again":
+        rec = run["answers"].setdefault(run["pending"]["base"], {})
+        rec["again"] = right
+        if right:
+            run["pending"] = None
+            _advance(m, run)
+        else:
+            run["pending"] = {"stage": "explain", "check": scr["id"], "then": "next", "base": run["pending"]["base"]}
+        return run, {"result": res, "event": event}
+    # a first answer
+    if scr["type"] == "written":
+        run["written"][scr["id"]] = str(value)[:2000]
+    run["answers"][scr["id"]] = {"first": right, "given": str(value)[:200]}
+    if right or in_exit:
+        _advance(m, run)
+    else:
+        run["pending"] = {"stage": "explain", "check": scr["id"], "then": "again", "base": scr["id"]}
+    return run, {"result": res if not in_exit else "saved", "event": event}
+
+
+def _advance(m, run):
+    run["pos"] += 1
+    run["reached"] = max(run.get("reached", 0), run["pos"])
+    if run["pos"] >= len(m["screens"]) and not run.get("finished"):
+        run["finished"] = time.time()
+
+
+def back(m, run):
+    """One screen back, to read a page again. Checks already answered stay
+    answered (going back shows them, it doesn't re-ask)."""
+    if run.get("pending"):
+        return run
+    run["pos"] = max(0, run["pos"] - 1)
+    return run
+
+
+def m_section(m, sid):
+    return next(s for s in m["sections"] if s["id"] == sid)
+
+
+# --------------------------------------------------------------------------
+# Progress: what the student screenshots, and the teacher's page
+# --------------------------------------------------------------------------
+
+def story_results(events, slug, n_questions):
+    """(answered, right first try) for a Reader story, from the reading events."""
+    first = {}
+    prefix = "read:%s:" % slug
+    for e in sorted(events, key=lambda e: e["timestamp"]):
+        if e.get("context") == "reading" and str(e["item_id"]).startswith(prefix):
+            first.setdefault(e["item_id"], e["result"])
+    return len(first), sum(1 for r in first.values() if r == "right"), n_questions
+
+
+def progress(m, run, events, stories):
+    """{sections: [{title, kind, state, right, total, ...}], exit: {...},
+    done, reached_title}. stories: {slug: reading} for question counts."""
+    run = run or new_run()
+    reached = run.get("reached", 0)
+    index = {s["id"]: i for i, s in enumerate(m["screens"])}
+    out = []
+    for sec in m["sections"]:
+        ids = [s["id"] for s in sec["screens"]]
+        first, last = index[ids[0]], index[ids[-1]]
+        if reached > last:
+            state = "done"
+        elif reached >= first:
+            state = "started"
+        else:
+            state = "not started"
+        row = {"id": sec["id"], "title": sec["title"], "kind": sec["kind"], "state": state}
+        checks = [s for s in sec["screens"] if s["kind"] == "check" and s["type"] != "written"]
+        answered = [run["answers"][c["id"]] for c in checks if c["id"] in run["answers"]]
+        row["checks"] = len(checks)
+        row["answered"] = len(answered)
+        row["right"] = sum(1 for a in answered if a.get("first"))
+        if sec["kind"] == "reading":
+            row["stories"] = []
+            for slug in sec["stories"]:
+                r = stories.get(slug) or {}
+                n_q = len(r.get("questions") or [])
+                a, rt, n = story_results(events, slug, n_q)
+                row["stories"].append({"slug": slug, "title": r.get("title", slug), "answered": a, "right": rt,
+                                       "total": n})
+            if state != "not started" and row["stories"] and all(s["answered"] >= s["total"] for s in row["stories"]):
+                row["state"] = "done" if reached > last else state
+        if sec["kind"] == "exit":
+            row["written"] = [{"ask": s["ask"], "text": run["written"].get(s["id"], "")}
+                              for s in sec["screens"] if s["kind"] == "check" and s["type"] == "written"]
+        out.append(row)
+    here = None
+    if run["pos"] < len(m["screens"]):
+        here = m_section(m, m["screens"][run["pos"]]["section"])["title"]
+    exit_rows = [r for r in out if r["kind"] == "exit"]
+    return {"sections": out, "done": bool(run.get("finished")), "here": here,
+            "exit": exit_rows[-1] if exit_rows else None,
+            "started": run.get("started"), "finished": run.get("finished"),
+            "screens": len(m["screens"]), "reached": min(reached, len(m["screens"]))}
+
+
+def summary_line(pr):
+    """One line that the code is worked out from: what the screenshot claims."""
+    bits = []
+    for s in pr["sections"]:
+        bits.append("%s:%s:%d/%d" % (s["id"], s["state"], s["right"], s["checks"]))
+        for st in s.get("stories") or []:
+            bits.append("%s:%d/%d" % (st["slug"], st["right"], st["total"]))
+        for w in s.get("written") or []:
+            bits.append("w:%d" % len(w["text"].strip()))
+    return "|".join(bits)
+
+
+def code(secret, student, slug, pr):
+    """Six characters from the student, the lesson and their results."""
+    msg = ("%s|%s|%s" % (student, slug, summary_line(pr))).encode("utf-8")
+    key = secret if isinstance(secret, bytes) else str(secret).encode("utf-8")
+    d = hmac.new(key, msg, hashlib.sha256).hexdigest().upper()
+    alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"            # no 0/O or 1/I to misread
+    n = int(d[:12], 16)
+    out = ""
+    for _ in range(6):
+        n, r = divmod(n, len(alphabet))
+        out += alphabet[r]
+    return out
+
+
+def problems(m, stories):
+    """What a teacher needs fixing before publishing, in plain words."""
+    out = []
+    for sec in m["sections"]:
+        for slug in sec["stories"]:
+            if slug not in stories:
+                out.append("%s: there is no Reader story %r" % (sec["title"], slug))
+    if not any(s["kind"] == "exit" for s in m["sections"]):
+        out.append("There is no exit ticket section.")
+    return out
+
+
+def escape(text):
+    return html.escape(str(text or ""))
+
+
+def dumps(run):
+    return json.dumps(run, ensure_ascii=False)

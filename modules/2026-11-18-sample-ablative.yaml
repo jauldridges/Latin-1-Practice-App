@@ -1,0 +1,128 @@
+# A self-paced lesson. See modules/README.md for the format.
+#
+# SAMPLE, made from Week 13 (already taught) so the format can be tried before
+# a real day's packet and slides go in. Not published until the teacher
+# publishes it.
+
+slug: sample-ablative
+title: "Sample: the ablative, with and without a preposition"
+date: 2026-11-18
+week: 2026-11-16
+source: "Sample built from the Week 13 class packet and story packet"
+intro: >
+  Today you learn eight prepositions, how the ablative shows a tool or a
+  companion, and you read the story of Actium. Then an exit ticket.
+
+sections:
+  - kind: vocab
+    title: New words
+    why: "You'll need these prepositions for the grammar and the story."
+    words: [cum, sine, ab, ex, dē, "in (+ abl.)", sub, prō]
+
+  - kind: learn
+    title: The ablative case
+    why: "The ablative is how Latin says with, by, from, in and on."
+    screens:
+      - page: |
+          ## The ablative case
+
+          The ablative is the case of **how, with whom, where from, and where**. You'll see it after many
+          prepositions, and sometimes with no preposition at all.
+
+          | | One | More than one |
+          |---|---|---|
+          | 1st declension | *-ā* | *-īs* |
+          | 2nd declension | *-ō* | *-īs* |
+          | 3rd declension | *-e* | *-ibus* |
+
+          *in silvā* in the forest · *cum amīcīs* with friends · *ē castrīs* out of the camp
+
+      - check: choice
+        ask: "Which word is in the ablative?"
+        latin: "Puella cum amīcā ambulat."
+        options: ["amīcā", "Puella", "ambulat"]
+        answer: "amīcā"
+        explain: "*amīcā* ends in **-ā** and comes after *cum*: ablative."
+        again:
+          ask: "Which word is in the ablative?"
+          latin: "Nauta cum fēminīs pugnat."
+          options: ["fēminīs", "Nauta", "pugnat"]
+          answer: "fēminīs"
+          explain: "*fēminīs* ends in **-īs** after *cum*: ablative plural."
+
+      - page: |
+          ## A tool, or a companion?
+
+          **With a tool: no preposition.** The ablative alone says *what you use*. This is the
+          **ablative of means**.
+
+          - *Octāvius gladiīs pugnat.* Octavius fights **with swords**.
+
+          **With a person: cum.** *cum* + ablative says *who is with you*. This is the
+          **ablative of accompaniment**.
+
+          - *Antōnius cum Cleopātrā fugit.* Antony flees **with Cleopatra**.
+
+          Ask: is it a thing you use, or someone who comes along?
+
+      - check: choice
+        ask: "What does *gladiīs* tell you?"
+        latin: "Octāvius gladiīs pugnat."
+        options: ["the tool he uses: means", "who is with him: accompaniment", "where he is: place"]
+        answer: "the tool he uses: means"
+        explain: "*gladiīs* is a thing he uses, with no preposition: the **ablative of means**."
+        again:
+          ask: "What does *cum Cleopātrā* tell you?"
+          latin: "Antōnius cum Cleopātrā fugit."
+          options: ["who is with him: accompaniment", "the tool he uses: means", "where he is: place"]
+          answer: "who is with him: accompaniment"
+          explain: "*cum* + a person is the **ablative of accompaniment**: who comes along."
+
+      - check: tap
+        ask: "Tap the ablative of means."
+        latin: "Poētae fābulīs Antōnium oppugnant."
+        answer: "fābulīs"
+        explain: "*fābulīs* is what the poets use (with stories), with no preposition: **means**."
+        again:
+          ask: "Tap the ablative of means."
+          latin: "Octāvius verbīs pugnat."
+          answer: "verbīs"
+          explain: "*verbīs* is what Octavius uses (with words): **means**."
+
+      - check: type
+        ask: "Type the English for *cum amīcīs*."
+        answer: ["with friends", "with the friends", "with his friends", "with her friends", "with their friends"]
+        explain: "*cum* + ablative: **with friends**."
+        again:
+          ask: "Type the English for *sine amīcīs*."
+          answer: ["without friends", "without the friends", "without his friends", "without their friends"]
+          explain: "*sine* + ablative: **without friends**."
+
+  - kind: reading
+    title: The story
+    why: "The prepositions and the ablative, the way a story uses them."
+    screens:
+      - page: |
+          Now read **The Story of Actium** in the Reader. Tap any word you don't know. Answer every
+          question as you go, then come back here.
+    stories: [actium]
+
+  - kind: exit
+    title: Exit ticket
+    why: "No help on these: they show your teacher what you learned today."
+    screens:
+      - check: choice
+        ask: "What kind of ablative is *cum Antōniō*?"
+        latin: "Cleopātra cum Antōniō fugit."
+        options: ["accompaniment", "means", "place where"]
+        answer: "accompaniment"
+      - check: tap
+        ask: "Tap a word in the ablative of means."
+        latin: "Mīlitēs gladiīs et hastīs pugnant."
+        answer: ["gladiīs", "hastīs"]
+      - check: type
+        ask: "Type the English for the preposition *sine*."
+        answer: ["without"]
+      - check: written
+        ask: "Translate: *Octāvius nōn sōlum gladiīs sed etiam verbīs pugnat.*"
+        model: "Octavius fights not only with swords but also with words."

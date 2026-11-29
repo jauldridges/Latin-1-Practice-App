@@ -1057,3 +1057,62 @@ button.rw .rp { display: inline-block; text-decoration: none; }
    above would otherwise show it). Vocabulary and DI recording pages. */
 .recbtns [hidden] { display: none; }
 .di-recs .recword { line-height: 1.4; }
+
+/* ---- Self-paced lessons (modules.py) -------------------------------------- */
+.mod-head { margin: 4px 0 10px; }
+.mod-head-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.mod-progress-btn { white-space: nowrap; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: #fff; font-weight: 600; text-decoration: none; color: var(--accent); }
+.mod-sections { display: flex; gap: 4px; margin-top: 8px; }
+.mod-sections .di-seg-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mod-intro { font-size: 17px; line-height: 1.45; }
+.mod-page { font-size: 17px; line-height: 1.5; }
+.mod-page h3 { margin: 6px 0 8px; font-size: 21px; }
+.mod-page ul { padding-left: 22px; }
+.mod-page li { margin: 4px 0; }
+.mod-table { border-collapse: collapse; margin: 8px 0 12px; width: 100%; font-size: 16px; }
+.mod-table th, .mod-table td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; }
+.mod-table th { font-size: 14px; color: var(--muted); font-weight: 600; }
+.mod-img { max-width: 100%; border-radius: 10px; margin: 8px 0 12px; }
+.mod-words { list-style: none; padding: 0; margin: 8px 0 14px; }
+.mod-words li { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+  margin: 0 0 8px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+.mod-word-la { font-size: 20px; font-weight: 600; }
+.mod-word-en { flex-basis: 100%; color: var(--ink); }
+.mod-written { width: 100%; font: inherit; font-size: 17px; padding: 10px; border: 1px solid var(--line);
+  border-radius: 10px; box-sizing: border-box; margin: 6px 0 10px; }
+.mod-again { color: var(--accent); font-weight: 600; margin-bottom: 0; }
+.mod-back { margin-top: 10px; }
+.mod-story-count { font-size: 17px; }
+.mod-email { width: 100%; max-width: 360px; font: inherit; padding: 8px 10px; border: 1px solid var(--line);
+  border-radius: 8px; margin: 4px 0 10px; box-sizing: border-box; }
+.lesson-row h2, .lesson-card h2 { margin: 2px 0 8px; }
+.lesson-row-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.lesson-row-btns .bigbtn, .lesson-row-btns form { flex: 1 1 200px; margin: 0; }
+
+/* The progress page: one screenshot holds all of it. */
+.mod-report { background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 14px 16px; margin: 6px 0 16px; }
+.mod-report h1 { margin: 2px 0; font-size: 22px; }
+.mod-report-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.mod-report-id { text-align: right; }
+.mod-report-id strong { font-size: 24px; letter-spacing: .04em; }
+.mod-report-status { font-size: 17px; margin: 10px 0; padding: 8px 10px; border-radius: 8px; background: #f3efe8; }
+.mod-report-status.done { background: #e3f1e8; color: var(--solid); font-weight: 700; }
+.mod-report-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.mod-report-table th, .mod-report-table td { border-top: 1px solid var(--line); padding: 7px 6px; text-align: left; vertical-align: top; }
+.mod-report-table th { width: 32%; }
+.mod-st { white-space: nowrap; font-weight: 600; }
+.mod-st-done { color: var(--solid); }
+.mod-st-started { color: var(--shaky); }
+.mod-st-not-started { color: var(--muted); }
+.mod-written-text { white-space: pre-wrap; background: #f8f6f2; border-radius: 6px; padding: 6px 8px; margin-top: 2px; }
+.mod-report-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 10px;
+  font-size: 14px; color: var(--muted); }
+.mod-code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 18px; color: var(--ink); letter-spacing: .08em; }
+.mod-howto ol { padding-left: 22px; line-height: 1.5; }
+.mod-howto li { margin-bottom: 6px; }
+kbd { border: 1px solid #bbb; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font: inherit; font-size: .92em; background: #fafafa; }
+.mod-read li { margin-bottom: 8px; }
+.mod-read-again { margin-left: 14px; border-left: 2px solid var(--line); padding-left: 8px; }
+.mod-class td, .mod-class th { vertical-align: top; }
+.table-scroll { overflow-x: auto; }

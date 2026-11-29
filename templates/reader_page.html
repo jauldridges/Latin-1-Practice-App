@@ -9,6 +9,9 @@
   <a href="{{ url_for('teacher_reader') }}">Reader settings</a></div>
 {% endif %}
 
+{% if back_lesson %}
+<p><a class="bigbtn secondary" href="{{ url_for('lesson_screen', slug=back_lesson) }}">← Back to your lesson</a></p>
+{% endif %}
 <div class="reader-head">
   <h1 class="latin">{{ r.title }}</h1>
   <button type="button" class="minibtn reader-size" id="readersize" aria-pressed="false"

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}{{ m.title }} — Latin I{% endblock %}
+{% block subtitle %}lessons{% endblock %}
+{% block wrapclass %}wrap-wide{% endblock %}
+{% block content %}
+<p class="small"><a href="{{ url_for('teacher_modules') }}">← Self-paced lessons</a></p>
+<h1>{{ m.title }}</h1>
+<p class="small muted">{% if m.date %}Class of {{ m.date | longday }} · {% endif %}{% if published %}Published{% else %}<strong>Not published</strong>{% endif %}
+  {% if m.source %} · {{ m.source }}{% endif %}</p>
+{% if problems %}<div class="flags small"><ul>{% for p in problems %}<li>{{ p }}</li>{% endfor %}</ul></div>{% endif %}
+
+<h2>The class</h2>
+<p class="small muted">The same results students see on their progress page. A screenshot's code should match
+  the code here; if a student kept going after the screenshot, theirs will be older and different.</p>
+<div class="table-scroll">
+<table class="progress mod-class">
+  <tr><th>Student</th><th>Status</th>
+    {% for s in m.sections %}<th>{{ s.title }}</th>{% endfor %}
+    <th>Code</th></tr>
+  {% for r in rows %}{% set pr = r.pr %}
+  <tr>
+    <td><span class="sid">{{ r.student_id }}</span></td>
+    {% if not pr %}<td class="muted" colspan="{{ m.sections | length + 2 }}">not started</td>
+    {% else %}
+    <td>{% if pr.done %}✓ finished<div class="small muted">{{ pr.finished | daytime }}</div>{% else %}{{ pr.reached }} of {{ pr.screens }} screens{% endif %}</td>
+    {% for s in pr.sections %}
+    <td class="small">
+      <span class="mod-st mod-st-{{ s.state | replace(' ', '-') }}">{{ {'done': '✓', 'started': '◐', 'not started': '○'}[s.state] }}</span>
+      {% if s.kind == 'reading' %}{% for st in s.stories %}{{ st.right }}/{{ st.total }}{% endfor %}
+      {% elif s.checks %}{{ s.right }}/{{ s.checks }}{% endif %}
+      {% for w in s.written or [] %}{% if w.text %}<div class="mod-written-text small">{{ w.text }}</div>{% endif %}{% endfor %}
+    </td>
+    {% endfor %}
+    <td><strong class="mod-code">{{ pr.code }}</strong></td>
+    {% endif %}
+  </tr>
+  {% endfor %}
+</table>
+</div>
+<p class="small muted">Numbers are right on the first try, out of the section's checks (story: questions right
+  the first time).</p>
+
+<h2>Every screen</h2>
+{% for sec in m.sections %}
+<h3>{{ loop.index }}. {{ sec.title }} <span class="small muted">({{ sec.kind }})</span></h3>
+{% if sec.why %}<p class="small muted">Box on its first screen: {{ sec.why }}</p>{% endif %}
+<ol class="mod-read">
+  {% for s in sec.screens %}
+  <li>
+    {% if s.kind == 'page' %}<div class="mod-page small">{{ mod_md(s.text) }}</div>
+    {% elif s.kind == 'words' %}<div class="small">Words: {% for w in s.words %}<em class="la">{{ w.entry }}</em> {{ w.en }}{{ ' · ' if not loop.last }}{% endfor %}</div>
+    {% elif s.kind == 'story' %}<div class="small">Story in the Reader: <a href="{{ url_for('reader_page', slug=s.story) }}"><em class="la">{{ (stories.get(s.story) or {}).get('title', s.story) }}</em></a> (every question answered to move on)</div>
+    {% else %}
+      {% for c in [s] + ([s.again] if s.again else []) %}
+      <div class="small {{ 'mod-read-again' if not loop.first }}">{% if not loop.first %}<span class="muted">New one after a miss:</span> {% endif %}<span class="muted">{{ c.type }}:</span> {{ mod_md(c.ask) | striptags }}
+        {% if c.type == 'tap' %}<em class="la">{% for w in c.words %}{% if (loop.index0 | string) in c.answer %}<strong>{{ w }}</strong>{% else %}{{ w }}{% endif %} {% endfor %}</em>
+        {% elif c.show %}<em class="la">{{ mod_md(c.show) | striptags }}</em>{% endif %}
+        {% if c.type == 'choice' %}→ {% for o in c.options %}{% if o in c.answer %}<strong>{{ mod_md(o) | striptags }}</strong>{% else %}<span class="muted">{{ mod_md(o) | striptags }}</span>{% endif %}{{ ' · ' if not loop.last }}{% endfor %}
+        {% elif c.type == 'type' %}→ <strong>{{ c.answer | join(' / ') }}</strong>
+        {% elif c.type == 'written' %}→ <span class="muted">written, for you to read</span>{% if c.model %} · model: {{ c.model }}{% endif %}{% endif %}
+        {% if c.explain %}<div class="muted">If missed: {{ mod_md(c.explain) | striptags }}</div>{% endif %}
+      </div>
+      {% endfor %}
+    {% endif %}
+  </li>
+  {% endfor %}
+</ol>
+{% endfor %}
+{% endblock %}

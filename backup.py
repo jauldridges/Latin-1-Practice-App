@@ -164,6 +164,10 @@ def purge_students(conn):
     n = conn.execute("SELECT COUNT(*) AS n FROM settings WHERE key LIKE 'di_run:%'").fetchone()["n"]
     conn.execute("DELETE FROM settings WHERE key LIKE 'di_run:%'")
     removed["di_runs"] = n
+    # A self-paced lesson under way ("module_run:<id>:<lesson>").
+    n = conn.execute("SELECT COUNT(*) AS n FROM settings WHERE key LIKE 'module_run:%'").fetchone()["n"]
+    conn.execute("DELETE FROM settings WHERE key LIKE 'module_run:%'")
+    removed["lesson_runs"] = n
     conn.commit()
     conn.reclaim_space(STUDENT_TABLES)
     return removed

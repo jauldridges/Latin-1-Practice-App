@@ -41,6 +41,7 @@ import practice
 import quiz as quizlib
 import goals
 import di_run
+import modules
 import magister
 import nle
 import schooltime  # noqa: F401  -- the school's clock, set before anything reads it
@@ -142,7 +143,7 @@ def _close_db(exc):
 OPEN_PREFIXES = ("/static", "/login", "/logout", "/signin", "/signout",
                  "/favicon", "/healthz")
 TEACHER_PREFIXES = ("/review", "/teaching", "/teacher", "/quiz")
-STUDENT_PREFIXES = ("/drill", "/practice", "/q/", "/due/", "/homework", "/nle", "/di")
+STUDENT_PREFIXES = ("/drill", "/practice", "/q/", "/due/", "/homework", "/nle", "/di", "/lessons")
 AUDIO_PREFIX = "/audio/"
 # A signed-in student or the teacher: recordings, and Reader passages, which
 # the teacher opens to preview and to project in class.
@@ -452,6 +453,18 @@ def longday(day):
     return dates.day(day)
 
 
+@app.template_filter("daytime")
+def daytime(ts):
+    """"Monday November 30, 10:42 am"."""
+    return dates.day_time(ts) if ts else ""
+
+
+@app.template_global()
+def mod_md(text):
+    """A lesson page's text: paragraphs, lists, tables, **bold**, *Latin*."""
+    return Markup(modules.md(text))
+
+
 @app.template_filter("when")
 def when(ts):
     """A timestamp as a teacher reads it: "2h ago", "yesterday", a date.
@@ -613,6 +626,11 @@ def index():
         ctx["spacing"] = goals.spacing_flag(events)
         ctx["idle_days"] = goals.days_since_practice(events)
         ctx["upcoming"] = upcoming_assessments(db)
+        shown = visible_modules(db)
+        if shown:
+            run = _module_run(db, student, shown[0]["slug"])
+            if not (run and run.get("finished")):
+                ctx["lesson_card"] = {"m": shown[0], "started": bool(run)}
         ctx["due"] = due_today(db, student, events)
         # A different approved line each time the home screen opens.
         session["mg"] = session.get("mg", -1) + 1
@@ -1159,7 +1177,8 @@ def published_readings(db):
 
 def _reading_or_404(db, slug):
     r = _READINGS.get(slug)
-    if r is None or (slug not in published_readings(db) and not teacher_view()):
+    if r is None or (slug not in published_readings(db) and slug not in lesson_stories(db)
+                     and not teacher_view()):
         abort(404)
     return r
 
@@ -1238,7 +1257,9 @@ def reader_page(slug):
         # keep every other choice the student had made
         for q in r.get("questions") or []:
             picked.setdefault(q["id"], request.form.get(q["id"], ""))
-    return render_template("reader_page.html", r=r, results=results, picked=picked,
+    back = request.args.get("lesson") or request.form.get("lesson")
+    back = back if back in _MODULES else None
+    return render_template("reader_page.html", r=r, results=results, picked=picked, back_lesson=back,
                            question_item=_question_item,
                            para_questions=readings.questions_by_paragraph(r),
                            hint_ids=lambda q: readings.hint_targets(r, q),
@@ -2236,6 +2257,17 @@ def approval_queue(db):
                 "n": len(r["sentences"]), "n_q": len(r.get("questions") or []),
                 "preview": url_for("reader_page", slug=slug), "anchor": _queue_anchor("stories", slug)}
                for slug, r in _READINGS.items() if slug not in pub and not readings.problems(r)]
+    pub_m = modules_published(db)
+    lessons_waiting = [{"id": m["slug"], "title": m["title"], "source": m.get("source", ""),
+                        "n": len(m["screens"]), "n_q": sum(1 for s in m["screens"] if s["kind"] == "check"),
+                        "preview": url_for("teacher_module", slug=m["slug"]),
+                        "anchor": _queue_anchor("selfpaced", m["slug"])}
+                       for m in _MODULES.values() if m["slug"] not in pub_m and not modules.problems(m, _READINGS)]
+    if lessons_waiting:
+        out.append({"key": "selfpaced", "title": "Self-paced lessons not published yet",
+                    "blurb": "A lesson reaches students when you publish it: the day you're out, or for "
+                             "students catching up. Approve everything leaves them alone.",
+                    "page": url_for("teacher_modules"), "items": lessons_waiting, "publish": True})
     if stories:
         out.append({"key": "stories", "title": "Reader stories not published yet",
                     "blurb": "A story reaches students when you publish it, so these are published one at a "
@@ -2269,6 +2301,11 @@ def _approve_one(db, kind, iid):
         entry = vocab_hint_entry(db, iid)
         if entry and drill.find_word(_DRILL_WORDS, iid):
             store.approve_teaching(db, vocabhints.approval_key(iid), vocabhints.fingerprint(entry))
+    elif kind == "selfpaced":
+        if iid in _MODULES:
+            pub = modules_published(db)
+            pub.add(iid)
+            store.set_setting(db, "modules_published", sorted(pub))
     elif kind == "stories":
         if iid in _READINGS:
             pub = published_readings(db)
@@ -3845,6 +3882,219 @@ def di_next():
         return redirect(url_for("di_lesson"))
     _di_save(db, student, None)
     return redirect(url_for("di_home"))
+
+
+# ==========================================================================
+# Self-paced lessons (modules.py, modules/*.yaml): a day's class as screens a
+# student clicks through alone -- for a day the teacher is out, and for
+# catching up. Published one at a time. "Show my progress" is the page a
+# student screenshots and emails to the teacher; /teacher/self-paced shows the
+# same thing for the whole class.
+# ==========================================================================
+
+_MODULES, _MODULE_PROBLEMS = modules.load_all(_DRILL_WORDS)
+
+
+def modules_published(db):
+    return set(store.get_setting(db, "modules_published") or [])
+
+
+def visible_modules(db):
+    """Published lessons, newest first; the teacher in student mode sees all."""
+    pub = modules_published(db)
+    shown = [m for m in _MODULES.values() if m["slug"] in pub or student_mode() or teacher_view()]
+    return sorted(shown, key=lambda m: (m["date"], m["slug"]), reverse=True)
+
+
+def lesson_stories(db):
+    pub = modules_published(db)
+    return {slug for m in _MODULES.values() if m["slug"] in pub
+            for sec in m["sections"] for slug in sec["stories"]}
+
+
+def module_email(db):
+    return store.get_setting(db, "module_email") or ""
+
+
+@app.context_processor
+def _lesson_flags():
+    try:
+        return {"lessons_visible": bool(current_student()) and bool(visible_modules(get_db()))}
+    except Exception:                                  # noqa: BLE001  (no database yet)
+        return {"lessons_visible": False}
+
+
+def _module_or_404(slug):
+    m = _MODULES.get(slug)
+    if m is None or m not in visible_modules(get_db()):
+        abort(404)
+    return m
+
+
+def _module_run(db, student, slug):
+    return store.get_setting(db, modules.run_key(student, slug))
+
+
+def _module_progress(db, student, m, run=None, events=None):
+    run = run if run is not None else _module_run(db, student, m["slug"])
+    events = events if events is not None else store.events_for_student(db, student)
+    pr = modules.progress(m, run, events, _READINGS)
+    pr["code"] = modules.code(app.secret_key, student, m["slug"], pr)
+    pr["run"] = run
+    return pr
+
+
+@app.route("/lessons")
+def lessons_index():
+    db = get_db()
+    student = current_student()
+    rows = []
+    for m in visible_modules(db):
+        run = _module_run(db, student, m["slug"])
+        rows.append({"m": m, "run": run, "published": m["slug"] in modules_published(db),
+                     "state": "done" if run and run.get("finished") else ("started" if run else "new")})
+    return render_template("lessons_index.html", rows=rows)
+
+
+@app.route("/lessons/<slug>")
+def lesson_screen(slug):
+    db = get_db()
+    m = _module_or_404(slug)
+    student = current_student()
+    run = _module_run(db, student, slug)
+    if run is None:
+        run = modules.new_run()
+        store.set_setting(db, modules.run_key(student, slug), run)
+    return _lesson_render(db, student, m, run, cheer=session.pop("mod_cheer", False))
+
+
+def _lesson_render(db, student, m, run, notice=None, cheer=False):
+    scr, stage = modules.current(m, run)
+    if scr is None:
+        return redirect(url_for("lesson_progress", slug=m["slug"], end=1))
+    sec = modules.m_section(m, scr["section"])
+    story = None
+    if scr["kind"] == "story":
+        r = _READINGS.get(scr["story"]) or {}
+        a, right, n = modules.story_results(store.events_for_student(db, student), scr["story"],
+                                            len(r.get("questions") or []))
+        story = {"slug": scr["story"], "title": r.get("title", scr["story"]), "answered": a, "right": right,
+                 "total": n}
+    first_of_section = sec["screens"][0]["id"] == scr["id"] and stage == "screen"
+    idx = {s["id"]: i for i, s in enumerate(sec["screens"])}
+    return render_template("lesson_screen.html", m=m, run=run, scr=scr, stage=stage, sec=sec, story=story,
+                           first_of_section=first_of_section, notice=notice, cheer=cheer,
+                           sec_pos=idx.get(scr["id"], idx.get(scr["id"].replace("-again", ""), 0)) + 1,
+                           options=modules.options_for(scr, student, stage) if scr["kind"] == "check" else [],
+                           in_exit=sec["kind"] == "exit", published=m["slug"] in modules_published(db),
+                           answered=run["answers"].get(scr["id"]) if stage == "screen" else None,
+                           frac=min(1.0, run["pos"] / float(max(1, len(m["screens"])))))
+
+
+@app.route("/lessons/<slug>/answer", methods=["POST"])
+def lesson_answer(slug):
+    db = get_db()
+    m = _module_or_404(slug)
+    student = current_student()
+    run = _module_run(db, student, slug) or modules.new_run()
+    scr, stage = modules.current(m, run)
+    # A stale page (the back button, another tab) answers nothing.
+    if scr is None or request.form.get("screen") != scr["id"] or request.form.get("stage") != stage:
+        return redirect(url_for("lesson_screen", slug=slug))
+    value = request.form.get("v", "")
+    if stage == "screen" and scr["kind"] == "check" and scr["id"] in run["answers"]:
+        run["pos"] += 1                                 # came back to an answered check: just move on
+        store.set_setting(db, modules.run_key(student, slug), run)
+        return redirect(url_for("lesson_screen", slug=slug))
+    if scr["kind"] == "story":
+        r = _READINGS.get(scr["story"]) or {}
+        a, _, n = modules.story_results(store.events_for_student(db, student), scr["story"],
+                                        len(r.get("questions") or []))
+        if a < n:
+            return _lesson_render(db, student, m, run, notice="Answer every question in the story first: "
+                                  "%d of %d so far." % (a, n))
+    run, out = modules.answer(m, run, value)
+    ev = out.get("event")
+    if ev:
+        store.record_event(db, student, "mod:%s:%s" % (slug, ev["check"]), None,
+                           json.dumps({"type": ev["type"], "stage": ev["stage"], "given": ev["given"],
+                                       "section": ev["section"]}, ensure_ascii=False),
+                           "written" if ev["type"] == "written" else ("right" if ev["right"] else "wrong"),
+                           latency_ms=request.form.get("latency_ms", type=int), context=modules.CONTEXT,
+                           version="v1")
+    store.set_setting(db, modules.run_key(student, slug), run)
+    if out["result"] == "close":
+        return _lesson_render(db, student, m, run, notice="Close: check your spelling and try again.")
+    if out["result"] == "blank":
+        return _lesson_render(db, student, m, run, notice="Write your answer first.")
+    if out["result"] == "right" and stage in ("screen", "again"):
+        session["mod_cheer"] = True
+    return redirect(url_for("lesson_screen", slug=slug))
+
+
+@app.route("/lessons/<slug>/back", methods=["POST"])
+def lesson_back(slug):
+    db = get_db()
+    m = _module_or_404(slug)
+    student = current_student()
+    run = _module_run(db, student, slug)
+    if run:
+        store.set_setting(db, modules.run_key(student, slug), modules.back(m, run))
+    return redirect(url_for("lesson_screen", slug=slug))
+
+
+@app.route("/lessons/<slug>/progress")
+def lesson_progress(slug):
+    db = get_db()
+    m = _module_or_404(slug)
+    student = current_student()
+    pr = _module_progress(db, student, m)
+    return render_template("lesson_progress.html", m=m, pr=pr, student=student, email=module_email(db),
+                           now=time.time(), at_end=bool(request.args.get("end")))
+
+
+@app.route("/teacher/self-paced", methods=["GET", "POST"])
+def teacher_modules():
+    db = get_db()
+    if request.method == "POST":
+        if "email" in request.form:
+            store.set_setting(db, "module_email", request.form.get("email", "").strip()[:200])
+        slug = request.form.get("slug")
+        if slug in _MODULES and request.form.get("publish") in ("yes", "no"):
+            pub = modules_published(db)
+            (pub.add if request.form["publish"] == "yes" else pub.discard)(slug)
+            store.set_setting(db, "modules_published", sorted(pub))
+        return redirect(url_for("teacher_modules"))
+    pub = modules_published(db)
+    roster = [r["student_id"] for r in store.roster(db, active_only=True)]
+    rows = []
+    for m in sorted(_MODULES.values(), key=lambda m: (m["date"], m["slug"]), reverse=True):
+        runs = [store.get_setting(db, modules.run_key(sid, m["slug"])) for sid in roster]
+        rows.append({"m": m, "published": m["slug"] in pub, "problems": modules.problems(m, _READINGS),
+                     "started": sum(1 for r in runs if r), "finished": sum(1 for r in runs if r and r.get("finished"))})
+    return render_template("teacher_modules.html", rows=rows, email=module_email(db),
+                           file_problems=_MODULE_PROBLEMS, n_students=len(roster))
+
+
+@app.route("/teacher/self-paced/<slug>")
+def teacher_module(slug):
+    """The class's results for one lesson, then every screen with its answer."""
+    db = get_db()
+    m = _MODULES.get(slug)
+    if m is None:
+        abort(404)
+    roster = [r["student_id"] for r in store.roster(db, active_only=True)]
+    rows = []
+    for sid in roster:
+        run = store.get_setting(db, modules.run_key(sid, slug))
+        if run is None:
+            rows.append({"student_id": sid, "pr": None})
+            continue
+        pr = _module_progress(db, sid, m, run=run)
+        rows.append({"student_id": sid, "pr": pr})
+    rows.sort(key=lambda r: (r["pr"] is None, not (r["pr"] and r["pr"]["done"]), r["student_id"]))
+    return render_template("teacher_module.html", m=m, rows=rows, published=slug in modules_published(db),
+                           problems=modules.problems(m, _READINGS), stories=_READINGS)
 
 
 @app.route("/teacher/di", methods=["GET", "POST"])

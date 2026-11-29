@@ -101,6 +101,12 @@ Next planned: a practice creature (owl / goose / wolf, student-drawn art
 uploaded by the teacher; fed by honest practice each day, runs away after
 ~10 days and comes back), then a "Who's keeping up" teacher dashboard.
 
+**Self-paced lessons** (`modules.py`, `modules/*.yaml`, format in
+`modules/README.md`): a day's class students click through alone when I'm
+out or catching up; I publish each one at Teacher dashboard -> Self-paced
+lessons. When I send a day's packet, slides and story, turn them into one
+lesson file (words into `vocab.yaml` and the story into `readings/` first).
+
 **DI mode** (`di.py`, `di_run.py`, `di/first-declension.yaml`, the **Steps**
 tab) teaches the first declension in 13 lessons from my plan "DI Mode: First
 Declension Strand"; I switch it on at Teacher dashboard -> DI mode, which also

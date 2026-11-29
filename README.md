@@ -641,6 +641,40 @@ The teacher's tabs (Students · Waiting for you · Goals · Reader · Badges · 
 tools) sit under the top bar on every teacher page; **All tools** is the full
 list on the home page.
 
+## Self-paced lessons
+
+A day's class as screens a student clicks through alone (`modules.py`, one
+YAML file per lesson in `modules/`, format in `modules/README.md`): for a day
+the teacher is out, and for a student catching up. Sections in order: new
+words (made from `vocab.yaml`, five to a page with the teacher's recordings,
+then a check on each), the grammar (the slides rebuilt as pages, with checks
+for understanding: choice, typed, tap-a-word), the story (read in the Reader;
+the section moves on once every question is answered, and a published lesson
+opens its stories even if they aren't published), and the exit ticket.
+
+- **A miss** outside the exit ticket shows the right answer and one line of
+  why, then a new question of the same kind (the check's `again`, or the same
+  question reshuffled), before moving on. **The exit ticket** gives no help:
+  answers are saved as given; its written question goes to the teacher.
+- **Show my progress** (on every screen, and at the end) is the page a
+  student screenshots and emails: student ID, the lesson, each section done /
+  started / not started with first-try results, the story's questions, the
+  exit ticket and the written answer, the time, and a six-character code made
+  from all of that (`modules.code`, keyed by the app's secret), so an edited
+  screenshot shows a wrong code. It explains the Chromebook screenshot
+  (Ctrl + Show windows; paste with Ctrl + V) and, once the teacher has saved
+  an address, offers a pre-addressed email.
+- **Teacher dashboard → Self-paced lessons** (`/teacher/self-paced`): the email
+  address, each lesson's Publish / Unpublish, started and finished counts; each
+  lesson's page has the class's results with the same codes, the written
+  answers, and every screen with its answer. Unpublished lessons also wait in
+  **Waiting for you**. Students find a published lesson under a **Lessons** tab
+  and on their home screen (the newest, until they finish it).
+- **Records.** Each answer is an event (context `module`, out of homework and
+  rushing); the run is the setting `module_run:<student>:<lesson>`, removed by
+  the year-end purge and by Start over in student mode. `tests/test_modules.py`
+  loads every lesson file and walks it through.
+
 ## DI mode: the first declension, step by step
 
 A second mode that **teaches**, beside practice, which only reviews. It is the

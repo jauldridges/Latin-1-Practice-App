@@ -1161,6 +1161,7 @@ def clear_demo(conn):
     for qid in nle_quizzes:
         conn.execute("DELETE FROM quizzes WHERE quiz_id=? AND context='nle'", (qid,))
     conn.execute("DELETE FROM settings WHERE key=?", ("di_run:" + DEMO_STUDENT,))   # a DI lesson under way
+    conn.execute("DELETE FROM settings WHERE key LIKE ?", ("module_run:%s:%%" % DEMO_STUDENT,))   # its lessons
     conn.commit()
 
 

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Self-paced lessons — Latin I{% endblock %}
+{% block subtitle %}lessons{% endblock %}
+{% block content %}
+<h1>Self-paced lessons</h1>
+<p class="small muted">A day's class as screens a student clicks through alone: new words, the grammar, the story,
+  an exit ticket. For a day you're out, and for students catching up. Students see a lesson once you publish it,
+  under a <strong>Lessons</strong> tab and on their home screen. Each one's <strong>Show my progress</strong> page is
+  what they screenshot and email you; the same results are on the lesson's page here, with the same code.</p>
+
+<form method="post" class="card">
+  <label for="email"><strong>Where students email their screenshot</strong></label>
+  <p class="small muted">Shown on every student's progress page. Your school address.</p>
+  <input id="email" name="email" type="email" value="{{ email }}" placeholder="you@school.org" class="mod-email">
+  <button class="bigbtn secondary" type="submit">Save</button>
+</form>
+
+{% if file_problems %}<div class="flags"><strong>A lesson file has a problem</strong> (it isn't shown to anyone):
+  <ul class="small">{% for name, p in file_problems.items() %}<li>{{ name }}: {{ p }}</li>{% endfor %}</ul></div>{% endif %}
+
+{% for r in rows %}{% set m = r.m %}
+<div class="card">
+  <div class="small muted">{% if m.date %}{{ m.date | longday }}{% endif %}
+    · {% if r.published %}<span class="pill solid">Published</span>{% else %}<span class="pill notyet">Not published</span>{% endif %}</div>
+  <h2>{{ m.title }}</h2>
+  <p class="small">{{ m.sections | length }} sections, {{ m.screens | length }} screens ·
+    {{ r.started }} of {{ n_students }} students started, {{ r.finished }} finished</p>
+  {% if r.problems %}<div class="flags small"><ul>{% for p in r.problems %}<li>{{ p }}</li>{% endfor %}</ul></div>{% endif %}
+  <div class="lesson-row-btns">
+    <a class="bigbtn secondary" href="{{ url_for('teacher_module', slug=m.slug) }}">Results and every screen</a>
+    <form method="post" class="inline">
+      <input type="hidden" name="slug" value="{{ m.slug }}">
+      {% if r.published %}<input type="hidden" name="publish" value="no"><button class="bigbtn secondary" type="submit">Unpublish</button>
+      {% else %}<input type="hidden" name="publish" value="yes"><button class="bigbtn" type="submit">Publish</button>{% endif %}
+    </form>
+  </div>
+</div>
+{% else %}
+<p class="muted">No lessons yet.</p>
+{% endfor %}
+<p class="small muted">To try a lesson as a student first: Teacher dashboard → <strong>Try it as a student</strong> →
+  the <strong>Lessons</strong> tab. Unpublished lessons show there for you only.</p>
+{% endblock %}

@@ -141,6 +141,11 @@
             <label class="small muted">English</label>
             <input type="text" name="en" value="{{ it.en }}">
           {{ edit_close() }}
+        {% elif sec.key == 'selfpaced' %}
+          <div><strong>{{ it.title }}</strong></div>
+          <div class="small muted">{{ it.source }}{{ ' · ' if it.source }}{{ it.n }} screens · {{ it.n_q }} checks</div>
+          <a class="small" href="{{ it.preview }}">Read every screen →</a>
+          <div class="small muted">Try it as a student first: Teacher dashboard → Try it as a student → Lessons.</div>
         {% elif sec.key == 'stories' %}
           <div><strong>{{ it.title }}</strong></div>
           <div class="small muted">{{ it.source }} · {{ it.n }} sentences · {{ it.n_q }} questions</div>

@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}{{ m.title }} — Latin I{% endblock %}
+{% block subtitle %}lesson{% endblock %}
+{% block content %}
+{# One screen of a self-paced lesson (modules.py). A miss outside the exit
+   ticket shows the right answer and one line of why, then a new question. #}
+<div class="mod-head">
+  <div class="mod-head-row">
+    <div class="small muted">{{ m.title }}</div>
+    <a class="minibtn mod-progress-btn" href="{{ url_for('lesson_progress', slug=m.slug) }}">Show my progress</a>
+  </div>
+  <div class="mod-sections" aria-hidden="true">
+    {% for s in m.sections %}
+    {% set state = 'now' if s.id == sec.id else ('done' if loop.index0 < (m.sections | map(attribute='id') | list).index(sec.id) else 'todo') %}
+    <div class="di-seg di-seg-{{ state }}" style="flex-grow:{{ s.screens | length }}">
+      <div class="di-seg-track"><span style="width:{{ ((sec_pos - 1) / (s.screens | length) * 100) | round | int if state == 'now' else (100 if state == 'done' else 0) }}%"></span></div>
+      <div class="di-seg-label">{{ '✓' if state == 'done' else s.title }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% if not published %}<div class="flags small">Not published: only you can see this lesson.</div>{% endif %}
+
+{% if cheer %}
+<div class="di-cheer di-cheer-step" role="status" aria-live="polite"><span class="di-cheer-mark">✓</span> <span class="di-cheer-text">Yes!</span></div>
+{% endif %}
+
+{% if first_of_section %}
+  <div class="di-partwhy"><strong>{{ sec.title }}.</strong>{% if sec.why %} {{ sec.why }}{% endif %}
+    {% if sec.kind == 'exit' %}<div class="small" style="margin-top:4px">No help on the exit ticket: each answer is saved as you give it.</div>{% endif %}</div>
+  {% if run.pos == 0 and m.intro %}<p class="mod-intro">{{ m.intro }}</p>{% endif %}
+{% endif %}
+{% if notice %}<div class="di-notice">{{ notice }}</div>{% endif %}
+
+<form method="post" action="{{ url_for('lesson_answer', slug=m.slug) }}" id="di-form" class="di-form" autocomplete="off">
+  <input type="hidden" name="screen" value="{{ scr.id }}">
+  <input type="hidden" name="stage" value="{{ stage }}">
+  <input type="hidden" name="latency_ms" id="latency_ms" value="">
+
+{% macro show_latin(c) %}
+  {% if c.show %}<div class="di-show {{ 'la' if c.latin }}">{{ mod_md(c.show) if not c.latin else mod_md('*' ~ c.show ~ '*') }}</div>{% endif %}
+{% endmacro %}
+
+{% macro right_answer(c) %}
+  {% if c.type == 'tap' %}{% for i in c.answer %}<em class="la">{{ c.words[i | int] | replace(',', '') | replace('.', '') }}</em>{{ ' or ' if not loop.last }}{% endfor %}
+  {% elif c.type == 'written' %}{% if c.model %}{{ c.model }}{% endif %}
+  {% else %}{{ mod_md(c.answer[0]) | replace('<p>', '') | replace('</p>', '') | safe }}{% endif %}
+{% endmacro %}
+
+{% if stage == 'explain' %}
+  <div class="di-correction">
+    <p class="small muted">The answer</p>
+    {{ show_latin(scr) }}
+    <p class="di-answer">{{ right_answer(scr) }}</p>
+    {% if scr.explain %}<div class="di-rule">{{ mod_md(scr.explain) }}</div>{% endif %}
+  </div>
+  <button class="bigbtn" type="submit" name="v" value="next">{{ 'Next: try a new one' if run.pending.then == 'again' else 'Next' }}</button>
+
+{% elif scr.kind == 'page' %}
+  <div class="mod-page">{{ mod_md(scr.text) }}</div>
+  {% if scr.image %}<img class="mod-img" src="{{ url_for('static', filename='modules/' ~ scr.image) }}" alt="">{% endif %}
+  <button class="bigbtn" type="submit" name="v" value="next">Next</button>
+
+{% elif scr.kind == 'words' %}
+  <p class="di-prompt">Learn these words. Tap 🔊 to hear one. A check on each comes next.</p>
+  <ul class="mod-words">
+    {% for w in scr.words %}{% set src = say_url(w.latin) %}
+    <li><span class="mod-word-la la">{{ w.entry }}</span>
+      {% if src %}<button type="button" class="minibtn say" data-src="{{ src }}" aria-label="Hear {{ w.latin }}">🔊</button>{% endif %}
+      <span class="mod-word-en">{{ w.en }}</span></li>
+    {% endfor %}
+  </ul>
+  <button class="bigbtn" type="submit" name="v" value="next">I've studied them: check me</button>
+
+{% elif scr.kind == 'story' %}
+  <h2 class="la">{{ story.title }}</h2>
+  <p>Read it in the Reader: tap any word to see what it means, and answer every question as you go. Then come back
+    here.</p>
+  <p class="mod-story-count"><strong>{{ story.answered }} of {{ story.total }}</strong> questions answered{% if story.answered %},
+    {{ story.right }} right the first time{% endif %}.</p>
+  <a class="bigbtn secondary" href="{{ url_for('reader_page', slug=story.slug, lesson=m.slug) }}">Open the story</a>
+  <button class="bigbtn" type="submit" name="v" value="next">I've answered every question: next</button>
+
+{% elif scr.kind == 'check' and answered %}
+  <p class="di-prompt">{{ mod_md(scr.ask) | replace('<p>', '') | replace('</p>', '') | safe }}</p>
+  {{ show_latin(scr) }}
+  <p class="small muted">You answered this one already{% if not in_exit %}. The answer: <strong>{{ right_answer(scr) }}</strong>{% endif %}.</p>
+  <button class="bigbtn" type="submit" name="v" value="next">Next</button>
+
+{% elif scr.kind == 'check' %}
+  {% if stage == 'again' %}<p class="mod-again small">A new one, the same kind:</p>{% endif %}
+  <p class="di-prompt">{{ mod_md(scr.ask) | replace('<p>', '') | replace('</p>', '') | safe }}</p>
+  {% if scr.type == 'tap' %}
+    <div class="di-show di-tapline la">{% for w in scr.words %}<button type="submit" name="v" value="{{ loop.index0 }}" class="di-word">{{ w }}</button>{{ ' ' if not loop.last }}{% endfor %}</div>
+  {% else %}
+    {{ show_latin(scr) }}
+  {% endif %}
+  {% if scr.type == 'choice' %}
+    <div class="di-options" id="di-options">
+      {% for o in options %}
+      <button class="di-option" type="submit" name="v" value="{{ o }}"><span>{{ mod_md(o) | replace('<p>', '') | replace('</p>', '') | safe }}</span></button>
+      {% endfor %}
+    </div>
+  {% elif scr.type == 'type' %}
+    <input class="di-input" type="text" name="v" autocapitalize="off" spellcheck="false" autofocus aria-label="Your answer">
+    <button class="bigbtn" type="submit">{{ 'Save my answer' if in_exit else 'Check' }}</button>
+  {% elif scr.type == 'written' %}
+    <textarea class="mod-written" name="v" rows="5" maxlength="2000" aria-label="Your answer"
+              placeholder="Write your answer here."></textarea>
+    <button class="bigbtn" type="submit">{{ 'Send it to my teacher' if in_exit else 'Save' }}</button>
+  {% endif %}
+{% endif %}
+</form>
+
+{% if run.pos > 0 and not run.pending %}
+<form method="post" action="{{ url_for('lesson_back', slug=m.slug) }}" class="mod-back">
+  <button class="minibtn" type="submit">← Back a screen</button>
+</form>
+{% endif %}
+<script src="{{ url_for('static', filename='di.js') }}"></script>
+{% endblock %}

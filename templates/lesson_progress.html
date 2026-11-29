@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}My progress — {{ m.title }}{% endblock %}
+{% block subtitle %}lesson{% endblock %}
+{% block content %}
+{# The page a student screenshots and emails to the teacher. Everything the
+   teacher needs to give a grade is on one screen: who, which lesson, when,
+   each section, the exit ticket, and a code the teacher can check. #}
+<div class="mod-report">
+  <div class="mod-report-top">
+    <div>
+      <div class="small muted">Latin I · lesson progress</div>
+      <h1>{{ m.title }}</h1>
+      {% if m.date %}<div class="small">Class of {{ m.date | longday }}</div>{% endif %}
+    </div>
+    <div class="mod-report-id"><div class="small muted">Student ID</div><strong>{{ student }}</strong></div>
+  </div>
+
+  <p class="mod-report-status {{ 'done' if pr.done }}">
+    {% if pr.done %}✓ Finished{% if pr.finished %} {{ pr.finished | daytime }}{% endif %}
+    {% else %}Not finished yet{% if pr.here %}: working on <strong>{{ pr.here }}</strong>{% endif %}
+      ({{ pr.reached }} of {{ pr.screens }} screens){% endif %}</p>
+
+  <table class="mod-report-table">
+    {% for s in pr.sections %}
+    <tr>
+      <th>{{ s.title }}</th>
+      <td class="mod-st mod-st-{{ s.state | replace(' ', '-') }}">{{ {'done': '✓ Done', 'started': '◐ Started', 'not started': '○ Not started'}[s.state] }}</td>
+      <td>
+        {% if s.kind == 'reading' %}
+          {% for st in s.stories %}<div><em class="la">{{ st.title }}</em>: {{ st.answered }} of {{ st.total }} questions answered, {{ st.right }} right first time</div>{% endfor %}
+        {% elif s.checks and s.answered %}{{ s.right }} of {{ s.checks }} right first time{% if s.answered < s.checks %} <span class="muted">({{ s.answered }} answered so far)</span>{% endif %}
+        {% endif %}
+      </td>
+    </tr>
+    {% if s.kind == 'exit' %}{% for w in s.written %}
+    <tr class="mod-written-row"><td colspan="3"><div class="small muted">{{ mod_md(w.ask) | striptags }}</div>
+      {% if w.text %}<div class="mod-written-text">{{ w.text }}</div>{% else %}<div class="muted">Not answered yet.</div>{% endif %}</td></tr>
+    {% endfor %}{% endif %}
+    {% endfor %}
+  </table>
+
+  <div class="mod-report-foot">
+    <span>Checked {{ now | daytime }}</span>
+    <span>Code <strong class="mod-code">{{ pr.code }}</strong></span>
+  </div>
+</div>
+
+<div class="card mod-howto">
+  <h2>Send this to your teacher</h2>
+  <ol>
+    <li><strong>Take a screenshot.</strong> On a Chromebook, press <kbd>Ctrl</kbd> and the
+      <strong>Show windows</strong> key <span class="kbd-icon" aria-hidden="true">▭‖</span> (top row, above the 6) at
+      the same time. The whole box above must be in it.</li>
+    <li><strong>Open your school email</strong> and start a new message
+      {% if email %}to <strong>{{ email }}</strong>{% else %}to your Latin teacher{% endif %}.</li>
+    <li><strong>Subject:</strong> Latin lesson{% if m.date %}, {{ m.date | longday }}{% endif %}, {{ student }}</li>
+    <li><strong>Put the screenshot in:</strong> click in the message and press <kbd>Ctrl</kbd> + <kbd>V</kbd> (a
+      Chromebook copies every screenshot). If that doesn't work, attach it from your <strong>Downloads</strong>
+      folder.</li>
+    <li><strong>Send it.</strong></li>
+  </ol>
+  {% if email %}
+  {% set subject = 'Latin lesson' ~ (', ' ~ (m.date | longday) if m.date else '') ~ ', ' ~ student %}
+  <a class="bigbtn secondary" href="mailto:{{ email }}?subject={{ subject | urlencode }}">Start the email for me</a>
+  <p class="small muted">That opens an email with the address and subject filled in. You still paste the screenshot.</p>
+  {% endif %}
+</div>
+
+{% if not pr.done %}
+<a class="bigbtn" href="{{ url_for('lesson_screen', slug=m.slug) }}">Back to the lesson</a>
+{% else %}
+<a class="bigbtn secondary" href="{{ url_for('lessons_index') }}">All lessons</a>
+{% endif %}
+{% endblock %}
