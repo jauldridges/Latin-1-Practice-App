@@ -195,17 +195,15 @@ sections:
       - page: |
           ## Straight from a Roman
 
-          *Aurea prīma sata est aetās, quae vindice nūllō, / sponte suā, sine lēge fidem rēctumque colēbat.*
-
-          Ovid, *Metamorphōsēs* 1.89–90, about 8 CE
-
-          - *aurea* golden · *prīma sata est* was born first · *vindice nūllō* with no one to punish
-          - *sponte suā* on its own · *fidem rēctumque* loyalty and what is right
-
-          “First came the golden age. With no one to punish anyone, on its own and without laws, it
-          **used to honor** loyalty and what is right.”
-
-          Look at the last word, **colēbat**: “it used to honor.” That ending is today's lesson.
+          The following quote comes from a poem by the Roman poet Ovid. It's part of a long poem called
+          *Metamorphoses* that goes through the history of the universe, from first gods to the first
+          emperor of Rome. Here, he's describing the Golden Age of mankind.
+        show_button: "Show me the quote"
+        reveal:                         # on Show me: the Latin, then the English beside it, then the note
+          - la: "Aurea prīma sata est aetās, quae vindice nūllō, / sponte suā, sine lēge fidem rēctumque **colēbat**."
+            en: "First came the golden age. With no one to punish anyone, on its own and without laws, it **used to honor** loyalty and what is right."
+            source: "Ovid, *Metamorphōsēs* 1.89–90, about 8 CE"
+          - text: "Look at the last word, **colēbat**: “it used to honor.” That ending is today's lesson."
       - check: choice
         ask: "“I ate dinner” or “I was eating dinner”: which one was still going on?"
         options: ["I was eating dinner", "I ate dinner"]

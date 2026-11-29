@@ -25,14 +25,15 @@
 <div class="di-cheer di-cheer-step" role="status" aria-live="polite"><span class="di-cheer-mark">✓</span> <span class="di-cheer-text">Yes!</span></div>
 {% endif %}
 
-{% if first_of_section and sec.kind != 'start' %}
-  <div class="mod-step">
+{% if scr.kind == 'step' %}
+  <div class="mod-step mod-step-screen">
     <div class="mod-step-num">Step {{ sec.step }} of {{ m.sections | length }}</div>
     <h2>{{ sec.title }}</h2>
     <p><strong>What to do:</strong> {{ mod_md(sec.do) | replace('<p>', '') | replace('</p>', '') | safe }}</p>
     {% if sec.why %}<p><strong>Why:</strong> {{ mod_md(sec.why) | replace('<p>', '') | replace('</p>', '') | safe }}</p>{% endif %}
     {% if sec.kind == 'exit' %}<p class="mod-step-note">No help on the exit ticket, and no second tries: each answer is
       saved as soon as you send it. Use your own words.</p>{% endif %}
+    {% if sec.minutes %}<p class="small muted">About {{ sec.minutes }} minutes.</p>{% endif %}
   </div>
 {% endif %}
 {% if notice %}<div class="di-notice">{{ notice }}</div>{% endif %}
@@ -106,12 +107,39 @@
   </div>
   <button class="bigbtn" type="submit" name="v" value="next">Start step 1: {{ m.sections[0].title }}</button>
 
+{% elif scr.kind == 'step' %}
+  <button class="bigbtn" type="submit" name="v" value="next">Start step {{ sec.step }}: {{ sec.title }}</button>
+
 {% elif scr.kind == 'page' %}
   {% set src = mod_say_src(scr.text) %}
   {% if src %}<button type="button" class="minibtn say mod-listen" data-src="{{ src }}">🔊 Listen</button>{% endif %}
   <div class="mod-page">{{ mod_md(scr.text) }}</div>
   {% if scr.image %}<img class="mod-img" src="{{ url_for('static', filename='modules/' ~ scr.image) }}" alt="">{% endif %}
-  <button class="bigbtn" type="submit" name="v" value="next">Next</button>
+  {% if scr.reveal %}
+  <div class="mod-revealbox" id="mod-card">
+    {% for piece in scr.reveal %}
+      {% if piece.kind == 'pair' %}{% set lsrc = mod_say_src(piece.la) %}
+      <div class="mod-pair">
+        <div class="mod-reveal mod-pair-la" data-after="{{ piece.after }}">
+          <div class="mod-card-label">Latin{% if lsrc %} <button type="button" class="minibtn say" data-src="{{ lsrc }}" aria-label="Hear the Latin">🔊</button>{% endif %}</div>
+          <div class="la">{% for line in piece.la.split(' / ') %}{{ mod_md(line) | replace('<p>', '') | replace('</p>', '') | safe }}{% if not loop.last %}<br>{% endif %}{% endfor %}</div>
+          {% if piece.source %}<div class="small muted mod-source">{{ mod_md(piece.source) | replace('<p>', '') | replace('</p>', '') | safe }}</div>{% endif %}
+        </div>
+        {% if piece.en %}
+        <div class="mod-reveal mod-pair-en" data-after="{{ piece.en_after }}">
+          <div class="mod-card-label">English</div>
+          <div>“{{ mod_md(piece.en) | replace('<p>', '') | replace('</p>', '') | safe }}”</div>
+        </div>
+        {% endif %}
+      </div>
+      {% else %}
+      <div class="mod-reveal mod-page" data-after="{{ piece.after }}">{{ mod_md(piece.text) }}</div>
+      {% endif %}
+    {% endfor %}
+  </div>
+  <button type="button" class="bigbtn" id="mod-show" hidden>{{ scr.show_button }}</button>
+  {% endif %}
+  <button class="bigbtn" type="submit" name="v" value="next" id="mod-next">Next</button>
 
 {% elif scr.kind == 'word' %}{% set w = scr.word %}{% set src = say_url(w.latin) %}
   <p class="mod-qnum">New word {{ scr.n }} of {{ scr.of }}</p>
@@ -144,37 +172,6 @@
   </button>
   {% if scr.last_in_group %}<p class="small muted mod-next-note" id="mod-next-note">Next: one question on each of the
     {{ scr.group_size }} words you just studied.</p>{% endif %}
-  <script>
-  // The meaning, the example and the derivatives come in one at a time once
-  // the student asks, slowly enough to read each. Without JavaScript all of it
-  // simply shows.
-  (function () {
-    var card = document.getElementById('mod-card'), show = document.getElementById('mod-show'),
-        next = document.getElementById('mod-next'), note = document.getElementById('mod-next-note');
-    if (!card || !show) return;
-    var parts = card.querySelectorAll('.mod-reveal');
-    card.classList.add('mod-js');
-    show.hidden = false; next.hidden = true; if (note) note.hidden = true;
-    show.focus({preventScroll: true});
-    show.addEventListener('click', function () {
-      show.hidden = true;
-      var last = 0;
-      Array.prototype.forEach.call(parts, function (p) {
-        var at = Number(p.getAttribute('data-after') || 0);
-        last = Math.max(last, at);
-        setTimeout(function () {
-          p.classList.add('in');
-          p.scrollIntoView({block: 'nearest', behavior: 'smooth'});   // on a small screen, keep it in view
-        }, at);
-      });
-      setTimeout(function () {
-        next.hidden = false; if (note) note.hidden = false;
-        next.focus({preventScroll: true});
-        next.scrollIntoView({block: 'nearest', behavior: 'smooth'});
-      }, last + 1500);
-    });
-  })();
-  </script>
 
 {% elif scr.kind == 'story' %}
   <h2 class="la">{{ story.title }}</h2>
@@ -235,4 +232,5 @@
 </form>
 {% endif %}
 <script src="{{ url_for('static', filename='di.js') }}"></script>
+<script src="{{ url_for('static', filename='lesson.js') }}"></script>
 {% endblock %}

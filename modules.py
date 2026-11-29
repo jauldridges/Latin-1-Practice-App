@@ -98,7 +98,8 @@ def md(text):
         elif lines[0].startswith("## ") and len(lines) == 1:
             out.append("<h3>%s</h3>" % lessons.inline(lines[0][3:]))
         else:
-            out.append("<p>%s</p>" % "<br>".join(lessons.inline(l) for l in lines))
+            # a paragraph written over several lines is one paragraph, as in Markdown
+            out.append("<p>%s</p>" % lessons.inline(" ".join(l.strip() for l in lines)))
     return "".join(out)
 
 
@@ -157,6 +158,32 @@ def _check(raw, sid, n, where):
         c["again"] = _check(again, sid, n, where + " (again)")
         c["again"]["id"] = c["id"] + "-again"
     return c
+
+
+REVEAL_EN_AFTER = 3500        # ms after the Latin before its English slides in beside it
+REVEAL_NEXT_AFTER = 4000      # ms after one piece before the next
+
+
+def _reveal(raw, where):
+    """A page's pieces that come in one at a time once the student presses
+    Show me: a Latin passage with its English beside it ({la, en, source}),
+    or a paragraph ({text}). Each gets the moment it appears (ms), unless
+    the file gives `after`."""
+    out, t = [], 0
+    for item in raw or []:
+        if "la" in item:
+            piece = {"kind": "pair", "la": str(item["la"]), "en": str(item.get("en") or ""),
+                     "source": str(item.get("source") or "")}
+            piece["after"] = int(item.get("after", t))
+            piece["en_after"] = piece["after"] + int(item.get("en_after", REVEAL_EN_AFTER))
+            t = piece["en_after"] + REVEAL_NEXT_AFTER
+        elif "text" in item:
+            piece = {"kind": "text", "text": str(item["text"]), "after": int(item.get("after", t))}
+            t = piece["after"] + REVEAL_NEXT_AFTER
+        else:
+            raise ValueError("%s: a reveal piece is {la, en} or {text}" % where)
+        out.append(piece)
+    return out
 
 
 def _bare(word):
@@ -235,7 +262,9 @@ def build(raw, words_by_week=None, all_words=()):
             where = "%s screen %d" % (sid, n)
             if "page" in scr:
                 sec["screens"].append({"id": "%s-%d" % (sid, n), "kind": "page", "text": scr["page"],
-                                       "audio": scr.get("audio") or "", "image": scr.get("image") or ""})
+                                       "audio": scr.get("audio") or "", "image": scr.get("image") or "",
+                                       "reveal": _reveal(scr.get("reveal"), where),
+                                       "show_button": scr.get("show_button") or "Show me"})
             elif "check" in scr:
                 c = _check(scr, sid, n, where)
                 if kind == "exit":
@@ -256,6 +285,8 @@ def build(raw, words_by_week=None, all_words=()):
                   "screens": [{"id": "s0-welcome", "kind": "welcome"}, {"id": "s0-plan", "kind": "plan"}]}
     for i, sec in enumerate(m["sections"]):
         sec["step"] = i + 1
+        # each step opens on a screen of its own: Step 3 of 5, what to do, why
+        sec["screens"].insert(0, {"id": "%s-step" % sec["id"], "kind": "step"})
     m["screens"] = [dict(s, section="s0") for s in m["start"]["screens"]] + \
         [dict(s, section=sec["id"]) for sec in m["sections"] for s in sec["screens"]]
     m["by_id"] = {s["id"]: s for s in m["screens"]}
@@ -558,6 +589,9 @@ def clips(m):
             texts = []
             if s["kind"] == "page":
                 texts.append(("page", s["text"]))
+                for piece in s.get("reveal") or []:
+                    if piece["kind"] == "pair":
+                        texts.append(("latin", piece["la"]))
             elif s["kind"] == "check":
                 for c in [s] + ([s["again"]] if s.get("again") else []):
                     if c.get("latin") and c.get("show"):

@@ -160,7 +160,7 @@ class TestChecks(unittest.TestCase):
 
     def test_the_exit_ticket_gives_no_help(self):
         ex = next(s for s in self.m["screens"] if modules.m_section(self.m, s["section"])["kind"] == "exit"
-                  and s["type"] == "choice")
+                  and s.get("type") == "choice")
         run = self.go_to(ex)
         pos = run["pos"]
         run, out = modules.answer(self.m, run, wrong(ex))
@@ -214,10 +214,23 @@ class TestChecks(unittest.TestCase):
         kinds = [("W" if s["kind"] == "word" else "C") for s in vocab["screens"] if s["kind"] in ("word", "check")
                  and (s["kind"] == "word" or s["id"].split("-")[1].startswith("v"))]
         self.assertEqual("".join(kinds), "WWWWWCCCCCWWWWCCCC")
-        first = vocab["screens"][0]
+        self.assertEqual(vocab["screens"][0]["kind"], "step")             # the step's own screen first
+        words = [s for s in vocab["screens"] if s["kind"] == "word"]
+        first = words[0]
         self.assertEqual((first["n"], first["of"], first["word"]["entry"]), (1, 9, "prīnceps, prīncipis, m."))
         self.assertEqual(first["word"]["la"], "Augustus est prīnceps Rōmae.")
-        self.assertTrue(vocab["screens"][4]["last_in_group"])
+        self.assertTrue(words[4]["last_in_group"])
+
+    def test_the_ovid_quote_comes_in_a_piece_at_a_time(self):
+        m = LESSONS["2026-11-30-imperfect"]
+        page = next(s for s in m["screens"] if s.get("reveal"))
+        self.assertIn("The following quote comes from a poem by the Roman poet Ovid.", " ".join(page["text"].split()))
+        self.assertNotIn("vindice nūllō with", page["text"])                # no glosses
+        la, note = page["reveal"]
+        self.assertEqual((la["kind"], note["kind"]), ("pair", "text"))
+        self.assertTrue(la["after"] < la["en_after"] < note["after"])
+        self.assertEqual(page["show_button"], "Show me the quote")
+        self.assertIn(modules.clip_key(la["la"]), {c["key"] for c in modules.clips(m)})   # the Latin can be recorded
 
     def test_bad_files_say_what_is_wrong(self):
         with self.assertRaisesRegex(ValueError, "isn't one of the options"):
@@ -312,6 +325,9 @@ class TestProgressAndCode(unittest.TestCase):
                   {"item_id": q[0]["item_id"], "result": "right", "context": "reading", "timestamp": 2},
                   {"item_id": q[1]["item_id"], "result": "right", "context": "reading", "timestamp": 3}]
         self.assertEqual(modules.story_results(events, "actium", len(q)), (2, 1, len(q)))
+
+    def test_a_paragraph_can_run_onto_the_next_line(self):
+        self.assertEqual(modules.md("one line\nand the next"), "<p>one line and the next</p>")
 
     def test_a_list_item_can_run_onto_the_next_line(self):
         html = modules.md("- one that is long\n  and goes on\n- two")
@@ -504,6 +520,12 @@ class TestRoutes(unittest.TestCase):
             page = self.student.get(url).get_data(as_text=True)
             self.assertIn(want, page)
         self.assertIn("Do Now: vocab review", page)
+        self.assertIn("What to do:", page)
+        self.assertIn("Start step 1: Do Now: vocab review", page)          # the step has its own screen
+        run = store.get_setting(self.db, key)
+        scr, stage = modules.current(m, run)
+        self.student.post(url + "/answer", data={"screen": scr["id"], "stage": stage, "v": "next"})
+        self.assertIn("Tap the right answer.", self.student.get(url).get_data(as_text=True))
         run = store.get_setting(self.db, key)
         run["pos"] = next(i for i, s in enumerate(m["screens"]) if s["kind"] == "word")
         store.set_setting(self.db, key, run)
@@ -511,8 +533,6 @@ class TestRoutes(unittest.TestCase):
         for want in ("New word 1 of 9", "prīnceps, prīncipis, m.", "Show me", "What it means", "In a sentence",
                      "Words that come from it", "Next word"):
             self.assertIn(want, word)
-        self.assertIn("What to do:", page)
-        self.assertIn("Tap the right answer.", page)
 
     def test_a_stale_page_answers_nothing(self):
         self.publish()
