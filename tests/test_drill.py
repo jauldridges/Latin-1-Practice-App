@@ -197,11 +197,14 @@ class TestDictionaryEntries(unittest.TestCase):
         nouns = set(d._FIRST_DECL) | set(d._SECOND_US) | set(d._SECOND_ER) \
             | set(d._SECOND_NEUTER) | {"rex", "dux", "miles", "homo", "pater", "mater",
                                        "lex", "iuvenis", "senex", "nomen", "corpus",
-                                       "tempus", "caput", "liberi"}
+                                       "tempus", "caput", "liberi",
+                                       "princeps", "imperium", "urbs", "pax", "aetas",   # Week 15
+                                       "carmen", "liber"}
         verbs = set(d._FIRST_CONJ) | set(d._SECOND_CONJ) | {"sum", "possum", "do", "credo"} \
             | {"dico", "duco", "facio", "fero", "mitto", "scribo", "ago", "vinco", "relinquo",
-               "audio", "venio", "invenio", "scio", "sentio"}                     # Week 12
-        adjs = set(d._ADJ_US) | set(d._ADJ_ER) | {"omnis", "fortis", "nobilis"}
+               "audio", "venio", "invenio", "scio", "sentio"} \
+            | {"muto", "rego", "maneo", "iuvo", "cano", "colo"}                      # Week 15
+        adjs = set(d._ADJ_US) | set(d._ADJ_ER) | {"omnis", "fortis", "nobilis", "aureus"}
         seen = set()
         for w in self.words:
             k, e = clean(w["latin"]), w.get("entry", "")

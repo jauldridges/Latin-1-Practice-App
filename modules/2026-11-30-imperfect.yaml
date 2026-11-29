@@ -1,0 +1,390 @@
+# A self-paced lesson. See modules/README.md for the format.
+#
+# Source: Latin I — Week 15, Day 1 (Monday November 30): the slide deck
+# (Latin1_Week15_Day1_Mon_Nov30.pptx), the class packet's Day 1 pages, and the
+# story packet's "Fābula dē Augustō" (readings/15a-augustus.yaml).
+#
+# Slide by slide: the Do Now is the warm-up; Verba Hodierna and the Modern
+# World slides are the new words; Straight from a Roman, Turn and Talk, Tense
+# and Aspect, Forming the Imperfect, The Chart and Twins and Traps are the
+# grammar, with the packet's Tier 1 and Tier 2 checks between them; Before You
+# Read and the story are the reading; the exit ticket is the packet's four
+# questions plus one longer translation (story sentence 9) with machine
+# translations to flag. Class updates and the app slides are left out.
+# Every model answer is the slides' own.
+
+slug: 2026-11-30-imperfect
+title: "The imperfect tense: Augustus takes power"
+date: 2026-11-30
+week: 2026-11-30
+source: "Week 15 Day 1 slides, class packet and story packet"
+intro: >
+  Goal for today: read and write Latin sentences with verbs in the imperfect
+  tense. You'll warm up with old words, learn nine new ones, learn the
+  imperfect, read how Octavian became Augustus, and finish with an exit ticket.
+
+sections:
+  - kind: learn
+    title: Warm-up
+    why: "Old words first. A verb's conjugation decides how today's new tense is built."
+    screens:
+      - check: choice
+        ask: "What does *portō, portāre* mean?"
+        options: ["carry", "have, hold", "lead"]
+        answer: "carry"
+        explain: "*portō, portāre* means **carry**. It's a verb, 1st conjugation."
+        again:
+          ask: "What does *habeō, habēre* mean?"
+          options: ["have, hold", "carry", "come"]
+          answer: "have, hold"
+          explain: "*habeō, habēre* means **have, hold**. It's a verb, 2nd conjugation."
+      - check: choice
+        ask: "Which conjugation is *dūcō, dūcere* (lead)?"
+        options: ["1st", "2nd", "3rd", "4th"]
+        answer: "3rd"
+        explain: "The infinitive *dūcere* ends in **-ere** with a short e: **3rd conjugation**."
+        again:
+          ask: "Which conjugation is *veniō, venīre* (come)?"
+          options: ["1st", "2nd", "3rd", "4th"]
+          answer: "4th"
+          explain: "The infinitive *venīre* ends in **-īre**: **4th conjugation**."
+      - check: choice
+        ask: "What is *rēx, rēgis, m.*?"
+        options: ["king · noun · 3rd declension", "king · verb · 3rd conjugation", "rule · noun · 1st declension"]
+        answer: "king · noun · 3rd declension"
+        explain: "*rēx, rēgis, m.* is **king**: a noun, 3rd declension (genitive in **-is**)."
+        again:
+          ask: "What is *patria, patriae, f.*?"
+          options: ["fatherland, homeland · noun · 1st declension", "father · noun · 3rd declension", "fatherland, homeland · verb · 1st conjugation"]
+          answer: "fatherland, homeland · noun · 1st declension"
+          explain: "*patria, patriae, f.* is **fatherland, homeland**: a noun, 1st declension (genitive in **-ae**)."
+
+  - kind: vocab
+    title: New words
+    why: "Nine words for today's story: Augustus takes power."
+    words: [prīnceps, imperium, urbs, pāx, tempus, aetās, ōlim, mūtō, regō]
+    examples:
+      prīnceps: {la: "Augustus est prīnceps Rōmae.", en_ex: "Augustus is the first citizen of Rome.", from: "prince, principal; Spanish príncipe"}
+      imperium: {la: "Rēx magnum imperium habet.", en_ex: "The king has great power.", from: "imperial, empire; Spanish imperio"}
+      urbs: {la: "Urbs Rōma magna est.", en_ex: "The city of Rome is great.", from: "urban, suburb"}
+      pāx: {la: "Post bellum agricolae pācem amant.", en_ex: "After the war the farmers love peace.", from: "pacify, pacifist; Spanish paz"}
+      tempus: {la: "Poēta tempus nōn habet.", en_ex: "The poet does not have time.", from: "temporary, tense; Spanish tiempo"}
+      aetās: {la: "Poētae dē aetāte bonā nārrant.", en_ex: "The poets tell about a good age.", from: "Spanish edad, Portuguese idade"}
+      ōlim: {la: "Poēta nārrat: ōlim rēx bonus Rōmam regit.", en_ex: "The poet tells: once upon a time, a good king rules Rome."}
+      mūtō: {la: "Bellum vītam agricolārum mūtat.", en_ex: "War changes the life of farmers.", from: "mutate, mutant; Spanish mudar"}
+      regō: {la: "Prīnceps urbem regit.", en_ex: "The princeps rules the city.", from: "regent, region; Spanish regir"}
+    screens:
+      - page: |
+          ## The new words in English
+
+          Many English words come from today's Latin. Use the Latin you know to work out what an English
+          word probably means.
+      - check: choice
+        ask: "The **principal** runs the whole school. What does *principal* probably mean?"
+        show: "Latin you know: *prīnceps*, “first, leader”"
+        options: ["the first, most important person", "a rule everyone follows", "a new student"]
+        answer: "the first, most important person"
+        explain: "*prīnceps* is the first, the leader, so a **principal** is the first, most important person."
+        again:
+          ask: "Hartford is an **urban** area. What does *urban* probably mean?"
+          show: "Latin you know: *urbs*, “city”"
+          options: ["having to do with a city", "having to do with farms", "very old"]
+          answer: "having to do with a city"
+          explain: "*urbs* is city, so **urban** means having to do with a city."
+      - check: choice
+        ask: "Britain once ruled an **empire** around the world. What does *empire* probably mean?"
+        show: "Latin you know: *imperium*, “power, command”"
+        options: ["many lands ruled by one power", "a large army", "a trading company"]
+        answer: "many lands ruled by one power"
+        explain: "*imperium* is power, command: an **empire** is many lands ruled by one power."
+        again:
+          ask: "A **pacifist** will not fight in any war. What does *pacifist* probably mean?"
+          show: "Latin you know: *pāx, pācis*, “peace”"
+          options: ["someone who stands for peace", "a soldier", "someone who travels"]
+          answer: "someone who stands for peace"
+          explain: "*pāx, pācis* is peace: a **pacifist** stands for peace."
+      - check: choice
+        ask: "The road closure is only **temporary**. What does *temporary* probably mean?"
+        show: "Latin you know: *tempus, temporis*, “time”"
+        options: ["lasting for a time, not forever", "dangerous", "far away"]
+        answer: "lasting for a time, not forever"
+        explain: "*tempus, temporis* is time: **temporary** means lasting for a time."
+        again:
+          ask: "The imperfect is a past **tense**. What does *tense* probably mean here?"
+          show: "Latin you know: *tempus*, “time” (it came into English through French)"
+          options: ["a verb form that shows time", "nervous", "a kind of noun"]
+          answer: "a verb form that shows time"
+          explain: "From *tempus*, time: a **tense** is a verb form that shows time."
+      - check: choice
+        ask: "The young king’s uncle ruled as **regent**. What does *regent* probably mean?"
+        show: "Latin you know: *regō*, “rule”"
+        options: ["one who rules for someone else", "a king's enemy", "a palace guard"]
+        answer: "one who rules for someone else"
+        explain: "*regō* is rule: a **regent** rules for someone else."
+        again:
+          ask: "A virus can **mutate** into a new form. What does *mutate* probably mean?"
+          show: "Latin you know: *mūtō*, “change”"
+          options: ["change", "spread", "die"]
+          answer: "change"
+          explain: "*mūtō* is change: to **mutate** is to change."
+
+  - kind: learn
+    title: The imperfect tense
+    why: "Today's new tense: how Latin says what was going on, or used to happen, in the past."
+    screens:
+      - page: |
+          ## Straight from a Roman
+
+          *Aurea prīma sata est aetās, quae vindice nūllō, / sponte suā, sine lēge fidem rēctumque colēbat.*
+
+          Ovid, *Metamorphōsēs* 1.89–90, about 8 CE
+
+          - *aurea* golden · *prīma sata est* was born first · *vindice nūllō* with no one to punish
+          - *sponte suā* on its own · *fidem rēctumque* loyalty and what is right
+
+          “First came the golden age. With no one to punish anyone, on its own and without laws, it
+          **used to honor** loyalty and what is right.”
+
+          Look at the last word, **colēbat**: “it used to honor.” That ending is today's lesson.
+      - check: choice
+        ask: "“I ate dinner” or “I was eating dinner”: which one was still going on?"
+        options: ["I was eating dinner", "I ate dinner"]
+        answer: "I was eating dinner"
+        explain: "“I was eating” is **ongoing**: it was still going on. “I ate” is finished."
+        again:
+          ask: "Spanish has two past tenses, *comí* and *comía*. Which one matches “I was eating”?"
+          options: ["comía", "comí"]
+          answer: "comía"
+          explain: "*comía* is Spanish's ongoing past, like the Latin imperfect. *comí* is finished."
+      - page: |
+          ## Tense and aspect
+
+          - **Tense** = when it happens: past, present, or future.
+          - **Aspect** = how an event unfolds: ongoing (still going on) or completed (finished).
+          - The **imperfect tense** is past ongoing. Translate with “was/were ___ing” or “used to.”
+      - check: choice
+        ask: "The imperfect tense is…"
+        options: ["past and ongoing", "past and finished", "happening now"]
+        answer: "past and ongoing"
+        explain: "The **imperfect** is past ongoing: “was/were ___ing” or “used to.”"
+        again:
+          ask: "Which English fits the imperfect *portābat*?"
+          options: ["he was carrying", "he carries", "he will carry"]
+          answer: "he was carrying"
+          explain: "*portābat*: **he was carrying**, or he used to carry. Past, still going on."
+      - page: |
+          ## Forming the imperfect
+
+          Present stem + **-ba-** + the personal ending: **-bam, -bās, -bat, -bāmus, -bātis, -bant**.
+
+          - 1st and 2nd conjugation: *portā-bam*, *habē-bam*
+          - 3rd and 4th conjugation add **-ē-** first: *reg-ē-bam*, *audi-ē-bam*
+      - page: |
+          ## The chart
+
+          The imperfect tense in all four conjugations.
+
+          | | portō · 1st | habeō · 2nd | regō · 3rd | audiō · 4th |
+          |---|---|---|---|---|
+          | I | portā**bam** | habē**bam** | regē**bam** | audiē**bam** |
+          | you | portā**bās** | habē**bās** | regē**bās** | audiē**bās** |
+          | he, she, it | portā**bat** | habē**bat** | regē**bat** | audiē**bat** |
+          | we | portā**bāmus** | habē**bāmus** | regē**bāmus** | audiē**bāmus** |
+          | you all | portā**bātis** | habē**bātis** | regē**bātis** | audiē**bātis** |
+          | they | portā**bant** | habē**bant** | regē**bant** | audiē**bant** |
+
+          *portābat*: “he was carrying” or “he used to carry.” Look for **-ba-** before the ending.
+      - check: choice
+        ask: "Present or imperfect?"
+        latin: "portābat"
+        options: ["imperfect", "present"]
+        answer: "imperfect"
+        explain: "*portābat* has **-ba-** before the ending: imperfect, “he was carrying.”"
+        again:
+          ask: "Present or imperfect?"
+          latin: "habent"
+          options: ["present", "imperfect"]
+          answer: "present"
+          explain: "*habent* has no **-ba-**: present, “they have.”"
+      - check: choice
+        ask: "Present or imperfect?"
+        latin: "regit"
+        options: ["present", "imperfect"]
+        answer: "present"
+        explain: "*regit* has no **-ba-**: present, “he rules.”"
+        again:
+          ask: "Present or imperfect?"
+          latin: "regēbāmus"
+          options: ["imperfect", "present"]
+          answer: "imperfect"
+          explain: "*regēbāmus* has **-bā-** before **-mus**: imperfect, “we were ruling.”"
+      - check: choice
+        ask: "Present or imperfect?"
+        latin: "audiēbās"
+        options: ["imperfect", "present"]
+        answer: "imperfect"
+        explain: "*audiēbās* has **-bā-** before the ending: imperfect, “you were hearing.”"
+        again:
+          ask: "Present or imperfect?"
+          latin: "venit"
+          options: ["present", "imperfect"]
+          answer: "present"
+          explain: "*venit* has no **-ba-**: present, “he comes.”"
+      - check: type
+        ask: "Write the imperfect of *portat* (he carries). Macrons aren't needed."
+        answer: ["portābat"]
+        explain: "*portā* + **-bat**: *portābat*, “he was carrying.”"
+        again:
+          ask: "Write the imperfect of *laudat* (he praises)."
+          answer: ["laudābat"]
+          explain: "*laudā* + **-bat**: *laudābat*, “he was praising.”"
+      - check: type
+        ask: "Write the imperfect of *habēmus* (we have)."
+        answer: ["habēbāmus"]
+        explain: "*habē* + **-bāmus**: *habēbāmus*, “we used to have.”"
+        again:
+          ask: "Write the imperfect of *tenēmus* (we hold)."
+          answer: ["tenēbāmus"]
+          explain: "*tenē* + **-bāmus**: *tenēbāmus*, “we were holding.”"
+      - check: type
+        ask: "Write the imperfect of *regunt* (they rule)."
+        answer: ["regēbant"]
+        explain: "3rd conjugation adds **-ē-** first: *reg-ē-bant*, “they were ruling.”"
+        again:
+          ask: "Write the imperfect of *dūcunt* (they lead)."
+          answer: ["dūcēbant"]
+          explain: "3rd conjugation adds **-ē-** first: *dūc-ē-bant*, “they were leading.”"
+      - check: type
+        ask: "Write the imperfect of *audīs* (you hear)."
+        answer: ["audiēbās"]
+        explain: "4th conjugation adds **-ē-** first: *audi-ē-bās*, “you were hearing.”"
+        again:
+          ask: "Write the imperfect of *venīs* (you come)."
+          answer: ["veniēbās"]
+          explain: "4th conjugation adds **-ē-** first: *veni-ē-bās*, “you were coming.”"
+      - page: |
+          ## Twins and traps
+
+          - Present or imperfect? Look for **-ba-** right before the ending: *regit*, “he rules”;
+            *regēbat*, “he was ruling.”
+          - **-bam** is a verb ending, not the accusative **-am**: *portābam* is “I was carrying”;
+            *puellam* is “the girl.”
+          - 3rd and 4th conjugation add an **ē** before **-ba-**: *regēbat*, *audiēbat*.
+          - This is why we read the whole sentence first. Check the verb (usually at the end).
+      - check: tap
+        ask: "Tap the verb in the imperfect."
+        latin: "Fēminam et puellam vocābam."
+        answer: "vocābam"
+        explain: "*vocābam* has **-ba-** before the **-m**: “I was calling.” *fēminam* and *puellam* end in plain **-am**: they're the people being called."
+        again:
+          ask: "Tap the verb in the imperfect."
+          latin: "Agricolam in viā vidēbam."
+          answer: "vidēbam"
+          explain: "*vidēbam* has **-ba-** before the **-m**: “I was seeing.” *agricolam* is just **-am**: the farmer, the direct object."
+      - check: choice
+        ask: "Translate: *Ōlim Rōmānī in urbe pācem nōn habēbant.*"
+        options: ["Long ago the Romans did not have peace in the city.", "Long ago the Romans do not have peace in the city.", "Long ago the city did not have the Romans in peace."]
+        answer: "Long ago the Romans did not have peace in the city."
+        explain: "*habēbant* has **-ba-**: past, “they did not have.” *Rōmānī* is the subject; *pācem* is the direct object."
+        again:
+          ask: "Translate: *Prīnceps imperium tenēbat, et poētae prīncipem laudābant.*"
+          options: ["The princeps was holding power, and the poets used to praise the princeps.", "The princeps holds power, and the poets praise the princeps.", "The poets were holding power, and the princeps used to praise the poets."]
+          answer: "The princeps was holding power, and the poets used to praise the princeps."
+          explain: "*tenēbat* and *laudābant* both have **-ba-**: “was holding,” “used to praise.”"
+      - check: choice
+        ask: "In *Augustus urbem mūtābat*, what tells you the action was going on in the past?"
+        options: ["the -ba- before the ending of mūtābat", "the -m on urbem", "the -us on Augustus"]
+        answer: "the -ba- before the ending of mūtābat"
+        explain: "The **-ba-** before the ending: *mūtābat*, “he was changing.”"
+        again:
+          ask: "In *Rōmānī urbem regēbant*, what tells you the action was going on in the past?"
+          options: ["the -ēba- in regēbant", "the -ī on Rōmānī", "the -em on urbem"]
+          answer: "the -ēba- in regēbant"
+          explain: "*regēbant*: 3rd conjugation **-ē-** + **-ba-** + **-nt**, “they were ruling.”"
+      - check: type
+        ask: "Write in Latin: “We used to see the city.”"
+        answer: ["urbem vidēbāmus", "vidēbāmus urbem"]
+        explain: "*urbem* (the direct object) + *vidē-bāmus* (we used to see): **Urbem vidēbāmus.**"
+        again:
+          ask: "Write in Latin: “They were ruling the city.”"
+          answer: ["urbem regēbant", "regēbant urbem"]
+          explain: "*urbem* + *reg-ē-bant* (they were ruling): **Urbem regēbant.**"
+      - check: choice
+        ask: "Write in Latin: “The soldiers were fighting for the fatherland.”"
+        options: ["Mīlitēs prō patriā pugnābant.", "Mīlitēs prō patriā pugnant.", "Mīles prō patriā pugnābat."]
+        answer: "Mīlitēs prō patriā pugnābant."
+        explain: "Soldiers (plural) were fighting: *mīlitēs* + *pugnā-bant*. **Mīlitēs prō patriā pugnābant.**"
+
+  - kind: reading
+    title: The story
+    why: "How Octavian became Augustus, told in the imperfect."
+    screens:
+      - page: |
+          ## Before you read: from Octavian to Augustus
+
+          - After Actium and Alexandria, Octavian was the last general standing. He controlled the army,
+            the provinces, and Egypt’s money.
+          - A group of senators had killed Julius Caesar. Octavian did not want to make the same mistake.
+          - In 27 BCE Octavian stood before the Senate and said he was giving the Republic back to the
+            Senate and the people of Rome.
+          - The Senate thanked him with a new name: **Augustus**, “the revered one.”
+          - Rome still had consuls, a Senate, and elections. But Augustus kept the army and the money, and
+            he ruled for over 40 years.
+          - He called himself *prīnceps*, “first citizen,” never king. Historians call this the beginning
+            of the Roman Empire.
+
+          As you read, ask: was the Republic really given back? Why did Romans tell this story?
+      - page: |
+          Now read **Fābula dē Augustō** in the Reader. Tap any word you don't know. For each sentence:
+
+          - Circle the verb in your head: is it singular or plural?
+          - Find the subject, and make sure it agrees with the verb's ending.
+          - Look for **-ba-** before the ending: was it going on in the past?
+          - Translate.
+
+          Answer every question as you go. If you have your class packet, translate the red-box Core
+          sentences (1, 2, 3, 8, 9) there too.
+    stories: [augustus]
+
+  - kind: exit
+    title: Exit ticket
+    why: "No help on these: they show your teacher what you learned today. Translate in your own words."
+    screens:
+      - check: choice
+        ask: "Is *regēbāmus* present or imperfect? How do you know?"
+        options: ["Imperfect: -bā- comes right before the ending.", "Present: it ends in -mus.", "Imperfect: it ends in -mus."]
+        answer: "Imperfect: -bā- comes right before the ending."
+      - check: type
+        ask: "Write in Latin: “The farmer was carrying water.”"
+        answer: ["agricola aquam portābat", "aquam agricola portābat", "agricola portābat aquam"]
+      - check: written
+        ask: "Translate: *Poētae prīncipem laudābant.*"
+        model: "The poets were praising the princeps."
+        also:
+          - "The poets used to praise the princeps."
+          - "The poets were praising the leader."
+          - "The poets used to praise the first citizen."
+          - "The poets were praising the prince."
+        flag:
+          - "The poets praised the emperor."
+          - "The poets used to praise the emperor."
+          - "The poets were praising the emperor."
+        tells: ["emperor"]
+      - check: written
+        ask: "Translate: *Itaque Augustus sōlus Rōmam regēbat: nōmen erat prīnceps, sed imperium erat rēgis.*"
+        model: "And so Augustus alone was ruling Rome: his title was princeps, but his power was a king's."
+        also:
+          - "And so Augustus alone used to rule Rome: the name was princeps, but the power was of a king."
+          - "And so Augustus was ruling Rome alone: his name was princeps but his power was the king's."
+        # What machine translation gives for it, as best we can predict: add the
+        # real ones on the lesson's page (Teacher dashboard -> Self-paced lessons).
+        flag:
+          - "Therefore Augustus alone ruled Rome: the name was prince, but the empire was the king's."
+          - "Therefore, Augustus ruled Rome alone: his name was prince, but his power was that of a king."
+          - "Augustus therefore ruled Rome alone: his title was princeps, but his power was that of a king."
+          - "And so Augustus ruled Rome alone: in name he was 'first citizen,' but in power he was a king."
+          - "Thus Augustus alone governed Rome; his title was princeps, but his authority was that of a king."
+        tells: ["therefore", "thus", "that of a king", "authority", "governed", "in name"]
+      - check: written
+        ask: "Augustus said he gave the Republic back. What did he keep for himself? One sentence."
+        model: "He kept the army and the money."

@@ -5,6 +5,9 @@
 {# The page a student screenshots and emails to the teacher. Everything the
    teacher needs to give a grade is on one screen: who, which lesson, when,
    each section, the exit ticket, and a code the teacher can check. #}
+{% if just_flagged %}<div class="mod-flag">⚑ <strong>Your last answer has been flagged.</strong> It reads like a machine
+  translation (Google Translate or an AI), not like a Latin I student's own work. It goes to your teacher with the
+  flag.</div>{% endif %}
 <div class="mod-report">
   <div class="mod-report-top">
     <div>
@@ -12,7 +15,8 @@
       <h1>{{ m.title }}</h1>
       {% if m.date %}<div class="small">Class of {{ m.date | longday }}</div>{% endif %}
     </div>
-    <div class="mod-report-id"><div class="small muted">Student ID</div><strong>{{ student }}</strong></div>
+    <div class="mod-report-id"><div class="small muted">Student ID</div><strong>{{ student }}</strong>
+      <div class="small muted">Code <strong class="mod-code">{{ pr.code }}</strong></div></div>
   </div>
 
   <p class="mod-report-status {{ 'done' if pr.done }}">
@@ -32,16 +36,16 @@
         {% endif %}
       </td>
     </tr>
-    {% if s.kind == 'exit' %}{% for w in s.written %}
+    {% for w in s.written or [] %}
     <tr class="mod-written-row"><td colspan="3"><div class="small muted">{{ mod_md(w.ask) | striptags }}</div>
-      {% if w.text %}<div class="mod-written-text">{{ w.text }}</div>{% else %}<div class="muted">Not answered yet.</div>{% endif %}</td></tr>
-    {% endfor %}{% endif %}
+      {% if w.text %}<div class="mod-written-text">{{ w.text }}</div>{% else %}<div class="muted">Not answered yet.</div>{% endif %}
+      {% if w.flagged %}<div class="mod-flag-line">⚑ Flagged: matches a machine translation</div>{% endif %}</td></tr>
+    {% endfor %}
     {% endfor %}
   </table>
 
   <div class="mod-report-foot">
     <span>Checked {{ now | daytime }}</span>
-    <span>Code <strong class="mod-code">{{ pr.code }}</strong></span>
   </div>
 </div>
 
@@ -50,7 +54,8 @@
   <ol>
     <li><strong>Take a screenshot.</strong> On a Chromebook, press <kbd>Ctrl</kbd> and the
       <strong>Show windows</strong> key <span class="kbd-icon" aria-hidden="true">▭‖</span> (top row, above the 6) at
-      the same time. The whole box above must be in it.</li>
+      the same time. The whole box above must be in it: if it doesn't fit, press <kbd>Ctrl</kbd> and
+      <kbd>−</kbd> to zoom out first (<kbd>Ctrl</kbd> and <kbd>0</kbd> puts it back).</li>
     <li><strong>Open your school email</strong> and start a new message
       {% if email %}to <strong>{{ email }}</strong>{% else %}to your Latin teacher{% endif %}.</li>
     <li><strong>Subject:</strong> Latin lesson{% if m.date %}, {{ m.date | longday }}{% endif %}, {{ student }}</li>

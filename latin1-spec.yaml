@@ -946,8 +946,8 @@ nodes:
   - id: MS-094
     label: Imperfect tense — meaning and aspect
     unit: 3
-    week: 2026-12-14
-    day: 2026-12-14
+    week: 2026-11-30   # Week 15 class packet (moved from Dec 14)
+    day: 2026-11-30
     vehicle: lesson
     prereqs: [MS-039]
     assess: [explain, translate]
@@ -955,8 +955,8 @@ nodes:
   - id: MS-095
     label: Imperfect active indicative — the -ba- marker, first and second conjugation
     unit: 3
-    week: 2026-12-14
-    day: 2026-12-14
+    week: 2026-11-30   # Week 15 class packet (moved from Dec 14)
+    day: 2026-11-30
     vehicle: lesson
     prereqs: [MS-094, MS-034]
     assess: [produce, parse]
@@ -964,8 +964,8 @@ nodes:
   - id: MS-096
     label: Imperfect active indicative — third and fourth conjugation
     unit: 3
-    week: 2026-12-14
-    day: 2026-12-14
+    week: 2026-11-30   # Week 15 class packet (moved from Dec 14)
+    day: 2026-11-30
     vehicle: lesson
     prereqs: [MS-095, MS-072]
     assess: [produce, parse]
@@ -982,8 +982,8 @@ nodes:
   - id: MS-098
     label: Future active indicative — the -bi- marker, first and second conjugation
     unit: 3
-    week: 2026-12-14
-    day: 2026-12-15
+    week: 2026-11-30   # Week 15 class packet (moved from Dec 14)
+    day: 2026-12-01
     vehicle: lesson
     prereqs: [MS-034]
     assess: [produce, parse]
@@ -991,8 +991,8 @@ nodes:
   - id: MS-099
     label: Future active indicative — the -a-/-e- marker, third and fourth conjugation
     unit: 3
-    week: 2026-12-14
-    day: 2026-12-15
+    week: 2026-11-30   # Week 15 class packet (moved from Dec 14)
+    day: 2026-12-03
     vehicle: lesson
     prereqs: [MS-098, MS-072]
     assess: [produce, parse]
@@ -1009,8 +1009,8 @@ nodes:
   - id: MS-101
     label: Distinguishing present, imperfect, and future by marker
     unit: 3
-    week: 2026-12-14
-    day: 2026-12-15
+    week: 2026-11-30   # Week 15 class packet (moved from Dec 14)
+    day: 2026-12-02
     vehicle: lesson
     prereqs: [MS-096, MS-099]
     assess: [parse, explain]

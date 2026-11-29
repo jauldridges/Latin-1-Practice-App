@@ -237,3 +237,25 @@ words:
   - {latin: "circum", en: ["around"], week: "week_of_nov_16", entry: "circum (+ acc.)"}
   - {latin: "prope", en: ["near"], week: "week_of_nov_16", entry: "prope (+ acc.)"}
   - {latin: "super", en: ["over", "above", "on top of"], week: "week_of_nov_16", entry: "super (+ acc.)"}
+
+  # --- week of Nov 30 — Week 15 class packet: Vocabulary Parts A and B ---
+  # Part A (Monday November 30): meanings as the Day 1 slides give them.
+  - {latin: "prīnceps", en: ["leader", "first citizen", "princeps", "chief"], week: "week_of_nov_30", entry: "prīnceps, prīncipis, m."}
+  - {latin: "imperium", en: ["power", "command", "empire", "rule"], week: "week_of_nov_30", entry: "imperium, imperiī, n."}
+  - {latin: "urbs", en: ["city"], week: "week_of_nov_30", entry: "urbs, urbis, f."}
+  - {latin: "pāx", en: ["peace"], week: "week_of_nov_30", entry: "pāx, pācis, f."}
+  - {latin: "tempus", en: ["time"], week: "week_of_nov_30", entry: "tempus, temporis, n."}
+  - {latin: "aetās", en: ["age", "era", "time of life", "lifetime"], week: "week_of_nov_30", entry: "aetās, aetātis, f."}
+  - {latin: "ōlim", en: ["once", "long ago", "someday", "once upon a time", "one day"], week: "week_of_nov_30"}
+  - {latin: "mūtō", en: ["I change", "change"], week: "week_of_nov_30", entry: "mūtō, mūtāre"}
+  - {latin: "regō", en: ["I rule", "rule", "I guide", "guide"], week: "week_of_nov_30", entry: "regō, regere"}
+  # Part B (Tuesday December 1): the packet leaves the meanings blank, so these
+  # are the usual ones, for the teacher to check against the Day 2 slides.
+  - {latin: "carmen", en: ["song", "poem"], week: "week_of_nov_30", entry: "carmen, carminis, n."}
+  - {latin: "liber", en: ["book"], week: "week_of_nov_30", entry: "liber, librī, m."}
+  - {latin: "aureus", en: ["golden", "of gold"], week: "week_of_nov_30", entry: "aureus, aurea, aureum"}
+  - {latin: "maneō", en: ["I remain", "remain", "I stay", "stay"], week: "week_of_nov_30", entry: "maneō, manēre"}
+  - {latin: "iuvō", en: ["I help", "help", "I aid", "aid"], week: "week_of_nov_30", entry: "iuvō, iuvāre"}
+  - {latin: "canō", en: ["I sing", "sing"], week: "week_of_nov_30", entry: "canō, canere"}
+  - {latin: "colō", en: ["I farm", "farm", "I cultivate", "cultivate", "I worship", "worship", "I honor", "honor"], week: "week_of_nov_30", entry: "colō, colere"}
+  - {latin: "mox", en: ["soon"], week: "week_of_nov_30"}

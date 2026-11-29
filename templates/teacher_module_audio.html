@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Record: {{ m.title }} — Latin I{% endblock %}
+{% block subtitle %}lessons{% endblock %}
+{% block content %}
+<p class="small"><a href="{{ url_for('teacher_module', slug=m.slug) }}">← {{ m.title }}</a></p>
+<h1>Record this lesson</h1>
+<p class="small muted">Each page of the lesson and each Latin sentence in a check, in the order students meet them.
+  Press <strong>Record</strong>, read it, press <strong>Stop</strong>: it saves, plays back, and the next Record
+  button is ready (<strong>Enter</strong> starts and stops). Students get a <strong>🔊 Listen</strong> button on
+  every page you've recorded; pages you haven't stay silent. Read a page the way you'd teach it, Latin and English
+  together. A page can run a minute and a half.</p>
+<p class="small muted">The new words use your vocabulary recordings (Teacher dashboard → Record the vocabulary).
+  If you change a page's wording later, it needs a new recording.</p>
+
+<div class="audio-progress"><strong id="nrec">{{ recorded }}</strong> of {{ total }} recorded</div>
+<div id="recmsg" class="recmsg" aria-live="polite"></div>
+
+{% set ns = namespace(opened=false) %}
+{% for grp in groups %}
+{% set open_it = not ns.opened and grp.done < grp.rows | length %}
+{% if open_it %}{% set ns.opened = true %}{% endif %}
+<details class="week" {{ 'open' if open_it }}>
+  <summary><span class="week-name">{{ grp.label }}</span>
+    <span class="small muted wkcount">{{ grp.done }} of {{ grp.rows | length }}</span></summary>
+  <ul class="recwords di-recs">
+    {% for r in grp.rows %}
+    <li id="c-{{ r.key }}" class="{{ 'has' if r.has }}" data-label="{{ r.text | striptags | truncate(40, True, '…') }}">
+      <span class="recword">
+        {% if r.kind == 'page' %}<span class="small muted">Page</span><div class="mod-page small">{{ mod_md(r.text) }}</div>
+        {% else %}<em class="la">{{ r.text }}</em>{% endif %}
+      </span>
+      <span class="recbtns">
+        <button type="button" class="minibtn rec" data-key="{{ r.key }}" data-max="{{ r.max }}"
+                data-hint="{{ 'read the page' if r.kind == 'page' else 'read it' }}">● Record</button>
+        <button type="button" class="minibtn say" data-src="{{ mod_say_src(r.text) }}"
+                {{ 'hidden' if not r.has }} aria-label="Play it">▶</button>
+        {% if r.has %}
+        <form method="post" action="{{ url_for('teacher_module_audio_delete') }}" class="inline"
+              onsubmit="return confirm('Delete this recording?')">
+          <input type="hidden" name="key" value="{{ r.key }}"><input type="hidden" name="slug" value="{{ m.slug }}">
+          <button class="minibtn del" type="submit" aria-label="Delete it">✕</button>
+        </form>
+        {% endif %}
+      </span>
+    </li>
+    {% endfor %}
+  </ul>
+</details>
+{% endfor %}
+
+<script src="{{ url_for('static', filename='recorder.js') }}" data-save-url="{{ url_for('teacher_module_audio_save') }}"
+        data-rate="16000" data-max="15000"></script>
+{% endblock %}

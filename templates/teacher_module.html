@@ -8,6 +8,8 @@
 <p class="small muted">{% if m.date %}Class of {{ m.date | longday }} · {% endif %}{% if published %}Published{% else %}<strong>Not published</strong>{% endif %}
   {% if m.source %} · {{ m.source }}{% endif %}</p>
 {% if problems %}<div class="flags small"><ul>{% for p in problems %}<li>{{ p }}</li>{% endfor %}</ul></div>{% endif %}
+<p><a class="bigbtn secondary" href="{{ url_for('teacher_module_audio', slug=m.slug) }}">🎙 Record this lesson</a>
+  <span class="small muted">{{ audio_done }} of {{ audio_total }} pages and sentences recorded.</span></p>
 
 <h2>The class</h2>
 <p class="small muted">The same results students see on their progress page. A screenshot's code should match
@@ -28,7 +30,7 @@
       <span class="mod-st mod-st-{{ s.state | replace(' ', '-') }}">{{ {'done': '✓', 'started': '◐', 'not started': '○'}[s.state] }}</span>
       {% if s.kind == 'reading' %}{% for st in s.stories %}{{ st.right }}/{{ st.total }}{% endfor %}
       {% elif s.checks %}{{ s.right }}/{{ s.checks }}{% endif %}
-      {% for w in s.written or [] %}{% if w.text %}<div class="mod-written-text small">{{ w.text }}</div>{% endif %}{% endfor %}
+      {% for w in s.written or [] %}{% if w.text %}<div class="mod-written-text small">{% if w.flagged %}<span class="mod-flag-line">⚑ machine translation?</span> {% endif %}{{ w.text }}</div>{% endif %}{% endfor %}
     </td>
     {% endfor %}
     <td><strong class="mod-code">{{ pr.code }}</strong></td>
@@ -38,7 +40,7 @@
 </table>
 </div>
 <p class="small muted">Numbers are right on the first try, out of the section's checks (story: questions right
-  the first time).</p>
+  the first time). ⚑ marks a written answer that matched a machine translation: the student was told it was flagged.</p>
 
 <h2>Every screen</h2>
 {% for sec in m.sections %}
@@ -57,7 +59,20 @@
         {% elif c.show %}<em class="la">{{ mod_md(c.show) | striptags }}</em>{% endif %}
         {% if c.type == 'choice' %}→ {% for o in c.options %}{% if o in c.answer %}<strong>{{ mod_md(o) | striptags }}</strong>{% else %}<span class="muted">{{ mod_md(o) | striptags }}</span>{% endif %}{{ ' · ' if not loop.last }}{% endfor %}
         {% elif c.type == 'type' %}→ <strong>{{ c.answer | join(' / ') }}</strong>
-        {% elif c.type == 'written' %}→ <span class="muted">written, for you to read</span>{% if c.model %} · model: {{ c.model }}{% endif %}{% endif %}
+        {% elif c.type == 'written' %}→ <span class="muted">written, for you to read</span>{% if c.model %} · model: {{ c.model }}{% endif %}
+          {% if c.flag or c.also is defined %}
+          <div class="mod-flagbox" id="flags-{{ c.id }}">
+            {% if c.flag %}<div class="muted">Flagged if it matches one of these machine translations:</div>
+            <ul>{% for f in c.flag %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}
+            {% if c.tells %}<div class="muted">Tell-tale words: {{ c.tells | join(', ') }}</div>{% endif %}
+            <form method="post" action="{{ url_for('teacher_modules') }}">
+              <input type="hidden" name="slug" value="{{ m.slug }}"><input type="hidden" name="check" value="{{ c.id }}">
+              <label class="muted">Add your own: paste what Google Translate or ChatGPT gives for this sentence, one per line</label>
+              <textarea name="flags" rows="3">{{ (pasted.get(c.id) or []) | join('\n') }}</textarea>
+              <button class="minibtn" type="submit">Save</button>
+            </form>
+          </div>
+          {% endif %}{% endif %}
         {% if c.explain %}<div class="muted">If missed: {{ mod_md(c.explain) | striptags }}</div>{% endif %}
       </div>
       {% endfor %}

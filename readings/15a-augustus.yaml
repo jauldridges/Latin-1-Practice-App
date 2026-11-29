@@ -1,0 +1,245 @@
+# A Reader passage. See readings.py for the format and README "Reader".
+#
+# Source: Latin I — Week 15 story packet, Day 1 (Monday November 30).
+#   new:    words underlined in the packet, glossed as the packet glosses them.
+#   words:  every other word, so a student can tap anything. These glosses
+#           were added for the app; the packet doesn't have them. An
+#           imperfect verb is glossed "was ___ing, used to ___", as the class
+#           packet teaches it.
+#   core:   the packet's Core sentences (number in a red box): 1, 2, 3, 8, 9.
+#
+# Questions, in story order: p1, p2, p3, p8, p9 are the class packet's Stretch
+# questions (Day 1 Practice), with the model answers from the Day 1 slides;
+# q1-q2 are the app's own quick checks.
+
+slug: augustus
+title: "Fābula dē Augustō"
+source: "Latin I — Week 15 story packet, Day 1 (Monday November 30)"
+week: 2026-11-30            # Monday of the week it was taught: a quiz on that week lists it
+paragraphs: [[1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11]]
+
+sentences:
+  - n: 1
+    core: true
+    text: "Ōlim duo cōnsulēs urbem Rōmam regēbant, et populus Rōmānus cōnsulēs creābat."
+    new:
+      duo cōnsulēs: "two consuls · Subject"
+      creābat: "from creō: elect"
+    words:
+      Ōlim: "once, long ago"
+      urbem: "city · Direct Object, accusative"
+      Rōmam: "Rome · Direct Object, accusative (the city of Rome)"
+      regēbant: "were ruling, used to rule — from regō (imperfect)"
+      et: "and"
+      populus: "people · Subject, nominative"
+      Rōmānus: "Roman — it describes populus"
+      cōnsulēs: "consuls · Direct Object, accusative plural"
+
+  - n: 2
+    core: true
+    text: "Senātōrēs cōnsilia dabant, et nēmō sōlus imperium tenēbat."
+    new:
+      Senātōrēs: "the senators · Subject"
+      nēmō: "no one · Subject"
+      sōlus: "alone"
+    words:
+      cōnsilia: "advice, plans · Direct Object, accusative plural"
+      dabant: "were giving, used to give — from dō (imperfect)"
+      et: "and"
+      imperium: "power, command · Direct Object, accusative"
+      tenēbat: "was holding, used to hold — from teneō (imperfect)"
+
+  - n: 3
+    core: true
+    text: "Sed multōs annōs Rōmānī contrā Rōmānōs pugnābant, et cīvēs pācem nōn habēbant."
+    new:
+      multōs annōs: "for many years"
+      cīvēs: "the citizens · Subject"
+    words:
+      Sed: "but"
+      Rōmānī: "Romans · Subject, nominative plural"
+      contrā: "against (+ acc.)"
+      Rōmānōs: "Romans · accusative, after contrā"
+      pugnābant: "were fighting — from pugnō (imperfect)"
+      et: "and"
+      pācem: "peace · Direct Object, accusative"
+      nōn: "not"
+      habēbant: "had, were having — from habeō (imperfect)"
+
+  - n: 4
+    text: "Nunc Octāvius exercitum, prōvinciās, et pecūniam habet."
+    new:
+      exercitum: "the army · Direct Object"
+    words:
+      Nunc: "now"
+      Octāvius: "Octavius · Subject, nominative"
+      prōvinciās: "provinces · Direct Object, accusative plural"
+      et: "and"
+      pecūniam: "money · Direct Object, accusative"
+      habet: "has — from habeō"
+
+  - n: 5
+    text: "In senātū Octāvius dīcit: “Rem pūblicam senātuī et populō reddō.”"
+    new:
+      senātū: "the Senate · ablative"
+      Rem pūblicam: "the Republic · Direct Object"
+      senātuī: "to the Senate · dative"
+      reddō: "I give back"
+    words:
+      In: "in (+ abl.)"
+      Octāvius: "Octavius · Subject, nominative"
+      dīcit: "says — from dīcō"
+      et: "and"
+      populō: "to the people · dative"
+
+  - n: 6
+    text: "Senātōrēs gaudent et Octāviō nōmen novum dant: Augustus."
+    new:
+      gaudent: "rejoice"
+      Augustus: "“the revered one”"
+    words:
+      Senātōrēs: "the senators · Subject, nominative plural"
+      et: "and"
+      Octāviō: "to Octavius · dative"
+      nōmen: "name · Direct Object, accusative"
+      novum: "new — it describes nōmen"
+      dant: "give — from dō"
+
+  - n: 7
+    text: "Augustus sē rēgem nōn vocat, sed prīncipem, “prīmum cīvem.”"
+    new:
+      sē: "himself · accusative"
+      prīmum cīvem: "first citizen"
+    words:
+      Augustus: "Augustus · Subject, nominative"
+      rēgem: "king · accusative"
+      nōn: "not"
+      vocat: "calls — from vocō"
+      sed: "but"
+      prīncipem: "princeps, first citizen · accusative"
+
+  - n: 8
+    core: true
+    text: "Rōmānī cōnsulēs adhūc creābant, sed Augustus exercitum et pecūniam tenēbat."
+    new:
+      adhūc: "still"
+      creābant: "from creō: elect"
+      exercitum: "the army · Direct Object"
+    words:
+      Rōmānī: "Romans · Subject, nominative plural"
+      cōnsulēs: "consuls · Direct Object, accusative plural"
+      sed: "but"
+      Augustus: "Augustus · Subject, nominative"
+      et: "and"
+      pecūniam: "money · Direct Object, accusative"
+      tenēbat: "was holding, kept — from teneō (imperfect)"
+
+  - n: 9
+    core: true
+    text: "Itaque Augustus sōlus Rōmam regēbat: nōmen erat prīnceps, sed imperium erat rēgis."
+    new:
+      Itaque: "and so"
+      sōlus: "alone"
+      erat: "was"
+    words:
+      Augustus: "Augustus · Subject, nominative"
+      Rōmam: "Rome · Direct Object, accusative"
+      regēbat: "was ruling, used to rule — from regō (imperfect)"
+      nōmen: "name, title · Subject, nominative"
+      prīnceps: "princeps, first citizen · nominative"
+      sed: "but"
+      imperium: "power · Subject, nominative"
+      rēgis: "of a king · genitive"
+
+  - n: 10
+    text: "Post bella multa populus pācem amābat, et paucī rem pūblicam veterem dēsīderābant."
+    new:
+      paucī: "few people · Subject"
+      rem pūblicam: "the Republic · Direct Object"
+      veterem: "old"
+      dēsīderābant: "from dēsīderō: miss, long for"
+    words:
+      Post: "after (+ acc.)"
+      bella: "wars · accusative, after post"
+      multa: "many — it describes bella"
+      populus: "the people · Subject, nominative"
+      pācem: "peace · Direct Object, accusative"
+      amābat: "loved, used to love — from amō (imperfect)"
+      et: "and"
+
+  - n: 11
+    text: "Rōmānī hanc fābulam nārrant: Augustus urbem et pācem servābat. Sed lībertās Rōmānōrum ubi erat?"
+    new:
+      hanc fābulam: "this story · Direct Object"
+      lībertās: "freedom · Subject"
+      erat: "was"
+    words:
+      Rōmānī: "Romans · Subject, nominative plural"
+      nārrant: "tell — from nārrō"
+      Augustus: "Augustus · Subject, nominative"
+      urbem: "city · Direct Object, accusative"
+      et: "and"
+      pācem: "peace · Direct Object, accusative"
+      servābat: "was saving — from servō (imperfect)"
+      Sed: "but"
+      Rōmānōrum: "of the Romans · genitive plural"
+      ubi: "where"
+
+questions:
+  - id: p1
+    ask: "Who used to rule Rome long ago, and who chose them?"
+    look: [1]
+    hint: {1: "duo cōnsulēs urbem Rōmam regēbant"}
+    model: "Two consuls. The Roman people elected them."
+
+  - id: p2
+    ask: "Sentence 2 says no one held power alone. Why would Romans want it that way? Think back to the kings."
+    look: [2]
+    hint: {2: "nēmō sōlus imperium tenēbat"}
+    model: >-
+      After the kings, Romans feared one man with all the power, so two
+      consuls and the Senate shared it.
+
+  - id: p3
+    ask: "What was wrong in Rome for many years? How does that help explain sentence 10?"
+    look: [3, 10]
+    hint: {3: "Rōmānī contrā Rōmānōs pugnābant", 10: "populus pācem amābat"}
+    model: >-
+      Romans fought Romans and had no peace. After so many wars, people wanted
+      peace more than the old Republic.
+
+  - id: q1
+    ask: "Sentence 5: What does Octavius say he is giving back, and to whom?"
+    look: [5]
+    hint: {5: "Rem pūblicam senātuī et populō reddō"}
+    options:
+      a: "the Republic, to the Senate and the people"
+      b: "the army, to the consuls"
+      c: "the money, to the citizens"
+      d: "the provinces, to the senators"
+    answer: a
+
+  - id: q2
+    ask: "Sentence 7: What does Augustus call himself?"
+    look: [7]
+    hint: {7: "sed prīncipem"}
+    options:
+      a: "princeps, “first citizen”"
+      b: "king"
+      c: "consul"
+      d: "senator"
+    answer: a
+
+  - id: p8
+    ask: "Compare sentence 8 with sentence 5. Did Augustus really give the Republic back?"
+    look: [5, 8]
+    hint: {8: "sed Augustus exercitum et pecūniam tenēbat"}
+    model: "Not really. Romans still elected consuls, but Augustus kept the army and the money."
+
+  - id: p9
+    ask: "Sentence 11 asks where the Romans’ freedom was. What is your answer? Use the story."
+    look: [9, 11]
+    hint: {9: "nōmen erat prīnceps, sed imperium erat rēgis", 11: "Sed lībertās Rōmānōrum ubi erat"}
+    model: >-
+      Strong answers weigh peace against freedom and use sentences 8–10:
+      Augustus brought peace but held the real power.

@@ -21,13 +21,25 @@
 {% for r in rows %}{% set m = r.m %}
 <div class="card">
   <div class="small muted">{% if m.date %}{{ m.date | longday }}{% endif %}
-    · {% if r.published %}<span class="pill solid">Published</span>{% else %}<span class="pill notyet">Not published</span>{% endif %}</div>
+    · {% if r.published %}<span class="pill solid">Published</span>{% elif r.publish_at_ts %}<span class="pill shaky">Publishes {{ r.publish_at_ts | daytime }}</span>{% else %}<span class="pill notyet">Not published</span>{% endif %}</div>
   <h2>{{ m.title }}</h2>
   <p class="small">{{ m.sections | length }} sections, {{ m.screens | length }} screens ·
     {{ r.started }} of {{ n_students }} students started, {{ r.finished }} finished</p>
   {% if r.problems %}<div class="flags small"><ul>{% for p in r.problems %}<li>{{ p }}</li>{% endfor %}</ul></div>{% endif %}
+  {% if not r.published or r.publish_at %}
+  <form method="post" class="mod-schedule">
+    <input type="hidden" name="slug" value="{{ m.slug }}">
+    <label class="small" for="at-{{ m.slug }}"><strong>Publish automatically at</strong> (school time)</label>
+    <div class="mod-schedule-row">
+      <input id="at-{{ m.slug }}" type="datetime-local" name="publish_at" value="{{ r.publish_at }}">
+      <button class="minibtn" type="submit">Save</button>
+      {% if r.publish_at %}<button class="minibtn" type="submit" name="publish_at" value="">Clear</button>{% endif %}
+    </div>
+  </form>
+  {% endif %}
   <div class="lesson-row-btns">
     <a class="bigbtn secondary" href="{{ url_for('teacher_module', slug=m.slug) }}">Results and every screen</a>
+    <a class="bigbtn secondary" href="{{ url_for('teacher_module_audio', slug=m.slug) }}">🎙 Record it</a>
     <form method="post" class="inline">
       <input type="hidden" name="slug" value="{{ m.slug }}">
       {% if r.published %}<input type="hidden" name="publish" value="no"><button class="bigbtn secondary" type="submit">Unpublish</button>

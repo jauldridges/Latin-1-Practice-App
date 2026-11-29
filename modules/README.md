@@ -19,6 +19,10 @@ sections:                             # in order; kinds: vocab, learn, reading, 
     why: "One line in the box on the section's first screen."
     words: week_of_nov_30             # every word that week in vocab.yaml,
     # words: [cum, sine, "in (+ abl.)"]   # or these headwords (vocab.yaml `latin:`)
+    examples:                         # optional, from the vocabulary slides
+      prīnceps: {la: "Augustus est prīnceps Rōmae.", en_ex: "Augustus is the first citizen of Rome.",
+                 from: "prince, principal; Spanish príncipe"}
+    screens: [...]                    # optional: checks after the words (derivatives, say)
 
   - kind: learn
     title: The ablative of place
@@ -76,12 +80,30 @@ sections:                             # in order; kinds: vocab, learn, reading, 
         ...
       - check: written                # read by the teacher; never scored
         ask: "Translate: ..."
-        model: "..."                  # shown to the teacher only
+        model: "..."                  # our model answer, shown to the teacher only
+        also: ["...", "..."]          # other versions a student might write (never flagged)
+        flag: ["...", "..."]          # what Google Translate / an AI gives: an answer that
+                                      #  is nearly one of these, and clearly closer to it than
+                                      #  to ours, is flagged (modules.machine_match). The
+                                      #  teacher can paste more on the lesson's page.
+        tells: ["therefore", "thus"]  # words a Latin I student wouldn't reach for: with
+                                      #  one of these, a looser match is flagged
 ```
 
 Vocabulary pages are made from `vocab.yaml`: five words to a page (with the
 teacher's recordings), then a check on each (Latin → English; a miss brings
 English → Latin). Add a week's words to `vocab.yaml` first.
+
+A flagged answer is saved (no second try), the student is told it was
+flagged, and it shows on their progress page and the teacher's. Keep flags
+to longer, harder sentences: on a four-word sentence a student's honest
+version can match a machine's.
+
+Publishing: Publish now, or **Publish automatically at** a date and time
+(school time) on Teacher dashboard → Self-paced lessons. Recordings: each
+lesson's **Record it** page lists every page and every Latin sentence in a
+check; students get a 🔊 Listen button on what's recorded. Editing a page's
+text asks for a new recording.
 
 Every lesson needs an exit ticket. `tests/test_modules.py` loads every file
 here and walks it through.

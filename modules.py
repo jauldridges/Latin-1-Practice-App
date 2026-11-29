@@ -130,6 +130,11 @@ def _check(raw, sid, n, where):
     else:                                                # written: read by the teacher
         c["answer"] = []
         c["model"] = raw.get("model") or ""
+        # A translation can carry machine translations to flag: what Google
+        # Translate or an AI writes, which a Latin I student wouldn't.
+        c["also"] = [str(x) for x in raw.get("also") or []]          # other fine student versions
+        c["flag"] = [str(x) for x in raw.get("flag") or []]
+        c["tells"] = [str(x).lower() for x in raw.get("tells") or []]
     if raw.get("again"):
         again = dict(raw["again"])
         again.setdefault("check", t)
@@ -142,16 +147,19 @@ def _bare(word):
     return answercheck.strip_macrons(re.sub(r"[^\wĀ-ſ]", "", word)).lower()
 
 
-def _vocab_screens(sid, words, all_words):
+def _vocab_screens(sid, words, all_words, examples=None):
     """Five words to a page, then a check on each. The "new one" after a miss
-    is the same word the other way round."""
+    is the same word the other way round. examples: {latin: {la, en, from}},
+    a word's example sentence and derivatives from the slides."""
+    examples = examples or {}
     out = []
     pool = [w for w in all_words if w.get("en")]
     for start in range(0, len(words), WORDS_PER_PAGE):
         chunk = words[start:start + WORDS_PER_PAGE]
         out.append({"id": "%s-w%d" % (sid, start), "kind": "words",
-                    "words": [{"latin": w["latin"], "entry": w.get("entry") or w["latin"],
-                               "en": ", ".join(w["en"][:3])} for w in chunk]})
+                    "words": [dict({"latin": w["latin"], "entry": w.get("entry") or w["latin"],
+                                    "en": ", ".join(w["en"][:3])}, **(examples.get(w["latin"]) or {}))
+                              for w in chunk]})
         for k, w in enumerate(chunk):
             rnd = random.Random("%s|%s" % (sid, w["latin"]))
             others = [o for o in pool if o["en"][0] != w["en"][0] and o["latin"] != w["latin"]]
@@ -198,7 +206,7 @@ def build(raw, words_by_week=None, all_words=()):
                     raise ValueError("%s: not in vocab.yaml: %s" % (sid, ", ".join(missing)))
             if not chosen:
                 raise ValueError("%s: no words found for %r" % (sid, spec))
-            sec["screens"] += _vocab_screens(sid, chosen, all_words)
+            sec["screens"] += _vocab_screens(sid, chosen, all_words, sraw.get("examples"))
         n = 0
         for scr in sraw.get("screens") or []:
             n += 1
@@ -283,6 +291,54 @@ def current(m, run):
     return m["screens"][run["pos"]], "screen"
 
 
+# --------------------------------------------------------------------------
+# Machine translations
+# --------------------------------------------------------------------------
+
+FLAG_AT = 0.82            # this close to a machine translation...
+FLAG_MARGIN = 0.12        # ...and this much closer to it than to our model answer
+TELL_AT = 0.6             # with a tell-tale word, a looser match is enough
+
+
+def _words(text):
+    t = answercheck.strip_macrons(str(text or "")).lower().replace("’", "'")
+    return re.sub(r"[^a-z' ]+", " ", t).split()
+
+
+def _sim(a, b):
+    import difflib
+    if not a or not b:
+        return 0.0
+    return difflib.SequenceMatcher(None, a, b).ratio()
+
+
+def machine_match(text, check, extra=()):
+    """{"flagged", "score", "match", "model_score"} for a written answer.
+
+    Flagged when the answer is nearly word for word one of the machine
+    translations (Google Translate's, an AI's) and clearly closer to it than
+    to our model answer and the other versions a student might write; or when
+    it has one of the check's tell-tale words (an English word a Latin I
+    student wouldn't reach for) and still follows a machine translation. A
+    student's own messy version, or ours, is never flagged."""
+    flags = list(check.get("flag") or []) + [f for f in extra if f]
+    ans = _words(text)
+    out = {"flagged": False, "score": 0.0, "match": "", "model_score": 0.0}
+    if len(ans) < 4 or not flags:
+        return out
+    ours = [check.get("model") or ""] + list(check.get("also") or [])
+    out["model_score"] = max(_sim(ans, _words(o)) for o in ours)
+    best = max(flags, key=lambda f: _sim(ans, _words(f)))
+    out["score"], out["match"] = _sim(ans, _words(best)), best
+    joined = " " + " ".join(ans) + " "
+    tell = any((" %s " % " ".join(_words(t))) in joined for t in check.get("tells") or [])
+    if out["score"] >= FLAG_AT and out["score"] >= out["model_score"] + FLAG_MARGIN:
+        out["flagged"] = True
+    elif tell and out["score"] >= TELL_AT and out["score"] > out["model_score"]:
+        out["flagged"] = True
+    return out
+
+
 def judge(check, value):
     t = check["type"]
     if t in ("choice", "tap"):
@@ -292,9 +348,10 @@ def judge(check, value):
     return "right" if (value or "").strip() else "blank"     # written: anything they write
 
 
-def answer(m, run, value, exit_section=False):
+def answer(m, run, value, extra_flags=None):
     """Apply an answer (or "next") to the run. Returns (run, outcome) with
-    outcome {"result", "check", "event"}."""
+    outcome {"result", "check", "event", "flagged"}. extra_flags: {check id:
+    [machine translations]} the teacher pasted in on the lesson's page."""
     scr, stage = current(m, run)
     if scr is None:
         return run, {"result": "next", "event": None}
@@ -328,14 +385,20 @@ def answer(m, run, value, exit_section=False):
             run["pending"] = {"stage": "explain", "check": scr["id"], "then": "next", "base": run["pending"]["base"]}
         return run, {"result": res, "event": event}
     # a first answer
+    flagged = None
     if scr["type"] == "written":
         run["written"][scr["id"]] = str(value)[:2000]
+        mm = machine_match(value, scr, (extra_flags or {}).get(scr["id"], ()))
+        if mm["flagged"]:
+            flagged = mm
+            run.setdefault("flags", {})[scr["id"]] = {"match": mm["match"], "score": round(mm["score"], 2)}
+            event["flagged"] = True
     run["answers"][scr["id"]] = {"first": right, "given": str(value)[:200]}
     if right or in_exit:
         _advance(m, run)
     else:
         run["pending"] = {"stage": "explain", "check": scr["id"], "then": "again", "base": scr["id"]}
-    return run, {"result": res if not in_exit else "saved", "event": event}
+    return run, {"result": res if not in_exit else "saved", "event": event, "flagged": flagged}
 
 
 def _advance(m, run):
@@ -402,17 +465,20 @@ def progress(m, run, events, stories):
                 a, rt, n = story_results(events, slug, n_q)
                 row["stories"].append({"slug": slug, "title": r.get("title", slug), "answered": a, "right": rt,
                                        "total": n})
-            if state != "not started" and row["stories"] and all(s["answered"] >= s["total"] for s in row["stories"]):
-                row["state"] = "done" if reached > last else state
-        if sec["kind"] == "exit":
-            row["written"] = [{"ask": s["ask"], "text": run["written"].get(s["id"], "")}
-                              for s in sec["screens"] if s["kind"] == "check" and s["type"] == "written"]
+            # a story is done when its questions are, not when the screen is passed
+            if row["stories"] and not all(s["answered"] >= s["total"] for s in row["stories"]):
+                row["state"] = "started" if reached >= first else "not started"
+        written = [s for s in sec["screens"] if s["kind"] == "check" and s["type"] == "written"]
+        if written:
+            row["written"] = [{"id": s["id"], "ask": s["ask"], "text": run["written"].get(s["id"], ""),
+                               "flagged": s["id"] in (run.get("flags") or {})} for s in written]
         out.append(row)
     here = None
     if run["pos"] < len(m["screens"]):
         here = m_section(m, m["screens"][run["pos"]]["section"])["title"]
     exit_rows = [r for r in out if r["kind"] == "exit"]
     return {"sections": out, "done": bool(run.get("finished")), "here": here,
+            "flagged": len(run.get("flags") or {}),
             "exit": exit_rows[-1] if exit_rows else None,
             "started": run.get("started"), "finished": run.get("finished"),
             "screens": len(m["screens"]), "reached": min(reached, len(m["screens"]))}
@@ -426,7 +492,7 @@ def summary_line(pr):
         for st in s.get("stories") or []:
             bits.append("%s:%d/%d" % (st["slug"], st["right"], st["total"]))
         for w in s.get("written") or []:
-            bits.append("w:%d" % len(w["text"].strip()))
+            bits.append("w:%d%s" % (len(w["text"].strip()), ":flag" if w.get("flagged") else ""))
     return "|".join(bits)
 
 
@@ -441,6 +507,37 @@ def code(secret, student, slug, pr):
     for _ in range(6):
         n, r = divmod(n, len(alphabet))
         out += alphabet[r]
+    return out
+
+
+# --------------------------------------------------------------------------
+# Recordings: the teacher reads each page, and each Latin sentence, aloud
+# --------------------------------------------------------------------------
+
+def clip_key(text):
+    """A recording's key, from its exact text (edit the text, record again)."""
+    return "mod-" + hashlib.sha1(str(text or "").strip().encode("utf-8")).hexdigest()[:20]
+
+
+def clips(m):
+    """[{"key", "text", "kind": page|latin, "section"}] in lesson order, each once."""
+    out, seen = [], set()
+    for sec in m["sections"]:
+        for s in sec["screens"]:
+            texts = []
+            if s["kind"] == "page":
+                texts.append(("page", s["text"]))
+            elif s["kind"] == "check":
+                for c in [s] + ([s["again"]] if s.get("again") else []):
+                    if c.get("latin") and c.get("show"):
+                        texts.append(("latin", c["show"]))
+                    elif c["type"] == "tap":
+                        texts.append(("latin", " ".join(c["words"])))
+            for kind, text in texts:
+                k = clip_key(text)
+                if k not in seen:
+                    seen.add(k)
+                    out.append({"key": k, "text": str(text).strip(), "kind": kind, "section": sec["title"]})
     return out
 
 

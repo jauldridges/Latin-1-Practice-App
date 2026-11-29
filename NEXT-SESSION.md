@@ -106,6 +106,14 @@ uploaded by the teacher; fed by honest practice each day, runs away after
 out or catching up; I publish each one at Teacher dashboard -> Self-paced
 lessons. When I send a day's packet, slides and story, turn them into one
 lesson file (words into `vocab.yaml` and the story into `readings/` first).
+Each exit ticket gets one or two longer translations with `flag:` machine
+translations (see `modules/README.md`). Week 15 (week of Nov 30) is in:
+17 words, the Day 1 story (`readings/15a-augustus.yaml`), Monday's lesson
+(`modules/2026-11-30-imperfect.yaml`); the Day 2 and Day 4 stories are not
+yet. The imperfect and future topics (MS-094-096, 098, 099, 101) were moved
+to that week to match the packet; there are no grammar questions for them
+yet. Part B's meanings (carmen ... mox) were written for the app and need
+checking against the Day 2 slides.
 
 **DI mode** (`di.py`, `di_run.py`, `di/first-declension.yaml`, the **Steps**
 tab) teaches the first declension in 13 lessons from my plan "DI Mode: First

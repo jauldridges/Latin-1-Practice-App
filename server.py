@@ -2262,7 +2262,8 @@ def approval_queue(db):
                         "n": len(m["screens"]), "n_q": sum(1 for s in m["screens"] if s["kind"] == "check"),
                         "preview": url_for("teacher_module", slug=m["slug"]),
                         "anchor": _queue_anchor("selfpaced", m["slug"])}
-                       for m in _MODULES.values() if m["slug"] not in pub_m and not modules.problems(m, _READINGS)]
+                       for m in _MODULES.values() if m["slug"] not in pub_m and m["slug"] not in module_schedule(db)
+                       and not modules.problems(m, _READINGS)]
     if lessons_waiting:
         out.append({"key": "selfpaced", "title": "Self-paced lessons not published yet",
                     "blurb": "A lesson reaches students when you publish it: the day you're out, or for "
@@ -3895,8 +3896,28 @@ def di_next():
 _MODULES, _MODULE_PROBLEMS = modules.load_all(_DRILL_WORDS)
 
 
+def module_schedule(db):
+    """{lesson: "YYYY-MM-DDTHH:MM"}: when each lesson publishes itself (school time)."""
+    return store.get_setting(db, "module_publish_at") or {}
+
+
+def _at(stamp):
+    try:
+        return time.mktime(time.strptime(stamp, "%Y-%m-%dT%H:%M"))
+    except (TypeError, ValueError):
+        return None
+
+
 def modules_published(db):
-    return set(store.get_setting(db, "modules_published") or [])
+    """Published by hand, or by the clock: a lesson scheduled for 8:00 is live
+    from 8:00 without anyone pressing anything."""
+    pub = set(store.get_setting(db, "modules_published") or [])
+    now = time.time()
+    for slug, stamp in module_schedule(db).items():
+        at = _at(stamp)
+        if at is not None and now >= at:
+            pub.add(slug)
+    return pub
 
 
 def visible_modules(db):
@@ -3965,10 +3986,13 @@ def lesson_screen(slug):
     if run is None:
         run = modules.new_run()
         store.set_setting(db, modules.run_key(student, slug), run)
-    return _lesson_render(db, student, m, run, cheer=session.pop("mod_cheer", False))
+    flagged = session.pop("mod_flagged", False)
+    if flagged and modules.current(m, run)[0] is None:
+        return redirect(url_for("lesson_progress", slug=slug, end=1, flagged=1))
+    return _lesson_render(db, student, m, run, cheer=session.pop("mod_cheer", False), flagged=flagged)
 
 
-def _lesson_render(db, student, m, run, notice=None, cheer=False):
+def _lesson_render(db, student, m, run, notice=None, cheer=False, flagged=False):
     scr, stage = modules.current(m, run)
     if scr is None:
         return redirect(url_for("lesson_progress", slug=m["slug"], end=1))
@@ -3983,7 +4007,7 @@ def _lesson_render(db, student, m, run, notice=None, cheer=False):
     first_of_section = sec["screens"][0]["id"] == scr["id"] and stage == "screen"
     idx = {s["id"]: i for i, s in enumerate(sec["screens"])}
     return render_template("lesson_screen.html", m=m, run=run, scr=scr, stage=stage, sec=sec, story=story,
-                           first_of_section=first_of_section, notice=notice, cheer=cheer,
+                           first_of_section=first_of_section, notice=notice, cheer=cheer, flagged=flagged,
                            sec_pos=idx.get(scr["id"], idx.get(scr["id"].replace("-again", ""), 0)) + 1,
                            options=modules.options_for(scr, student, stage) if scr["kind"] == "check" else [],
                            in_exit=sec["kind"] == "exit", published=m["slug"] in modules_published(db),
@@ -4013,12 +4037,13 @@ def lesson_answer(slug):
         if a < n:
             return _lesson_render(db, student, m, run, notice="Answer every question in the story first: "
                                   "%d of %d so far." % (a, n))
-    run, out = modules.answer(m, run, value)
+    run, out = modules.answer(m, run, value, extra_flags=store.get_setting(db, "module_flags:%s" % slug) or {})
     ev = out.get("event")
     if ev:
         store.record_event(db, student, "mod:%s:%s" % (slug, ev["check"]), None,
                            json.dumps({"type": ev["type"], "stage": ev["stage"], "given": ev["given"],
-                                       "section": ev["section"]}, ensure_ascii=False),
+                                       "section": ev["section"], "flagged": bool(ev.get("flagged"))},
+                                      ensure_ascii=False),
                            "written" if ev["type"] == "written" else ("right" if ev["right"] else "wrong"),
                            latency_ms=request.form.get("latency_ms", type=int), context=modules.CONTEXT,
                            version="v1")
@@ -4029,6 +4054,8 @@ def lesson_answer(slug):
         return _lesson_render(db, student, m, run, notice="Write your answer first.")
     if out["result"] == "right" and stage in ("screen", "again"):
         session["mod_cheer"] = True
+    if out.get("flagged"):
+        session["mod_flagged"] = True
     return redirect(url_for("lesson_screen", slug=slug))
 
 
@@ -4050,7 +4077,8 @@ def lesson_progress(slug):
     student = current_student()
     pr = _module_progress(db, student, m)
     return render_template("lesson_progress.html", m=m, pr=pr, student=student, email=module_email(db),
-                           now=time.time(), at_end=bool(request.args.get("end")))
+                           now=time.time(), at_end=bool(request.args.get("end")),
+                           just_flagged=bool(request.args.get("flagged")))
 
 
 @app.route("/teacher/self-paced", methods=["GET", "POST"])
@@ -4061,9 +4089,30 @@ def teacher_modules():
             store.set_setting(db, "module_email", request.form.get("email", "").strip()[:200])
         slug = request.form.get("slug")
         if slug in _MODULES and request.form.get("publish") in ("yes", "no"):
-            pub = modules_published(db)
+            pub = set(store.get_setting(db, "modules_published") or [])
             (pub.add if request.form["publish"] == "yes" else pub.discard)(slug)
             store.set_setting(db, "modules_published", sorted(pub))
+            if request.form["publish"] == "no":        # unpublishing also cancels the clock
+                sched = module_schedule(db)
+                sched.pop(slug, None)
+                store.set_setting(db, "module_publish_at", sched)
+        if slug in _MODULES and "publish_at" in request.form:
+            sched = module_schedule(db)
+            stamp = request.form.get("publish_at", "").strip()
+            if stamp and _at(stamp) is not None:
+                sched[slug] = stamp
+            else:
+                sched.pop(slug, None)
+            store.set_setting(db, "module_publish_at", sched)
+        if slug in _MODULES and "flags" in request.form:
+            # machine translations the teacher pasted in for one written check
+            cid = request.form.get("check", "")
+            if cid in _MODULES[slug]["by_id"]:
+                key = "module_flags:%s" % slug
+                saved = store.get_setting(db, key) or {}
+                saved[cid] = [l.strip() for l in request.form["flags"].splitlines() if l.strip()][:20]
+                store.set_setting(db, key, saved)
+            return redirect(url_for("teacher_module", slug=slug) + "#flags-" + cid)
         return redirect(url_for("teacher_modules"))
     pub = modules_published(db)
     roster = [r["student_id"] for r in store.roster(db, active_only=True)]
@@ -4071,9 +4120,66 @@ def teacher_modules():
     for m in sorted(_MODULES.values(), key=lambda m: (m["date"], m["slug"]), reverse=True):
         runs = [store.get_setting(db, modules.run_key(sid, m["slug"])) for sid in roster]
         rows.append({"m": m, "published": m["slug"] in pub, "problems": modules.problems(m, _READINGS),
+                     "publish_at": module_schedule(db).get(m["slug"], ""),
+                     "publish_at_ts": _at(module_schedule(db).get(m["slug"], "")),
                      "started": sum(1 for r in runs if r), "finished": sum(1 for r in runs if r and r.get("finished"))})
     return render_template("teacher_modules.html", rows=rows, email=module_email(db),
                            file_problems=_MODULE_PROBLEMS, n_students=len(roster))
+
+
+@app.template_global()
+def mod_say_src(text):
+    """The teacher's recording of this page or Latin sentence, or ""."""
+    if not text:
+        return ""
+    return say_url_for_key_cached(modules.clip_key(str(text).strip())) or ""
+
+
+def _module_clip_keys():
+    return {c["key"] for m in _MODULES.values() for c in modules.clips(m)}
+
+
+@app.route("/teacher/self-paced/<slug>/audio")
+def teacher_module_audio(slug):
+    """Record a lesson's pages and Latin sentences, in lesson order."""
+    db = get_db()
+    m = _MODULES.get(slug)
+    if m is None:
+        abort(404)
+    versions = store.word_audio_versions(db)
+    groups = []
+    for c in modules.clips(m):
+        if not groups or groups[-1]["label"] != c["section"]:
+            groups.append({"label": c["section"], "rows": []})
+        groups[-1]["rows"].append(dict(c, has=c["key"] in versions,
+                                       max=90000 if c["kind"] == "page" else 15000))
+    for grp in groups:
+        grp["done"] = sum(1 for r in grp["rows"] if r["has"])
+    total = sum(len(grp["rows"]) for grp in groups)
+    return render_template("teacher_module_audio.html", m=m, groups=groups, total=total,
+                           recorded=sum(grp["done"] for grp in groups))
+
+
+@app.route("/teacher/self-paced/audio/save", methods=["POST"])
+def teacher_module_audio_save():
+    key = request.args.get("key", "")
+    if key not in _module_clip_keys():
+        abort(404)
+    data = request.get_data(cache=False)
+    if not data or len(data) > DI_AUDIO_MAX_BYTES or not (data[:4] == b"RIFF" and data[8:12] == b"WAVE"):
+        return Response("not a recording", status=400)
+    store.save_word_audio(get_db(), key, "audio/wav", data)
+    return {"ok": True, "url": say_url_for_key(key)}
+
+
+@app.route("/teacher/self-paced/audio/delete", methods=["POST"])
+def teacher_module_audio_delete():
+    key = request.form.get("key", "")
+    slug = request.form.get("slug", "")
+    if key in _module_clip_keys():
+        store.delete_word_audio(get_db(), key)
+    return redirect(url_for("teacher_module_audio", slug=slug) + "#c-" + key if slug in _MODULES
+                    else url_for("teacher_modules"))
 
 
 @app.route("/teacher/self-paced/<slug>")
@@ -4094,7 +4200,10 @@ def teacher_module(slug):
         rows.append({"student_id": sid, "pr": pr})
     rows.sort(key=lambda r: (r["pr"] is None, not (r["pr"] and r["pr"]["done"]), r["student_id"]))
     return render_template("teacher_module.html", m=m, rows=rows, published=slug in modules_published(db),
-                           problems=modules.problems(m, _READINGS), stories=_READINGS)
+                           problems=modules.problems(m, _READINGS), stories=_READINGS,
+                           pasted=store.get_setting(db, "module_flags:%s" % slug) or {},
+                           audio_done=sum(1 for c in modules.clips(m) if c["key"] in store.word_audio_versions(db)),
+                           audio_total=len(modules.clips(m)))
 
 
 @app.route("/teacher/di", methods=["GET", "POST"])

@@ -1116,3 +1116,26 @@ kbd { border: 1px solid #bbb; border-bottom-width: 2px; border-radius: 4px; padd
 .mod-read-again { margin-left: 14px; border-left: 2px solid var(--line); padding-left: 8px; }
 .mod-class td, .mod-class th { vertical-align: top; }
 .table-scroll { overflow-x: auto; }
+
+/* Self-paced lessons: the schedule, the Listen button, the machine-translation flag */
+.mod-schedule { margin: 4px 0 10px; }
+.mod-schedule-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+.mod-schedule input[type=datetime-local] { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; }
+.mod-listen { margin: 0 0 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff;
+  font-weight: 600; cursor: pointer; }
+.mod-flag { background: #fdecea; border: 1px solid #e3a49b; color: #7a2418; border-radius: 10px; padding: 10px 12px;
+  margin: 8px 0 12px; line-height: 1.4; }
+.mod-flag-line { color: #a3271a; font-weight: 700; font-size: 14px; margin-top: 4px; }
+.mod-flagbox { border-left: 3px solid #e3a49b; padding: 4px 10px; margin: 6px 0; }
+.mod-flagbox ul { margin: 2px 0 6px; padding-left: 18px; }
+.mod-flagbox textarea { width: 100%; font: inherit; font-size: 14px; box-sizing: border-box; border: 1px solid var(--line);
+  border-radius: 6px; padding: 6px; margin: 4px 0; }
+.mod-word-ex, .mod-word-from { flex-basis: 100%; }
+.mod-word-ex { font-size: 15px; }
+/* the report fits one Chromebook screenshot: tight rows, small written answers */
+.mod-report { padding: 12px 14px; }
+.mod-report-table th, .mod-report-table td { padding: 5px 6px; font-size: 14px; }
+.mod-report-status { margin: 8px 0; padding: 6px 10px; font-size: 16px; }
+.mod-written-row .small { font-size: 12px; }
+.mod-report .mod-written-text { font-size: 14px; padding: 4px 8px; }
+.mod-report-id .mod-code { font-size: 16px; }

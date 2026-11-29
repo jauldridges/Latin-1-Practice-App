@@ -670,6 +670,21 @@ opens its stories even if they aren't published), and the exit ticket.
   answers, and every screen with its answer. Unpublished lessons also wait in
   **Waiting for you**. Students find a published lesson under a **Lessons** tab
   and on their home screen (the newest, until they finish it).
+- **Publish automatically** at a date and time (school time; setting
+  `module_publish_at`): the lesson is live from then, with no one pressing
+  anything. Unpublishing cancels it. A scheduled lesson isn't listed as
+  waiting in Waiting for you.
+- **Recordings.** Each lesson's **Record it** page (`/teacher/self-paced/<lesson>/audio`)
+  lists every page and every Latin sentence in a check, with the shared
+  recorder; students get a 🔊 Listen button on whatever is recorded. Stored
+  with the other recordings (`word_audio`, keys `mod-…` from the exact text).
+- **Machine translations.** A written exit-ticket translation can list our
+  model answer, other honest versions (`also`), and what Google Translate or
+  an AI gives (`flag`, plus any the teacher pastes on the lesson's page) and
+  tell-tale words (`tells`). An answer nearly word for word a machine's, and
+  clearly closer to it than to ours, is flagged (`modules.machine_match`):
+  saved with no second try, the student told, and marked ⚑ on their progress
+  page (it changes the code) and on the teacher's page.
 - **Records.** Each answer is an event (context `module`, out of homework and
   rushing); the run is the setting `module_run:<student>:<lesson>`, removed by
   the year-end purge and by Start over in student mode. `tests/test_modules.py`

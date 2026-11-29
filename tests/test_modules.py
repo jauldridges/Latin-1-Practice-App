@@ -60,8 +60,14 @@ class TestEveryLessonFile(unittest.TestCase):
         for slug, m in LESSONS.items():
             run = walk(m)
             self.assertTrue(run["finished"], slug)
-            pr = modules.progress(m, run, [], STORIES)
+            answered = [{"item_id": q["item_id"], "result": "right", "context": "reading", "timestamp": 1}
+                        for sec in m["sections"] for st in sec["stories"] for q in STORIES[st]["questions"]]
+            pr = modules.progress(m, run, answered, STORIES)
             self.assertTrue(all(s["state"] == "done" for s in pr["sections"]), slug)
+            # without the story's questions answered, the story isn't done
+            if answered:
+                pr = modules.progress(m, run, [], STORIES)
+                self.assertEqual([s["state"] for s in pr["sections"] if s["kind"] == "reading"], ["started"])
 
 
 class TestChecks(unittest.TestCase):
@@ -176,6 +182,62 @@ class TestChecks(unittest.TestCase):
                 {"check": "choice", "ask": "?", "options": ["a", "b"], "answer": "c"}]}]})
         with self.assertRaisesRegex(ValueError, "not in vocab.yaml"):
             modules.build({"slug": "t", "sections": [{"kind": "vocab", "words": ["nonsuchword"]}]}, {}, WORDS)
+
+
+class TestMachineTranslations(unittest.TestCase):
+    def setUp(self):
+        m = LESSONS["2026-11-30-imperfect"]
+        written = [s for s in m["screens"] if s.get("type") == "written"]
+        self.short, self.long = written[0], written[1]
+
+    def test_our_model_and_messy_student_work_pass(self):
+        for t in ("And so Augustus alone was ruling Rome: his title was princeps, but his power was a king's.",
+                  "and so augustus was ruling rome alone, the name was princeps but the power was the kings",
+                  "Augustus alone was ruling rome. name was prince, power was king",
+                  "So augustus by himself ruled rome, his name was princeps but his power was of a king"):
+            self.assertFalse(modules.machine_match(t, self.long)["flagged"], t)
+        for t in ("The poets were praising the princeps.", "the poets praised the prince",
+                  "poets were praising the first citizen"):
+            self.assertFalse(modules.machine_match(t, self.short)["flagged"], t)
+
+    def test_machine_translations_are_flagged_even_a_little_changed(self):
+        for t in ("Therefore Augustus alone ruled Rome: the name was prince, but the empire was the king's.",
+                  'And so, Augustus ruled Rome alone: his title was "princeps," but his power was that of a king.',
+                  "Thus Augustus alone ruled Rome; his title was princeps, but his power was that of a king."):
+            self.assertTrue(modules.machine_match(t, self.long)["flagged"], t)
+        self.assertTrue(modules.machine_match("The poets praised the emperor.", self.short)["flagged"])
+
+    def test_the_teachers_pasted_versions_count(self):
+        pasted = "In this way Augustus by himself reigned over Rome, called princeps but with the power of a monarch."
+        self.assertFalse(modules.machine_match(pasted, self.long)["flagged"])
+        self.assertTrue(modules.machine_match(pasted, self.long, extra=[pasted])["flagged"])
+
+    def test_a_flag_is_kept_shown_and_changes_the_code(self):
+        m = LESSONS["2026-11-30-imperfect"]
+        run = modules.new_run()
+        run["pos"] = m["screens"].index(self.long)
+        run, out = modules.answer(m, run, "Therefore Augustus alone ruled Rome: the name was prince, but the empire was the king's.")
+        self.assertTrue(out["flagged"])
+        self.assertIn(self.long["id"], run["flags"])
+        self.assertEqual(run["pos"], m["screens"].index(self.long) + 1)        # no second try
+        pr = modules.progress(m, run, [], STORIES)
+        row = next(w for s in pr["sections"] for w in s.get("written") or [] if w["id"] == self.long["id"])
+        self.assertTrue(row["flagged"])
+        clean = dict(run, flags={})
+        self.assertNotEqual(modules.code("k", "1", m["slug"], pr),
+                            modules.code("k", "1", m["slug"], modules.progress(m, clean, [], STORIES)))
+
+
+class TestRecordings(unittest.TestCase):
+    def test_every_page_and_latin_sentence_can_be_recorded(self):
+        m = LESSONS["2026-11-30-imperfect"]
+        keys = {c["key"] for c in modules.clips(m)}
+        for s in m["screens"]:
+            if s["kind"] == "page":
+                self.assertIn(modules.clip_key(s["text"]), keys)
+            if s["kind"] == "check" and s.get("latin") and s.get("show"):
+                self.assertIn(modules.clip_key(s["show"]), keys)
+        self.assertEqual(len(keys), len(modules.clips(m)))
 
 
 class TestProgressAndCode(unittest.TestCase):
@@ -322,6 +384,61 @@ class TestRoutes(unittest.TestCase):
         events = [e for e in store.events_for_student(self.db, "403217") if e["context"] == "module"]
         self.assertTrue(events)
         self.assertIn("wrong", {e["result"] for e in events})
+
+    def test_publish_automatically_at_a_time(self):
+        self.teacher.post("/teacher/self-paced", data={"slug": "sample-ablative", "publish_at": "2099-01-01T08:00"})
+        self.assertEqual(self.student.get("/lessons/sample-ablative").status_code, 404)
+        page = self.teacher.get("/teacher/self-paced").get_data(as_text=True)
+        self.assertIn("Publishes Thursday January 1, 8:00 am", page)
+        self.assertNotIn("sample-ablative", str([s["items"] for s in self._queue()]))   # not "waiting"
+        self.teacher.post("/teacher/self-paced", data={"slug": "sample-ablative", "publish_at": "2020-01-01T08:00"})
+        self.assertEqual(self.student.get("/lessons/sample-ablative").status_code, 200)
+        # unpublishing cancels the clock too
+        self.teacher.post("/teacher/self-paced", data={"slug": "sample-ablative", "publish": "no"})
+        self.assertEqual(self.student.get("/lessons/sample-ablative").status_code, 404)
+        self.teacher.post("/teacher/self-paced", data={"slug": "sample-ablative", "publish_at": "2099-01-01T08:00"})
+        self.teacher.post("/teacher/self-paced", data={"slug": "sample-ablative", "publish_at": ""})
+        self.assertNotIn("sample-ablative", store.get_setting(self.db, "module_publish_at"))
+
+    def _queue(self):
+        with self.server.app.test_request_context():
+            return self.server.approval_queue(self.db)
+
+    def test_record_a_page_and_students_hear_it(self):
+        self.publish()
+        page = next(s for s in self.m["screens"] if s["kind"] == "page")
+        key = modules.clip_key(page["text"])
+        self.assertEqual(self.teacher.get("/teacher/self-paced/sample-ablative/audio").status_code, 200)
+        wav = b"RIFF\x24\x00\x00\x00WAVEfmt " + b"\x00" * 200
+        self.assertEqual(self.student.post("/teacher/self-paced/audio/save?key=" + key, data=wav).status_code, 302)
+        self.assertEqual(self.teacher.post("/teacher/self-paced/audio/save?key=mod-nothing", data=wav).status_code, 404)
+        self.assertEqual(self.teacher.post("/teacher/self-paced/audio/save?key=" + key, data=wav).status_code, 200)
+        run = modules.new_run()
+        run["pos"] = self.m["screens"].index(page)
+        store.set_setting(self.db, modules.run_key("403217", "sample-ablative"), run)
+        html = self.student.get("/lessons/sample-ablative").get_data(as_text=True)
+        self.assertIn("/audio/" + key, html)
+        self.assertIn("🔊 Listen", html)
+
+    def test_a_flagged_translation_through_the_app(self):
+        self.teacher.post("/teacher/self-paced", data={"slug": "2026-11-30-imperfect", "publish": "yes"})
+        m = self.server._MODULES["2026-11-30-imperfect"]
+        target = [s for s in m["screens"] if s.get("type") == "written"][1]
+        mine = "In this way Augustus by himself reigned over Rome, called princeps but with the power of a monarch."
+        self.teacher.post("/teacher/self-paced", data={"slug": m["slug"], "check": target["id"], "flags": mine})
+        run = modules.new_run()
+        run["pos"] = m["screens"].index(target)
+        key = modules.run_key("403217", m["slug"])
+        store.set_setting(self.db, key, run)
+        self.student.post("/lessons/%s/answer" % m["slug"], data={"screen": target["id"], "stage": "screen", "v": mine})
+        html = self.student.get("/lessons/%s" % m["slug"]).get_data(as_text=True)
+        self.assertIn("Your last answer has been flagged", html)
+        self.assertNotIn("Your last answer has been flagged", self.student.get("/lessons/%s" % m["slug"]).get_data(as_text=True))
+        prog = self.student.get("/lessons/%s/progress" % m["slug"]).get_data(as_text=True)
+        self.assertIn("Flagged: matches a machine translation", prog)
+        tpage = self.teacher.get("/teacher/self-paced/%s" % m["slug"]).get_data(as_text=True)
+        self.assertIn("machine translation?", tpage)
+        self.assertIn(mine, tpage)
 
     def test_a_stale_page_answers_nothing(self):
         self.publish()
