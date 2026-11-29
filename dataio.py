@@ -130,21 +130,26 @@ _SECOND_US = ["dominus", "servus", "amicus",
               "filius", "equus", "oculus", "populus", "deus",  # Week 9
               "patronus", "tribunus"]                         # Week 10
 
-_SECOND_ER = {"puer": "puer", "ager": "agr", "vir": "vir"}   # nom -> stem
+_SECOND_ER = {"puer": "puer", "ager": "agr", "vir": "vir",   # nom -> stem
+              "liber": "libr"}                                # Week 15: liber, librī, book
 _SECOND_NEUTER = ["bellum", "oppidum", "donum", "verbum",
                   "auxilium",                                 # Week 9
-                  "consilium"]                                # Week 10
+                  "consilium",                                # Week 10
+                  "imperium"]                                 # Week 15
 _FIRST_CONJ = ["amo", "laudo", "porto", "voco", "specto", "narro", "paro",
                "servo", "supero", "pugno",
                "iuvo",                                        # Week 9
-               "monstro", "nuntio", "impero"]                 # Week 10
+               "monstro", "nuntio", "impero",                 # Week 10
+               "muto"]                                        # Week 15
 _SECOND_CONJ = ["video", "habeo", "teneo", "moneo", "debeo",
-                "faveo", "noceo", "pareo", "persuadeo", "placeo"]   # Week 10
+                "faveo", "noceo", "pareo", "persuadeo", "placeo",   # Week 10
+                "maneo"]                                            # Week 15
 _SUM = ["sum", "es", "est", "sumus", "estis", "sunt",
         "possum", "potes", "potest", "possumus", "potestis", "possunt", "posse"]
 _ADJ_US = ["magnus", "parvus", "bonus", "malus", "multus", "longus", "altus",
            "novus", "clarus", "meus", "tuus",
-           "carus", "gratus", "inimicus", "patricius"]        # Week 10
+           "carus", "gratus", "inimicus", "patricius",        # Week 10
+           "aureus"]                                          # Week 15
 _ADJ_ER = {"pulcher": "pulchr", "miser": "miser", "liber": "liber",
            "noster": "nostr", "vester": "vestr"}
 _PARTICLES = ["et", "non", "sed", "quod", "ubi", "nunc", "saepe", "semper",
@@ -156,7 +161,8 @@ _PARTICLES = ["et", "non", "sed", "quod", "ubi", "nunc", "saepe", "semper",
               # Week 13: prepositions, with the ablative and the accusative
               "cum", "sine", "a", "ab", "e", "ex", "de", "in", "sub", "pro",
               "ad", "per", "trans", "ante", "post", "contra", "inter", "circum",
-              "prope", "super"]
+              "prope", "super",
+              "olim", "mox"]                                  # Week 15
 
 
 def generate_legal_forms():

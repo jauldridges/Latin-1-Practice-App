@@ -199,7 +199,7 @@ class TestDictionaryEntries(unittest.TestCase):
                                        "lex", "iuvenis", "senex", "nomen", "corpus",
                                        "tempus", "caput", "liberi",
                                        "princeps", "imperium", "urbs", "pax", "aetas",   # Week 15
-                                       "carmen", "liber"}
+                                       "carmen", "liber book"}
         verbs = set(d._FIRST_CONJ) | set(d._SECOND_CONJ) | {"sum", "possum", "do", "credo"} \
             | {"dico", "duco", "facio", "fero", "mitto", "scribo", "ago", "vinco", "relinquo",
                "audio", "venio", "invenio", "scio", "sentio"} \
@@ -217,7 +217,7 @@ class TestDictionaryEntries(unittest.TestCase):
                 seen.add(k)
                 self.assertEqual(len(parts), 3, e)
                 self.assertIn(parts[2], ("m.", "f.", "n.", "m. pl."), e)
-                self.assertEqual(clean(parts[0]), k)
+                self.assertEqual(clean(parts[0]), k.split(" ")[0])   # "liber book": a labelled key
             elif k in verbs:
                 seen.add(k)
                 self.assertEqual(len(parts), 2, e)

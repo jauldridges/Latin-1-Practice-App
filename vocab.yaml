@@ -147,7 +147,7 @@ words:
   - {latin: "satis",     en: ["enough", "sufficiently"], week: "week_of_oct_19"}
   - {latin: "auxilium",  en: ["help", "aid", "assistance"], week: "week_of_oct_19", entry: "auxilium, auxiliī, n."}
   - {latin: "dō",        en: ["I give", "give"], week: "week_of_oct_19", entry: "dō, dare"}
-  - {latin: "iuvō",      en: ["I help", "help", "I assist", "assist"], week: "week_of_oct_19", entry: "iuvō, iuvāre"}
+  # iuvō moved to the week of Nov 30: the Week 15 packet teaches it again, in Part B.
 
   # --- week of Oct 26 — Week 10 class packet: Vocabulary Parts A, B and C ---
   # The dative week: verbs that take an Indirect Object, the seven verbs that
@@ -187,7 +187,7 @@ words:
   - {latin: "senex",     en: ["old man", "old person"], week: "week_of_nov_2", entry: "senex, senis, m."}
   - {latin: "nōmen",     en: ["name"], week: "week_of_nov_2", entry: "nōmen, nōminis, n."}
   - {latin: "corpus",    en: ["body"], week: "week_of_nov_2", entry: "corpus, corporis, n."}
-  - {latin: "tempus",    en: ["time"], week: "week_of_nov_2", entry: "tempus, temporis, n."}
+  # tempus moved to the week of Nov 30: the Week 15 packet teaches it again, in Part A.
   - {latin: "caput",     en: ["head"], week: "week_of_nov_2", entry: "caput, capitis, n."}
   - {latin: "omnis",     en: ["all", "every", "each", "whole"], week: "week_of_nov_2", entry: "omnis, omne"}
   - {latin: "fortis",    en: ["brave", "strong"], week: "week_of_nov_2", entry: "fortis, forte"}
@@ -244,7 +244,7 @@ words:
   - {latin: "imperium", en: ["power", "command", "empire", "rule"], week: "week_of_nov_30", entry: "imperium, imperiī, n."}
   - {latin: "urbs", en: ["city"], week: "week_of_nov_30", entry: "urbs, urbis, f."}
   - {latin: "pāx", en: ["peace"], week: "week_of_nov_30", entry: "pāx, pācis, f."}
-  - {latin: "tempus", en: ["time"], week: "week_of_nov_30", entry: "tempus, temporis, n."}
+  - {latin: "tempus", en: ["time"], week: "week_of_nov_30", entry: "tempus, temporis, n."}   # first taught November 2
   - {latin: "aetās", en: ["age", "era", "time of life", "lifetime"], week: "week_of_nov_30", entry: "aetās, aetātis, f."}
   - {latin: "ōlim", en: ["once", "long ago", "someday", "once upon a time", "one day"], week: "week_of_nov_30"}
   - {latin: "mūtō", en: ["I change", "change"], week: "week_of_nov_30", entry: "mūtō, mūtāre"}
@@ -252,10 +252,12 @@ words:
   # Part B (Tuesday December 1): the packet leaves the meanings blank, so these
   # are the usual ones, for the teacher to check against the Day 2 slides.
   - {latin: "carmen", en: ["song", "poem"], week: "week_of_nov_30", entry: "carmen, carminis, n."}
-  - {latin: "liber", en: ["book"], week: "week_of_nov_30", entry: "liber, librī, m."}
+  # liber "book" is a different word from līber "free" (September), but macrons are
+  # folded in a word's key, so it carries a label, like the two "in"s; a student types liber.
+  - {latin: "liber (book)", en: ["book"], week: "week_of_nov_30", entry: "liber, librī, m.", answer: ["liber"]}
   - {latin: "aureus", en: ["golden", "of gold"], week: "week_of_nov_30", entry: "aureus, aurea, aureum"}
   - {latin: "maneō", en: ["I remain", "remain", "I stay", "stay"], week: "week_of_nov_30", entry: "maneō, manēre"}
-  - {latin: "iuvō", en: ["I help", "help", "I aid", "aid"], week: "week_of_nov_30", entry: "iuvō, iuvāre"}
+  - {latin: "iuvō", en: ["I help", "help", "I assist", "assist", "I aid", "aid"], week: "week_of_nov_30", entry: "iuvō, iuvāre"}   # first taught October 19
   - {latin: "canō", en: ["I sing", "sing"], week: "week_of_nov_30", entry: "canō, canere"}
   - {latin: "colō", en: ["I farm", "farm", "I cultivate", "cultivate", "I worship", "worship", "I honor", "honor"], week: "week_of_nov_30", entry: "colō, colere"}
   - {latin: "mox", en: ["soon"], week: "week_of_nov_30"}
