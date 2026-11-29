@@ -32,3 +32,53 @@
     }, last + 1500);
   });
 })();
+
+// A story sentence in a lesson: tap a word and its gloss pops up beside it,
+// as in the Reader (static/reader.js, which this copies; that file also
+// runs the Reader's questions, which a lesson asks on screens of its own).
+(function () {
+  var pop = document.getElementById('glosspop');
+  var reader = document.getElementById('reader');
+  if (!pop || !reader) return;
+  var current = null, GAP = 10, EDGE = 8;
+  function place(btn) {
+    var r = btn.getBoundingClientRect();
+    var w = pop.offsetWidth, h = pop.offsetHeight;
+    var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    var centre = r.left + r.width / 2;
+    var left = Math.max(EDGE, Math.min(centre - w / 2, vw - w - EDGE));
+    var below = r.bottom + GAP + h <= vh || r.top - GAP - h < 0;
+    var top = below ? r.bottom + GAP : r.top - GAP - h;
+    pop.style.left = (left + window.scrollX) + 'px';
+    pop.style.top = (top + window.scrollY) + 'px';
+    pop.classList.toggle('above', !below);
+    pop.querySelector('.gp-arrow').style.left = Math.max(12, Math.min(centre - left, w - 12)) + 'px';
+  }
+  function show(btn) {
+    if (current) current.classList.remove('on');
+    current = btn;
+    btn.classList.add('on');
+    pop.querySelector('.gp-word').textContent = btn.textContent;
+    pop.querySelector('.gp-gloss').textContent = btn.dataset.gloss || '(no gloss)';
+    var note = pop.querySelector('.gp-note');
+    note.textContent = btn.dataset.note || '';
+    note.hidden = !btn.dataset.note;
+    pop.hidden = false;
+    place(btn);
+  }
+  function hide() {
+    if (current) current.classList.remove('on');
+    current = null;
+    pop.hidden = true;
+  }
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('button.rw');
+    if (btn && reader.contains(btn)) {
+      if (btn === current) hide(); else show(btn);
+      return;
+    }
+    if (ev.target.closest('.gp-close') || !ev.target.closest('#glosspop')) hide();
+  });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') hide(); });
+  window.addEventListener('resize', function () { if (current) place(current); });
+})();

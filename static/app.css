@@ -1205,3 +1205,20 @@ kbd { border: 1px solid #bbb; border-bottom-width: 2px; border-radius: 4px; padd
 @media (prefers-reduced-motion: reduce) { .mod-revealbox.mod-js .mod-reveal.in { animation: mod-fade .4s ease both; } }
 .mod-pair-la .la { font-style: italic; }
 .mod-source em, .mod-source .la { font-size: inherit; }
+
+/* Matching, a heading over a question, and a story sentence in a lesson */
+.mod-lead { font-size: 22px; margin: 6px 0 10px; }
+.mod-match { margin: 6px 0 14px; }
+.mod-match-row { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 10px 12px 12px;
+  margin: 0 0 10px; }
+.mod-match-row legend { font-weight: 700; font-size: 18px; padding: 0 4px; }
+.mod-match-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.mod-chip { cursor: pointer; }
+.mod-chip input { position: absolute; opacity: 0; pointer-events: none; }
+.mod-chip span { display: inline-block; border: 2px solid var(--line); border-radius: 999px; padding: 7px 14px;
+  font-size: 16px; background: #fff; }
+.mod-chip input:checked + span { border-color: var(--solid); background: #e3f1e8; color: var(--solid); font-weight: 700; }
+.mod-chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mod-match-key td { padding: 3px 8px 3px 0; vertical-align: top; }
+.mod-line { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 6px 0 14px; }
+.mod-line .rp-text { font-size: 24px; line-height: 1.7; margin: 0; }

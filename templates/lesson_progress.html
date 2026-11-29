@@ -40,10 +40,11 @@
       <th>{{ s.title }}</th>
       <td class="mod-st mod-st-{{ s.state | replace(' ', '-') }}">{{ {'done': '✓ Done', 'started': '◐ Started', 'not started': '○ Not started'}[s.state] }}</td>
       <td>
-        {% if s.kind == 'reading' %}
+        {% if s.kind == 'reading' and s.stories %}
           {% for st in s.stories %}<div><em class="la">{{ st.title }}</em>: {{ st.answered }} of {{ st.total }} questions answered, {{ st.right }} right first time</div>{% endfor %}
         {% elif s.checks and s.answered %}{{ s.right }} of {{ s.checks }} right first time{% if s.answered < s.checks %} <span class="muted">({{ s.answered }} answered so far)</span>{% endif %}
         {% endif %}
+        {% if s.written_total %}<div>{{ s.written_done }} of {{ s.written_total }} written answers</div>{% endif %}
       </td>
     </tr>
     {% for w in s.written or [] %}

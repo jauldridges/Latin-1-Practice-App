@@ -650,7 +650,11 @@ words (made from `vocab.yaml`, five to a page with the teacher's recordings,
 then a check on each), the grammar (the slides rebuilt as pages, with checks
 for understanding: choice, typed, tap-a-word), the story (read in the Reader;
 the section moves on once every question is answered, and a published lesson
-opens its stories even if they aren't published), and the exit ticket.
+opens its stories even if they aren't published), and the exit ticket. The
+story is read inside the lesson, one sentence per screen with the Reader's
+tap-a-word glosses, each question right after the sentence that answers it.
+Checks can also be matching (`check: match`), and a page can reveal a Latin
+passage, its English beside it, and a note, one after another (`reveal:`).
 New words come one to a screen: the dictionary entry, then on **Show me** the
 meaning, the example sentence and the derivatives slide in one at a time;
 after every five words, a check on each.

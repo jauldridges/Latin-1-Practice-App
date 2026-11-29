@@ -204,16 +204,91 @@ sections:
             en: "First came the golden age. With no one to punish anyone, on its own and without laws, it **used to honor** loyalty and what is right."
             source: "Ovid, *Metamorphōsēs* 1.89–90, about 8 CE"
           - text: "Look at the last word, **colēbat**: “it used to honor.” That ending is today's lesson."
+      # How does English show time? Tense first, then the two kinds of past.
+      - check: match
+        lead: "Think about it: How does our language capture time?"
+        ask: "Match each tense to what it means."
+        pairs:
+          - ["Past tense", "Happened before now"]
+          - ["Present tense", "Happens now"]
+          - ["Future tense", "Will happen later"]
+        explain: "That's what **tense** means: *when* something happens. **Past** happened before now; **present** happens now; **future** will happen later."
       - check: choice
-        ask: "“I ate dinner” or “I was eating dinner”: which one was still going on?"
-        options: ["I was eating dinner", "I ate dinner"]
-        answer: "I was eating dinner"
-        explain: "“I was eating” is **ongoing**: it was still going on. “I ate” is finished."
+        ask: "What tense is “I ate”?"
+        options: ["Past", "Present", "Future"]
+        answer: "Past"
+        explain: "“I ate” is **past**: it happened before now."
         again:
-          ask: "Spanish has two past tenses, *comí* and *comía*. Which one matches “I was eating”?"
-          options: ["comía", "comí"]
-          answer: "comía"
-          explain: "*comía* is Spanish's ongoing past, like the Latin imperfect. *comí* is finished."
+          ask: "What tense is “I walked”?"
+          options: ["Past", "Present", "Future"]
+          answer: "Past"
+          explain: "“I walked” is **past**: it happened before now."
+      - check: choice
+        ask: "What tense is “I eat”?"
+        options: ["Past", "Present", "Future"]
+        answer: "Present"
+        explain: "“I eat” is **present**: it happens now."
+        again:
+          ask: "What tense is “I walk”?"
+          options: ["Past", "Present", "Future"]
+          answer: "Present"
+          explain: "“I walk” is **present**: it happens now."
+      - check: choice
+        ask: "What tense is “I was eating”?"
+        options: ["Past", "Present", "Future"]
+        answer: "Past"
+        explain: "“I was eating” is **past**: it happened before now, even though it was still going on then."
+        again:
+          ask: "What tense is “I was walking”?"
+          options: ["Past", "Present", "Future"]
+          answer: "Past"
+          explain: "“I was walking” is **past**: it happened before now, even though it was still going on then."
+      - check: choice
+        ask: "What tense is “I will eat”?"
+        options: ["Past", "Present", "Future"]
+        answer: "Future"
+        explain: "“I will eat” is **future**: it will happen later."
+        again:
+          ask: "What tense is “I will walk”?"
+          options: ["Past", "Present", "Future"]
+          answer: "Future"
+          explain: "“I will walk” is **future**: it will happen later."
+      - check: choice
+        ask: "What tense is “I am eating”?"
+        options: ["Past", "Present", "Future"]
+        answer: "Present"
+        explain: "“I am eating” is **present**: it is happening now."
+        again:
+          ask: "What tense is “I am walking”?"
+          options: ["Past", "Present", "Future"]
+          answer: "Present"
+          explain: "“I am walking” is **present**: it is happening now."
+      - check: choice
+        ask: "What tense is “I am going to eat”?"
+        options: ["Past", "Present", "Future"]
+        answer: "Future"
+        explain: "“I am going to eat” is **future**: it will happen later."
+        again:
+          ask: "What tense is “I am going to walk”?"
+          options: ["Past", "Present", "Future"]
+          answer: "Future"
+          explain: "“I am going to walk” is **future**: it will happen later."
+      - page: |
+          ## Three tenses, more than one way to say each
+
+          | Past | Present | Future |
+          |---|---|---|
+          | I ate | I eat | I will eat |
+          | I was eating | I am eating | I am going to eat |
+        show_button: "What do you notice?"
+        reveal:
+          - text: "**Notice:** there is more than one way to express every tense."
+      - check: match
+        ask: "Two ways to say the past. Match each one to what it shows."
+        pairs:
+          - ["I was eating", "shows an ongoing action in the past"]
+          - ["I ate", "shows an action that simply happened in the past"]
+        explain: "“I was eating” was still going on: an **ongoing** action in the past. “I ate” **simply happened**. Latin's imperfect tense, today's lesson, is the ongoing one."
       - page: |
           ## Tense and aspect
 
@@ -289,35 +364,35 @@ sections:
           answer: "present"
           explain: "*venit* has no **-ba-**: present, “he comes.”"
       - check: type
-        ask: "Write the imperfect of *portat* (he carries). Macrons aren't needed."
+        ask: "Write the imperfect of *portat* (he carries), so it means “he was carrying.” Macrons aren't needed."
         answer: ["portābat"]
         explain: "*portā* + **-bat**: *portābat*, “he was carrying.”"
         again:
-          ask: "Write the imperfect of *laudat* (he praises)."
+          ask: "Write the imperfect of *laudat* (he praises), so it means “he was praising.”"
           answer: ["laudābat"]
           explain: "*laudā* + **-bat**: *laudābat*, “he was praising.”"
       - check: type
-        ask: "Write the imperfect of *habēmus* (we have)."
+        ask: "Write the imperfect of *habēmus* (we have), so it means “we used to have.”"
         answer: ["habēbāmus"]
         explain: "*habē* + **-bāmus**: *habēbāmus*, “we used to have.”"
         again:
-          ask: "Write the imperfect of *tenēmus* (we hold)."
+          ask: "Write the imperfect of *tenēmus* (we hold), so it means “we were holding.”"
           answer: ["tenēbāmus"]
           explain: "*tenē* + **-bāmus**: *tenēbāmus*, “we were holding.”"
       - check: type
-        ask: "Write the imperfect of *regunt* (they rule)."
+        ask: "Write the imperfect of *regunt* (they rule), so it means “they were ruling.”"
         answer: ["regēbant"]
         explain: "3rd conjugation adds **-ē-** first: *reg-ē-bant*, “they were ruling.”"
         again:
-          ask: "Write the imperfect of *dūcunt* (they lead)."
+          ask: "Write the imperfect of *dūcunt* (they lead), so it means “they were leading.”"
           answer: ["dūcēbant"]
           explain: "3rd conjugation adds **-ē-** first: *dūc-ē-bant*, “they were leading.”"
       - check: type
-        ask: "Write the imperfect of *audīs* (you hear)."
+        ask: "Write the imperfect of *audīs* (you hear), so it means “you were hearing.”"
         answer: ["audiēbās"]
         explain: "4th conjugation adds **-ē-** first: *audi-ē-bās*, “you were hearing.”"
         again:
-          ask: "Write the imperfect of *venīs* (you come)."
+          ask: "Write the imperfect of *venīs* (you come), so it means “you were coming.”"
           answer: ["veniēbās"]
           explain: "4th conjugation adds **-ē-** first: *veni-ē-bās*, “you were coming.”"
       - page: |
@@ -377,8 +452,9 @@ sections:
     title: The story
     minutes: 12
     do: >-
-      Read the background, then read “Fābula dē Augustō” in the Reader and
-      answer all seven questions.
+      Read the background. Then read “Fābula dē Augustō” right here, one
+      sentence at a time: tap any word you don't know, and answer each
+      question when it comes.
     why: "This is how Octavian became Augustus, Rome's first emperor, and the story is full of imperfect verbs."
     screens:
       - page: |
@@ -397,15 +473,18 @@ sections:
 
           As you read, ask: was the Republic really given back? Why did Romans tell this story?
       - page: |
-          Now read **Fābula dē Augustō** in the Reader. Tap any word you don't know. For each sentence:
+          ## How to read the story
 
-          - Circle the verb in your head: is it singular or plural?
+          Now you'll read **Fābula dē Augustō**, one sentence per screen. For each sentence:
+
+          - Find the verb. Is it singular or plural?
           - Find the subject, and make sure it agrees with the verb's ending.
           - Look for **-ba-** before the ending: was it going on in the past?
-          - Translate.
+          - Translate it in your head (or on paper).
 
-          Answer every question as you go. If you have your class packet, translate the red-box Core
-          sentences (1, 2, 3, 8, 9) there too.
+          Tap any word you don't know to see what it means. **Underlined** words are new in this story.
+          A question comes right after the sentence that answers it. Sentences in a **red box** are Core
+          sentences: if you have your class packet, translate them there too.
     stories: [augustus]
 
   - kind: exit

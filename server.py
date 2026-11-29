@@ -3893,7 +3893,7 @@ def di_next():
 # same thing for the whole class.
 # ==========================================================================
 
-_MODULES, _MODULE_PROBLEMS = modules.load_all(_DRILL_WORDS)
+_MODULES, _MODULE_PROBLEMS = modules.load_all(_DRILL_WORDS, stories=_READINGS)
 
 
 def module_schedule(db):
@@ -4005,9 +4005,14 @@ def _lesson_render(db, student, m, run, notice=None, cheer=False, flagged=False)
         story = {"slug": scr["story"], "title": r.get("title", scr["story"]), "answered": a, "right": right,
                  "total": n}
     first_of_section = sec["screens"][0]["id"] == scr["id"] and stage == "screen"
+    sentence = None
+    if scr["kind"] == "line":
+        r = _READINGS.get(scr["story"]) or {}
+        sentence = (r.get("by_n") or {}).get(scr["n"])
     idx = {s["id"]: i for i, s in enumerate(sec["screens"])}
     return render_template("lesson_screen.html", m=m, run=run, scr=scr, stage=stage, sec=sec, story=story,
                            first_of_section=first_of_section, notice=notice, cheer=cheer, flagged=flagged,
+                           sentence=sentence,
                            sec_pos=idx.get(scr["id"], idx.get(scr["id"].replace("-again", ""), 0)) + 1,
                            options=modules.options_for(scr, student, stage) if scr["kind"] == "check" else [],
                            in_exit=sec["kind"] == "exit", published=m["slug"] in modules_published(db),
@@ -4026,6 +4031,9 @@ def lesson_answer(slug):
     if scr is None or request.form.get("screen") != scr["id"] or request.form.get("stage") != stage:
         return redirect(url_for("lesson_screen", slug=slug))
     value = request.form.get("v", "")
+    if scr["kind"] == "check" and scr["type"] == "match" and stage != "explain":
+        # one choice per row, posted as m0, m1, ...
+        value = "|".join(request.form.get("m%d" % i, "") for i in range(len(scr["left"])))
     if stage == "screen" and scr["kind"] == "check" and scr["id"] in run["answers"]:
         run["pos"] += 1                                 # came back to an answered check: just move on
         store.set_setting(db, modules.run_key(student, slug), run)
@@ -4051,9 +4059,10 @@ def lesson_answer(slug):
     if out["result"] == "close":
         return _lesson_render(db, student, m, run, notice="Close: check your spelling and try again.")
     if out["result"] == "blank":
-        return _lesson_render(db, student, m, run, notice="Write your answer first.")
-    if out["result"] == "right" and stage in ("screen", "again"):
-        session["mod_cheer"] = True
+        return _lesson_render(db, student, m, run, notice="Match every one first." if scr["type"] == "match"
+                              else "Write your answer first.")
+    if out["result"] == "right" and stage in ("screen", "again") and scr["type"] != "written":
+        session["mod_cheer"] = True                    # a written answer isn't marked, so no cheer
     if out.get("flagged"):
         session["mod_flagged"] = True
     return redirect(url_for("lesson_screen", slug=slug))

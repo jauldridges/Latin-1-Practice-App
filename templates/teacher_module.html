@@ -28,8 +28,9 @@
     {% for s in pr.sections %}
     <td class="small">
       <span class="mod-st mod-st-{{ s.state | replace(' ', '-') }}">{{ {'done': '✓', 'started': '◐', 'not started': '○'}[s.state] }}</span>
-      {% if s.kind == 'reading' %}{% for st in s.stories %}{{ st.right }}/{{ st.total }}{% endfor %}
+      {% if s.kind == 'reading' and s.stories %}{% for st in s.stories %}{{ st.right }}/{{ st.total }}{% endfor %}
       {% elif s.checks %}{{ s.right }}/{{ s.checks }}{% endif %}
+      {% if s.written_total %}<div class="muted">written {{ s.written_done }}/{{ s.written_total }}</div>{% endif %}
       {% for w in s.written or [] %}{% if w.text %}<div class="mod-written-text small">{% if w.flagged %}<span class="mod-flag-line">⚑ machine translation?</span> {% endif %}{{ w.text }}</div>{% endif %}{% endfor %}
     </td>
     {% endfor %}
@@ -54,17 +55,20 @@
   {% for s in sec.screens %}
   <li>
     {% if s.kind == 'page' %}<div class="mod-page small">{{ mod_md(s.text) }}</div>
+    {% elif s.kind == 'step' %}<div class="small muted">Step screen: Step {{ sec.step }} of {{ m.sections | length }}, what to do, why, then Start.</div>
+    {% elif s.kind == 'line' %}<div class="small">{{ s.title }}, sentence {{ s.n }}{% if s.core %} (Core){% endif %}: <em class="la">{{ s.text }}</em> <span class="muted">(tap a word for its gloss)</span></div>
     {% elif s.kind == 'word' %}<div class="small">New word {{ s.n }} of {{ s.of }}: <em class="la">{{ s.word.entry }}</em> · {{ s.word.en }}
       {% if s.word.la %}· <em class="la">{{ s.word.la }}</em> “{{ s.word.en_ex }}”{% endif %}{% if s.word['from'] %} · {{ s.word['from'] }}{% endif %}
       <span class="muted">(revealed one at a time)</span></div>
     {% elif s.kind == 'story' %}<div class="small">Story in the Reader: <a href="{{ url_for('reader_page', slug=s.story) }}"><em class="la">{{ (stories.get(s.story) or {}).get('title', s.story) }}</em></a> (every question answered to move on)</div>
     {% else %}
       {% for c in [s] + ([s.again] if s.again else []) %}
-      <div class="small {{ 'mod-read-again' if not loop.first }}">{% if not loop.first %}<span class="muted">New one after a miss:</span> {% endif %}<span class="muted">{{ c.type }}:</span> {{ mod_md(c.ask) | striptags }}
+      <div class="small {{ 'mod-read-again' if not loop.first }}">{% if not loop.first %}<span class="muted">New one after a miss:</span> {% endif %}{% if c.lead %}<strong>{{ mod_md(c.lead) | striptags }}</strong> {% endif %}<span class="muted">{{ c.type }}:</span> {{ mod_md(c.ask) | striptags }}
         {% if c.type == 'tap' %}<em class="la">{% for w in c.words %}{% if (loop.index0 | string) in c.answer %}<strong>{{ w }}</strong>{% else %}{{ w }}{% endif %} {% endfor %}</em>
         {% elif c.show %}<em class="la">{{ mod_md(c.show) | striptags }}</em>{% endif %}
         {% if c.type == 'choice' %}→ {% for o in c.options %}{% if o in c.answer %}<strong>{{ mod_md(o) | striptags }}</strong>{% else %}<span class="muted">{{ mod_md(o) | striptags }}</span>{% endif %}{{ ' · ' if not loop.last }}{% endfor %}
         {% elif c.type == 'type' %}→ <strong>{{ c.answer | join(' / ') }}</strong>
+        {% elif c.type == 'match' %}→ {% for l in c.left %}{{ mod_md(l) | striptags }} = <strong>{{ c.answer[0].split('|')[loop.index0] }}</strong>{{ ' · ' if not loop.last }}{% endfor %}
         {% elif c.type == 'written' %}→ <span class="muted">written, for you to read</span>{% if c.model %} · model: {{ c.model }}{% endif %}
           {% if c.flag or c.also is defined %}
           <div class="mod-flagbox" id="flags-{{ c.id }}">

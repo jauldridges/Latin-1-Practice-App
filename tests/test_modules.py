@@ -232,6 +232,52 @@ class TestChecks(unittest.TestCase):
         self.assertEqual(page["show_button"], "Show me the quote")
         self.assertIn(modules.clip_key(la["la"]), {c["key"] for c in modules.clips(m)})   # the Latin can be recorded
 
+    def test_how_english_shows_time_comes_first(self):
+        m = LESSONS["2026-11-30-imperfect"]
+        sec = next(s for s in m["sections"] if s["title"] == "The imperfect tense")
+        kinds = [(s["kind"], s.get("type")) for s in sec["screens"]]
+        start = kinds.index(("check", "match"))
+        first = sec["screens"][start]
+        self.assertEqual(first["lead"], "Think about it: How does our language capture time?")
+        self.assertEqual(first["left"], ["Past tense", "Present tense", "Future tense"])
+        asks = [s["ask"] for s in sec["screens"][start + 1:start + 7]]
+        self.assertEqual(asks, ["What tense is “%s”?" % p for p in ("I ate", "I eat", "I was eating", "I will eat",
+                                                                   "I am eating", "I am going to eat")])
+        recap = sec["screens"][start + 7]
+        self.assertEqual(recap["reveal"][0]["text"], "**Notice:** there is more than one way to express every tense.")
+        aspect = sec["screens"][start + 8]
+        self.assertEqual(aspect["type"], "match")
+        self.assertIn("shows an ongoing action in the past", aspect["options"])
+
+    def test_a_match_is_right_only_when_every_row_is(self):
+        c = modules._check({"check": "match", "ask": "?", "pairs": [["a", "1"], ["b", "2"]]}, "s", 1, "t")
+        self.assertEqual(modules.judge(c, "1|2"), "right")
+        self.assertEqual(modules.judge(c, "2|1"), "wrong")
+        self.assertEqual(modules.judge(c, "1|"), "blank")
+
+    def test_the_story_is_in_the_lesson_a_sentence_at_a_time(self):
+        m = LESSONS["2026-11-30-imperfect"]
+        sec = next(s for s in m["sections"] if s["kind"] == "reading")
+        lines = [s for s in sec["screens"] if s["kind"] == "line"]
+        self.assertEqual([s["n"] for s in lines], list(range(1, 12)))
+        self.assertFalse(any(s["kind"] == "story" for s in sec["screens"]))     # no trip to the Reader
+        ids = [s["id"] for s in sec["screens"]]
+        # each question right after the last sentence it asks about
+        self.assertEqual(ids.index("s4-augustus-q1"), ids.index("s4-augustus-s5") + 1)
+        self.assertEqual(ids.index("s4-augustus-p3"), ids.index("s4-augustus-s10") + 1)
+        q1 = m["by_id"]["s4-augustus-q1"]
+        self.assertEqual(q1["answer"], ["the Republic, to the Senate and the people"])
+
+    def test_a_written_story_answer_is_compared_with_the_model(self):
+        m = LESSONS["2026-11-30-imperfect"]
+        p1 = m["by_id"]["s4-augustus-p1"]
+        run = modules.new_run()
+        run["pos"] = m["screens"].index(p1)
+        run, out = modules.answer(m, run, "two consuls, chosen by the people")
+        self.assertEqual(modules.current(m, run)[1], "explain")          # shows the model
+        run, _ = modules.answer(m, run, "next")
+        self.assertEqual(run["pos"], m["screens"].index(p1) + 1)
+
     def test_bad_files_say_what_is_wrong(self):
         with self.assertRaisesRegex(ValueError, "isn't one of the options"):
             modules.build({"slug": "t", "sections": [{"kind": "learn", "screens": [
@@ -243,7 +289,8 @@ class TestChecks(unittest.TestCase):
 class TestMachineTranslations(unittest.TestCase):
     def setUp(self):
         m = LESSONS["2026-11-30-imperfect"]
-        written = [s for s in m["screens"] if s.get("type") == "written"]
+        written = [s for s in m["screens"] if s.get("type") == "written"
+                   and modules.m_section(m, s["section"])["kind"] == "exit"]
         self.short, self.long = written[0], written[1]
 
     def test_our_model_and_messy_student_work_pass(self):
@@ -488,7 +535,8 @@ class TestRoutes(unittest.TestCase):
     def test_a_flagged_translation_through_the_app(self):
         self.teacher.post("/teacher/self-paced", data={"slug": "2026-11-30-imperfect", "publish": "yes"})
         m = self.server._MODULES["2026-11-30-imperfect"]
-        target = [s for s in m["screens"] if s.get("type") == "written"][1]
+        target = [s for s in m["screens"] if s.get("type") == "written"
+                  and modules.m_section(m, s["section"])["kind"] == "exit"][1]
         mine = "In this way Augustus by himself reigned over Rome, called princeps but with the power of a monarch."
         self.teacher.post("/teacher/self-paced", data={"slug": m["slug"], "check": target["id"], "flags": mine})
         run = modules.new_run()
@@ -533,6 +581,33 @@ class TestRoutes(unittest.TestCase):
         for want in ("New word 1 of 9", "prīnceps, prīncipis, m.", "Show me", "What it means", "In a sentence",
                      "Words that come from it", "Next word"):
             self.assertIn(want, word)
+
+    def test_a_match_and_a_story_sentence_through_the_app(self):
+        self.teacher.post("/teacher/self-paced", data={"slug": "2026-11-30-imperfect", "publish": "yes"})
+        m = self.server._MODULES["2026-11-30-imperfect"]
+        url = "/lessons/2026-11-30-imperfect"
+        key = modules.run_key("403217", m["slug"])
+        match = next(s for s in m["screens"] if s.get("type") == "match")
+        run = modules.new_run()
+        run["pos"] = m["screens"].index(match)
+        store.set_setting(self.db, key, run)
+        page = self.student.get(url).get_data(as_text=True)
+        self.assertIn("Think about it: How does our language capture time?", page)
+        right = match["answer"][0].split("|")
+        data = {"screen": match["id"], "stage": "screen"}
+        data.update({"m%d" % i: v for i, v in enumerate(right[:-1])})
+        self.assertIn("Match every one first", self.student.post(url + "/answer", data=data).get_data(as_text=True))
+        data["m%d" % (len(right) - 1)] = right[-1]
+        self.student.post(url + "/answer", data=data)
+        self.assertEqual(store.get_setting(self.db, key)["pos"], m["screens"].index(match) + 1)
+        line = next(s for s in m["screens"] if s["kind"] == "line" and s["n"] == 5)
+        run = store.get_setting(self.db, key)
+        run["pos"] = m["screens"].index(line)
+        store.set_setting(self.db, key, run)
+        page = self.student.get(url).get_data(as_text=True)
+        self.assertIn("sentence 5 of 11", page)
+        self.assertIn('data-gloss="the Senate"', page)
+        self.assertIn('id="glosspop"', page)
 
     def test_a_stale_page_answers_nothing(self):
         self.publish()

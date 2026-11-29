@@ -62,6 +62,21 @@ sections:                             # in order; kinds: vocab, learn, reading, 
         answer: ["in the forest", "in a forest"]
         explain: "..."
 
+      - check: match                  # match each left item to one on the right
+        lead: "Think about it: ..."   # optional heading above any check
+        ask: "Match each tense to what it means."
+        pairs: [["Past tense", "Happened before now"], ["Present tense", "Happens now"]]
+        explain: "..."                # (the right-hand items are shuffled per student)
+
+      - page: |                       # a page that reveals more on "Show me"
+          The introduction.
+        show_button: "Show me the quote"
+        reveal:                       # Latin, then its English beside it, then a note
+          - la: "Aurea prīma ... / ... colēbat."     # " / " is a line break
+            en: "First came the golden age..."
+            source: "Ovid, *Metamorphōsēs* 1.89–90"
+          - text: "Look at the last word..."
+
       - check: tap                    # tap a word in the sentence
         ask: "Tap the word that says where."
         latin: "Nauta in īnsulā habitat."
@@ -72,10 +87,12 @@ sections:                             # in order; kinds: vocab, learn, reading, 
     title: The story
     screens:                          # optional pages before the story
       - page: "Read it in the Reader, then come back."
-    stories: [actium]                 # Reader slugs (readings/*.yaml). A student
-                                      # moves on once every question is answered.
-                                      # Publishing the lesson opens its stories to
-                                      # students even if the story isn't published.
+    stories: [actium]                 # Reader slugs (readings/*.yaml), read right in
+                                      # the lesson: one sentence per screen, words
+                                      # tappable for their glosses as in the Reader,
+                                      # each question just after the last sentence it
+                                      # `look`s at. A written question shows the
+                                      # story's model answer to compare with.
 
   - kind: exit                        # no help, no "new one": answers saved and scored
     title: Exit ticket

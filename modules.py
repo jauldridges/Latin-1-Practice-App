@@ -63,7 +63,7 @@ SECTION_DO = {
     "exit": "Answer on your own, with no help. Your answers go to your teacher.",
 }
 GREETING = "Salvēte, discipulī meī!"
-CHECK_TYPES = ("choice", "type", "tap", "written")
+CHECK_TYPES = ("choice", "type", "tap", "written", "match")
 
 
 # --------------------------------------------------------------------------
@@ -119,8 +119,18 @@ def _check(raw, sid, n, where):
         raise ValueError("%s: check must be one of %s" % (where, ", ".join(CHECK_TYPES)))
     c = {"id": "%s-%d" % (sid, n), "kind": "check", "type": t, "ask": raw.get("ask") or "",
          "show": raw.get("show") or raw.get("latin") or "", "latin": bool(raw.get("latin")),
-         "explain": raw.get("explain") or "", "audio": raw.get("audio") or raw.get("latin") or ""}
-    if t == "choice":
+         "explain": raw.get("explain") or "", "audio": raw.get("audio") or raw.get("latin") or "",
+         "lead": raw.get("lead") or ""}
+    if t == "match":
+        # pairs: [[left, right], ...] in the right order; the rights are the
+        # choices for every row, shuffled per student (plus any `extra`)
+        pairs = raw.get("pairs") or []
+        if len(pairs) < 2 or any(len(p) != 2 for p in pairs):
+            raise ValueError("%s: a match needs pairs: [[left, right], ...], at least two" % where)
+        c["left"] = [str(p[0]) for p in pairs]
+        c["options"] = [str(p[1]) for p in pairs] + [str(x) for x in raw.get("extra") or []]
+        c["answer"] = ["|".join(str(p[1]) for p in pairs)]
+    elif t == "choice":
         opts = [str(o) for o in raw.get("options") or []]
         ans = raw.get("answer")
         if isinstance(ans, int) and 0 <= ans < len(opts):
@@ -226,7 +236,37 @@ def _vocab_screens(sid, words, all_words, examples=None):
     return out
 
 
-def build(raw, words_by_week=None, all_words=()):
+def _story_screens(sid, r):
+    """A Reader story in the lesson, one sentence to a screen (tap a word for
+    its gloss, as in the Reader), each question right after the last sentence
+    it asks about."""
+    slug = r["slug"]
+    after = {}
+    for q in r.get("questions") or []:
+        look = q.get("look") or [r["sentences"][-1]["n"]]
+        after.setdefault(max(look), []).append(q)
+    out, total = [], len(r["sentences"])
+    for i, s in enumerate(r["sentences"]):
+        out.append({"id": "%s-%s-s%d" % (sid, slug, s["n"]), "kind": "line", "story": slug, "title": r["title"],
+                    "n": s["n"], "of": total, "core": bool(s.get("core")), "text": s["text"],
+                    "first": i == 0})
+        for q in after.get(s["n"], []):
+            hint = q.get("hint") or {}
+            where = "; ".join("sentence %s: *%s*" % (k, v) for k, v in hint.items())
+            c = {"id": "%s-%s-%s" % (sid, slug, q["id"]), "kind": "check", "ask": q["ask"], "show": "",
+                 "latin": False, "audio": "", "lead": "", "story_q": True, "look": q.get("look") or []}
+            if q.get("options"):
+                opts = q["options"]
+                c.update(type="choice", options=[str(v) for v in opts.values()], answer=[str(opts[q["answer"]])],
+                         explain=("The answer is in %s." % where) if where else "")
+            else:
+                c.update(type="written", answer=[], model=q.get("model") or "", also=[], flag=[], tells=[],
+                         explain="")
+            out.append(c)
+    return out
+
+
+def build(raw, words_by_week=None, all_words=(), stories=None):
     """A lesson file -> {slug, title, date, sections: [{id, kind, title,
     why, screens}], screens: [every screen in order]}."""
     words_by_week = words_by_week or {}
@@ -242,7 +282,7 @@ def build(raw, words_by_week=None, all_words=()):
         sid = "s%d" % (si + 1)
         sec = {"id": sid, "kind": kind, "title": sraw.get("title") or SECTION_NAMES[kind],
                "why": sraw.get("why") or "", "do": sraw.get("do") or SECTION_DO[kind],
-               "minutes": sraw.get("minutes"), "stories": [], "screens": []}
+               "minutes": sraw.get("minutes"), "stories": [], "inline": [], "screens": []}
         if kind == "vocab":
             spec = sraw.get("words")
             if isinstance(spec, str):                   # a week key: every word that week
@@ -274,8 +314,13 @@ def build(raw, words_by_week=None, all_words=()):
                 raise ValueError("%s: a screen is a page: or a check:" % where)
         if kind == "reading":
             for slug in sraw.get("stories") or []:
-                sec["stories"].append(slug)
-                sec["screens"].append({"id": "%s-story-%s" % (sid, slug), "kind": "story", "story": slug})
+                if stories is None:
+                    import readings
+                    stories = readings.load_all()
+                if slug not in stories:
+                    raise ValueError("%s: there is no Reader story %r" % (sid, slug))
+                sec["inline"].append(slug)
+                sec["screens"] += _story_screens(sid, stories[slug])
         if not sec["screens"]:
             raise ValueError("%s has no screens" % sid)
         m["sections"].append(sec)
@@ -296,7 +341,7 @@ def build(raw, words_by_week=None, all_words=()):
     return m
 
 
-def load_all(words, folder=FOLDER):
+def load_all(words, folder=FOLDER, stories=None):
     """{slug: lesson} for every modules/*.yaml; a file with a problem is
     reported in problems, not loaded."""
     by_week = {}
@@ -311,7 +356,7 @@ def load_all(words, folder=FOLDER):
         try:
             with open(os.path.join(folder, name), encoding="utf-8") as f:
                 raw = yaml.safe_load(f)
-            m = build(raw, by_week, words)
+            m = build(raw, by_week, words, stories)
             out[m["slug"]] = m
         except Exception as exc:                        # noqa: BLE001
             problems[name] = str(exc)
@@ -401,6 +446,11 @@ def machine_match(text, check, extra=()):
 
 def judge(check, value):
     t = check["type"]
+    if t == "match":
+        picked = str(value or "").split("|")
+        if len(picked) != len(check["left"]) or not all(picked):
+            return "blank"
+        return "right" if "|".join(picked) == check["answer"][0] else "wrong"
     if t in ("choice", "tap"):
         return "right" if str(value) in check["answer"] else "wrong"
     if t == "type":
@@ -454,7 +504,10 @@ def answer(m, run, value, extra_flags=None):
             run.setdefault("flags", {})[scr["id"]] = {"match": mm["match"], "score": round(mm["score"], 2)}
             event["flagged"] = True
     run["answers"][scr["id"]] = {"first": right, "given": str(value)[:200]}
-    if right or in_exit:
+    if scr["type"] == "written" and not in_exit and scr.get("model"):
+        # nothing to mark: the student compares theirs with a good answer
+        run["pending"] = {"stage": "explain", "check": scr["id"], "then": "next", "base": scr["id"]}
+    elif right or in_exit:
         _advance(m, run)
     else:
         run["pending"] = {"stage": "explain", "check": scr["id"], "then": "again", "base": scr["id"]}
@@ -531,9 +584,12 @@ def progress(m, run, events, stories):
             if row["stories"] and not all(s["answered"] >= s["total"] for s in row["stories"]):
                 row["state"] = "started" if reached >= first else "not started"
         written = [s for s in sec["screens"] if s["kind"] == "check" and s["type"] == "written"]
-        if written:
+        if written and sec["kind"] == "exit":
             row["written"] = [{"id": s["id"], "ask": s["ask"], "text": run["written"].get(s["id"], ""),
                                "flagged": s["id"] in (run.get("flags") or {})} for s in written]
+        elif written:
+            row["written_total"] = len(written)
+            row["written_done"] = sum(1 for s in written if (run["written"].get(s["id"]) or "").strip())
         out.append(row)
     here = None
     if run["pos"] < len(m["screens"]):
@@ -555,6 +611,8 @@ def summary_line(pr):
             bits.append("%s:%d/%d" % (st["slug"], st["right"], st["total"]))
         for w in s.get("written") or []:
             bits.append("w:%d%s" % (len(w["text"].strip()), ":flag" if w.get("flagged") else ""))
+        if s.get("written_total"):
+            bits.append("wd:%d/%d" % (s["written_done"], s["written_total"]))
     return "|".join(bits)
 
 
@@ -587,6 +645,8 @@ def clips(m):
     for sec in m["sections"]:
         for s in sec["screens"]:
             texts = []
+            if s["kind"] == "line":
+                texts.append(("latin", s["text"]))
             if s["kind"] == "page":
                 texts.append(("page", s["text"]))
                 for piece in s.get("reveal") or []:

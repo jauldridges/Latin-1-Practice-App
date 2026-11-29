@@ -53,12 +53,24 @@
 {% endmacro %}
 
 {% macro right_answer(c) %}
-  {% if c.type == 'tap' %}{% for i in c.answer %}<em class="la">{{ c.words[i | int] | replace(',', '') | replace('.', '') }}</em>{{ ' or ' if not loop.last }}{% endfor %}
+  {% if c.type == 'match' %}<table class="mod-match-key">{% for l in c.left %}<tr><td>{{ mod_md(l) | replace('<p>', '') | replace('</p>', '') | safe }}</td><td>→</td><td><strong>{{ mod_md(c.answer[0].split('|')[loop.index0]) | replace('<p>', '') | replace('</p>', '') | safe }}</strong></td></tr>{% endfor %}</table>
+  {% elif c.type == 'tap' %}{% for i in c.answer %}<em class="la">{{ c.words[i | int] | replace(',', '') | replace('.', '') }}</em>{{ ' or ' if not loop.last }}{% endfor %}
   {% elif c.type == 'written' %}{% if c.model %}{{ c.model }}{% endif %}
   {% else %}{{ mod_md(c.answer[0]) | replace('<p>', '') | replace('</p>', '') | safe }}{% endif %}
 {% endmacro %}
 
-{% if stage == 'explain' %}
+{% if stage == 'explain' and scr.type == 'written' %}
+  <p class="mod-how">Compare your answer with this one. Nothing is marked: see what you had, and what you missed.</p>
+  <div class="di-correction">
+    <p class="small muted">{{ mod_md(scr.ask) | striptags }}</p>
+    <p class="small muted">Your answer</p>
+    <div class="mod-written-text">{{ run.written.get(scr.id, '') }}</div>
+    <p class="small muted" style="margin-top:10px">A good answer</p>
+    <p class="di-answer" style="font-size:18px">{{ scr.model }}</p>
+  </div>
+  <button class="bigbtn" type="submit" name="v" value="next">Next</button>
+
+{% elif stage == 'explain' %}
   <p class="mod-how">Not quite. Read the right answer and why. {{ 'Then you get a new question like it.' if run.pending.then == 'again' else 'Then keep going.' }}</p>
   <div class="di-correction">
     <p class="small muted">The answer</p>
@@ -173,6 +185,24 @@
   {% if scr.last_in_group %}<p class="small muted mod-next-note" id="mod-next-note">Next: one question on each of the
     {{ scr.group_size }} words you just studied.</p>{% endif %}
 
+{% elif scr.kind == 'line' %}
+  <p class="mod-qnum"><span class="la">{{ scr.title }}</span> · sentence {{ scr.n }} of {{ scr.of }}</p>
+  <p class="mod-how">Read the sentence. Tap any word you don't know: what it means pops up.
+    {% if scr.first %}<span class="rw-key new">Underlined</span> words are new in this story.{% endif %}
+    {% if scr.core %}This is a <strong>Core sentence</strong> (the red box): translate it in your class packet too, if you have it.{% endif %}</p>
+  {% set lsrc = mod_say_src(scr.text) %}
+  <div class="reader mod-line" id="reader">
+    <p class="rp-text"><span class="rs {{ 'core' if scr.core }}"><sup class="{{ 'core' if scr.core }}">{{ scr.n }}</sup>&nbsp;{% if sentence %}{% for run_ in sentence.groups %}{% for i, p in run_['items'] %}{% if p.kind == 'word' %}<button type="button" class="rw {{ 'new' if p.new }}" data-gloss="{{ p.gloss }}" data-note="{{ p.note }}">{% if p.pre %}<span class="rp">{{ p.pre }}</span>{% endif %}{{ p.text }}{% if p.post %}<span class="rp">{{ p.post }}</span>{% endif %}</button>{% else %}{{ p.text }}{% endif %}{% endfor %}{% endfor %}{% else %}{{ scr.text }}{% endif %}</span></p>
+    {% if lsrc %}<button type="button" class="minibtn say" data-src="{{ lsrc }}" aria-label="Hear the sentence">🔊</button>{% endif %}
+  </div>
+  <div class="glosspop" id="glosspop" role="dialog" aria-live="polite" hidden>
+    <button type="button" class="gp-close" aria-label="Close">✕</button>
+    <div><span class="gp-word latin"></span> — <span class="gp-gloss"></span></div>
+    <div class="gp-note"></div>
+    <span class="gp-arrow"></span>
+  </div>
+  <button class="bigbtn" type="submit" name="v" value="next">{{ 'Next sentence' if scr.n < scr.of else 'Next' }}</button>
+
 {% elif scr.kind == 'story' %}
   <h2 class="la">{{ story.title }}</h2>
   <ol class="mod-steps">
@@ -195,10 +225,13 @@
 
 {% elif scr.kind == 'check' %}
   {% if stage == 'again' %}<p class="mod-again small">A new question like the one you missed. Use what you just read.</p>{% endif %}
+  {% if scr.lead %}<h2 class="mod-lead">{{ mod_md(scr.lead) | replace('<p>', '') | replace('</p>', '') | safe }}</h2>{% endif %}
+  {% if scr.story_q %}<p class="mod-qnum">A question on the story{% if scr.look %}: sentence{{ 's' if scr.look | length > 1 }} {{ scr.look | join(' and ') }}{% endif %}</p>{% endif %}
   {% if in_exit %}{% set exit_checks = sec.screens | selectattr('kind', 'equalto', 'check') | list %}
   <p class="mod-qnum">Exit ticket · question {{ (exit_checks | map(attribute='id') | list).index(scr.id) + 1 }} of {{ exit_checks | length }}</p>{% endif %}
   <p class="di-prompt">{{ mod_md(scr.ask) | replace('<p>', '') | replace('</p>', '') | safe }}</p>
-  <p class="mod-how">{% if scr.type == 'choice' %}Tap the right answer.
+  <p class="mod-how">{% if scr.type == 'match' %}For each one on the left, tap what it matches on the right. Then press Check.
+    {% elif scr.type == 'choice' %}Tap the right answer.
     {% elif scr.type == 'tap' %}Tap the word in the sentence.
     {% elif scr.type == 'type' %}Type your answer, then press {{ 'Save my answer' if in_exit else 'Check' }}. Capitals and macrons don't matter.
     {% else %}Write it in your own words. A rough answer that's yours beats a perfect one that isn't.{% endif %}</p>
@@ -209,7 +242,22 @@
   {% else %}
     {{ show_latin(scr) }}
   {% endif %}
-  {% if scr.type == 'choice' %}
+  {% if scr.type == 'match' %}
+    <div class="mod-match">
+      {% for l in scr.left %}{% set row = loop.index0 %}
+      <fieldset class="mod-match-row">
+        <legend>{{ mod_md(l) | replace('<p>', '') | replace('</p>', '') | safe }}</legend>
+        <div class="mod-match-opts">
+          {% for o in options %}
+          <label class="mod-chip"><input type="radio" name="m{{ row }}" value="{{ o }}" required>
+            <span>{{ mod_md(o) | replace('<p>', '') | replace('</p>', '') | safe }}</span></label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      {% endfor %}
+    </div>
+    <button class="bigbtn" type="submit">Check</button>
+  {% elif scr.type == 'choice' %}
     <div class="di-options" id="di-options">
       {% for o in options %}
       <button class="di-option" type="submit" name="v" value="{{ o }}"><span>{{ mod_md(o) | replace('<p>', '') | replace('</p>', '') | safe }}</span></button>
