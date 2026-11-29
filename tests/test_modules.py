@@ -82,7 +82,16 @@ class TestTheStart(unittest.TestCase):
         m = LESSONS["2026-11-30-imperfect"]
         self.assertEqual(m["sections"][0]["title"], "Do Now: vocab review")
         self.assertEqual(m["teacher"], "Magister Sullivan")
-        self.assertEqual(sum(s["minutes"] for s in m["sections"]), 40)
+        self.assertEqual(sum(s["minutes"] for s in m["sections"]), 42)
+
+    def test_the_do_now_asks_about_every_word_in_the_packets_do_now(self):
+        m = LESSONS["2026-11-30-imperfect"]
+        asks = [s["ask"] for s in m["sections"][0]["screens"] if s["kind"] == "check"]
+        packet = ["portō, portāre", "habeō, habēre", "dūcō, dūcere", "veniō, venīre",
+                  "rēx, rēgis, m.", "patria, patriae, f.", "sed"]
+        self.assertEqual(len(asks), len(packet))
+        for word, ask in zip(packet, asks):
+            self.assertTrue(ask.startswith("*%s*" % word), (word, ask))
 
     def test_the_start_is_not_a_step_on_the_progress_page(self):
         m = LESSONS["2026-11-30-imperfect"]

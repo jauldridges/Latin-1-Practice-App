@@ -4,7 +4,7 @@
 # (Latin1_Week15_Day1_Mon_Nov30.pptx), the class packet's Day 1 pages, and the
 # story packet's "Fābula dē Augustō" (readings/15a-augustus.yaml).
 #
-# Slide by slide: the Do Now is the warm-up; Verba Hodierna and the Modern
+# Slide by slide: the Do Now is step 1, a question on each of its seven words; Verba Hodierna and the Modern
 # World slides are the new words; Straight from a Roman, Turn and Talk, Tense
 # and Aspect, Forming the Imperfect, The Chart and Twins and Traps are the
 # grammar, with the packet's Tier 1 and Tier 2 checks between them; Before You
@@ -27,40 +27,86 @@ intro: >
 sections:
   - kind: learn
     title: "Do Now: vocab review"
-    minutes: 3
-    do: "Three questions on words you already know. Answer each one from memory, without looking anything up."
+    minutes: 5
+    do: >-
+      The seven words from your packet's Do Now, one question each. For each
+      word, pick what it means, its part of speech, and its declension or
+      conjugation. Answer from memory, without looking anything up.
     why: "Today's new tense is built differently for each conjugation, so you need to know which conjugation a verb is."
+    # Answers as the Day 1 "Do Now: Check" slide gives them. Each wrong choice
+    # changes one thing: the meaning, or the declension / conjugation. A miss
+    # brings a second question on the same word, from another side.
     screens:
       - check: choice
-        ask: "What does *portō, portāre* mean?"
-        options: ["carry", "have, hold", "lead"]
-        answer: "carry"
-        explain: "*portō, portāre* means **carry**. It's a verb, 1st conjugation."
+        ask: "*portō, portāre*: what does it mean, and what kind of word is it?"
+        options: ["carry · verb · 1st conjugation", "carry · verb · 2nd conjugation", "lead · verb · 1st conjugation"]
+        answer: "carry · verb · 1st conjugation"
+        explain: "*portō, portāre* is **carry**: a verb, **1st conjugation** (its infinitive ends in **-āre**)."
         again:
-          ask: "What does *habeō, habēre* mean?"
-          options: ["have, hold", "carry", "come"]
-          answer: "have, hold"
-          explain: "*habeō, habēre* means **have, hold**. It's a verb, 2nd conjugation."
+          ask: "Which conjugation is *portō, portāre*?"
+          options: ["1st", "2nd", "3rd", "4th"]
+          answer: "1st"
+          explain: "The infinitive *portāre* ends in **-āre**: **1st conjugation**."
       - check: choice
-        ask: "Which conjugation is *dūcō, dūcere* (lead)?"
-        options: ["1st", "2nd", "3rd", "4th"]
-        answer: "3rd"
-        explain: "The infinitive *dūcere* ends in **-ere** with a short e: **3rd conjugation**."
+        ask: "*habeō, habēre*: what does it mean, and what kind of word is it?"
+        options: ["have, hold · verb · 2nd conjugation", "have, hold · verb · 1st conjugation", "come · verb · 2nd conjugation"]
+        answer: "have, hold · verb · 2nd conjugation"
+        explain: "*habeō, habēre* is **have, hold**: a verb, **2nd conjugation** (its infinitive ends in **-ēre**)."
         again:
-          ask: "Which conjugation is *veniō, venīre* (come)?"
+          ask: "Which conjugation is *habeō, habēre*?"
+          options: ["1st", "2nd", "3rd", "4th"]
+          answer: "2nd"
+          explain: "The infinitive *habēre* ends in **-ēre**, with a long e: **2nd conjugation**."
+      - check: choice
+        ask: "*dūcō, dūcere*: what does it mean, and what kind of word is it?"
+        options: ["lead · verb · 3rd conjugation", "lead · verb · 2nd conjugation", "carry · verb · 3rd conjugation"]
+        answer: "lead · verb · 3rd conjugation"
+        explain: "*dūcō, dūcere* is **lead**: a verb, **3rd conjugation** (its infinitive ends in a short **-ere**)."
+        again:
+          ask: "Which conjugation is *dūcō, dūcere*?"
+          options: ["1st", "2nd", "3rd", "4th"]
+          answer: "3rd"
+          explain: "The infinitive *dūcere* ends in **-ere** with a short e: **3rd conjugation**. (*habēre*, with a long ē, is 2nd.)"
+      - check: choice
+        ask: "*veniō, venīre*: what does it mean, and what kind of word is it?"
+        options: ["come · verb · 4th conjugation", "come · verb · 3rd conjugation", "find · verb · 4th conjugation"]
+        answer: "come · verb · 4th conjugation"
+        explain: "*veniō, venīre* is **come**: a verb, **4th conjugation** (its infinitive ends in **-īre**)."
+        again:
+          ask: "Which conjugation is *veniō, venīre*?"
           options: ["1st", "2nd", "3rd", "4th"]
           answer: "4th"
           explain: "The infinitive *venīre* ends in **-īre**: **4th conjugation**."
       - check: choice
-        ask: "What is *rēx, rēgis, m.*?"
-        options: ["king · noun · 3rd declension", "king · verb · 3rd conjugation", "rule · noun · 1st declension"]
+        ask: "*rēx, rēgis, m.*: what does it mean, and what kind of word is it?"
+        options: ["king · noun · 3rd declension", "king · noun · 1st declension", "rule · verb · 3rd conjugation"]
         answer: "king · noun · 3rd declension"
-        explain: "*rēx, rēgis, m.* is **king**: a noun, 3rd declension (genitive in **-is**)."
+        explain: "*rēx, rēgis, m.* is **king**: a noun, **3rd declension** (its genitive ends in **-is**)."
         again:
-          ask: "What is *patria, patriae, f.*?"
-          options: ["fatherland, homeland · noun · 1st declension", "father · noun · 3rd declension", "fatherland, homeland · verb · 1st conjugation"]
-          answer: "fatherland, homeland · noun · 1st declension"
-          explain: "*patria, patriae, f.* is **fatherland, homeland**: a noun, 1st declension (genitive in **-ae**)."
+          ask: "Which declension is *rēx, rēgis, m.*?"
+          options: ["1st", "2nd", "3rd"]
+          answer: "3rd"
+          explain: "The genitive *rēgis* ends in **-is**: **3rd declension**."
+      - check: choice
+        ask: "*patria, patriae, f.*: what does it mean, and what kind of word is it?"
+        options: ["fatherland, homeland · noun · 1st declension", "father · noun · 3rd declension", "fatherland, homeland · noun · 2nd declension"]
+        answer: "fatherland, homeland · noun · 1st declension"
+        explain: "*patria, patriae, f.* is **fatherland, homeland**: a noun, **1st declension** (its genitive ends in **-ae**)."
+        again:
+          ask: "Which declension is *patria, patriae, f.*?"
+          options: ["1st", "2nd", "3rd"]
+          answer: "1st"
+          explain: "The genitive *patriae* ends in **-ae**: **1st declension**."
+      - check: choice
+        ask: "*sed*: what does it mean, and what kind of word is it?"
+        options: ["but · conjunction", "and · conjunction", "but · noun"]
+        answer: "but · conjunction"
+        explain: "*sed* is **but**: a **conjunction**, a word that joins two ideas. It has no declension or conjugation."
+        again:
+          ask: "What does *sed* mean?"
+          options: ["but", "and", "or"]
+          answer: "but"
+          explain: "*sed* means **but**. (*et* is and; *aut* is or.)"
 
   - kind: vocab
     title: New words
