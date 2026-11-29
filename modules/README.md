@@ -57,6 +57,12 @@ sections:                             # in order; kinds: vocab, learn, reading, 
           answer: "..."
           explain: "..."
 
+      - check: choice                 # an English word from the Latin: the word big,
+        ask: "What does **urban** probably mean?"   #  the Latin a small reminder under it
+        focus: "urban"
+        show: "Latin you know: *urbs*, “city”"
+        options: [...]
+
       - check: type                   # typed; macrons and capitals don't matter
         ask: "Type the English for *in silvā*."
         answer: ["in the forest", "in a forest"]

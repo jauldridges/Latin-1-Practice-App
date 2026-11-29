@@ -347,6 +347,13 @@ class TestChecks(unittest.TestCase):
         run, _ = modules.answer(m, run, "next")
         self.assertEqual(modules.current(m, run), (None, "end"))
 
+    def test_a_derivative_question_shows_the_english_word_big(self):
+        m = LESSONS["2026-11-30-imperfect"]
+        focus = [s for s in m["screens"] if s.get("focus")]
+        self.assertEqual([s["focus"] for s in focus], ["principal", "empire", "temporary", "regent"])
+        self.assertEqual(focus[0]["again"]["focus"], "urban")
+        self.assertTrue(all(s["show"].startswith("Latin you know") for s in focus))
+
     def test_bad_files_say_what_is_wrong(self):
         with self.assertRaisesRegex(ValueError, "isn't one of the options"):
             modules.build({"slug": "t", "sections": [{"kind": "learn", "screens": [
@@ -677,6 +684,12 @@ class TestRoutes(unittest.TestCase):
         self.assertIn("sentence 5 of 11", page)
         self.assertIn('data-gloss="the Senate"', page)
         self.assertIn('id="glosspop"', page)
+        c = next(s for s in m["screens"] if s.get("focus") == "principal")
+        run["pos"] = m["screens"].index(c)
+        store.set_setting(self.db, key, run)
+        page = self.student.get(url).get_data(as_text=True)
+        self.assertIn('<div class="mod-focus">principal</div>', page)
+        self.assertIn("di-show  mod-hint", page)
 
     def test_translating_a_core_sentence_through_the_app(self):
         self.teacher.post("/teacher/self-paced", data={"slug": "2026-11-30-imperfect", "publish": "yes"})

@@ -126,7 +126,7 @@ def _check(raw, sid, n, where):
     c = {"id": "%s-%d" % (sid, n), "kind": "check", "type": t, "ask": raw.get("ask") or "",
          "show": raw.get("show") or raw.get("latin") or "", "latin": bool(raw.get("latin")),
          "explain": raw.get("explain") or "", "audio": raw.get("audio") or raw.get("latin") or "",
-         "lead": raw.get("lead") or ""}
+         "lead": raw.get("lead") or "", "focus": str(raw.get("focus") or "")}
     if t == "match":
         # pairs: [[left, right], ...] in the right order; the rights are the
         # choices for every row, shuffled per student (plus any `extra`)

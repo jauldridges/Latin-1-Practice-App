@@ -47,8 +47,9 @@
   <input type="hidden" name="latency_ms" id="latency_ms" value="">
 
 {% macro show_latin(c) %}
+  {% if c.focus %}<div class="mod-focus">{{ c.focus }}</div>{% endif %}
   {% if c.show %}{% set src = mod_say_src(c.show) if c.latin else '' %}
-  <div class="di-show {{ 'la' if c.latin }}">{{ mod_md(c.show) if not c.latin else mod_md('*' ~ c.show ~ '*') }}
+  <div class="di-show {{ 'la' if c.latin }} {{ 'mod-hint' if c.focus }}">{{ mod_md(c.show) if not c.latin else mod_md('*' ~ c.show ~ '*') }}
     {% if src %}<button type="button" class="minibtn say" data-src="{{ src }}" aria-label="Listen">🔊</button>{% endif %}</div>{% endif %}
 {% endmacro %}
 

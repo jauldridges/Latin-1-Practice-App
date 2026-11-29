@@ -1253,3 +1253,8 @@ kbd { border: 1px solid #bbb; border-bottom-width: 2px; border-radius: 4px; padd
 .mod-review-wrong .mod-review-mark { background: #b3261e; color: #fff; }
 .mod-review-ask { font-weight: 600; margin: 6px 0; }
 .mod-review .mod-compare { margin-bottom: 4px; }
+
+/* Working out an English word from the Latin: the English word big, the
+   Latin it comes from a small reminder under it */
+.mod-focus { font-size: 40px; font-weight: 800; line-height: 1.15; margin: 10px 0 6px; overflow-wrap: anywhere; }
+.di-show.mod-hint { font-size: 16px; color: var(--muted, #6b7280); margin: 0 0 14px; }

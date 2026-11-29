@@ -137,48 +137,56 @@ sections:
           word probably means.
       - check: choice
         ask: "The **principal** runs the whole school. What does *principal* probably mean?"
+        focus: "principal"
         show: "Latin you know: *prīnceps*, “first, leader”"
         options: ["the first, most important person", "a rule everyone follows", "a new student"]
         answer: "the first, most important person"
         explain: "*prīnceps* is the first, the leader, so a **principal** is the first, most important person."
         again:
           ask: "Hartford is an **urban** area. What does *urban* probably mean?"
+          focus: "urban"
           show: "Latin you know: *urbs*, “city”"
           options: ["having to do with a city", "having to do with farms", "very old"]
           answer: "having to do with a city"
           explain: "*urbs* is city, so **urban** means having to do with a city."
       - check: choice
         ask: "Britain once ruled an **empire** around the world. What does *empire* probably mean?"
+        focus: "empire"
         show: "Latin you know: *imperium*, “power, command”"
         options: ["many lands ruled by one power", "a large army", "a trading company"]
         answer: "many lands ruled by one power"
         explain: "*imperium* is power, command: an **empire** is many lands ruled by one power."
         again:
           ask: "A **pacifist** will not fight in any war. What does *pacifist* probably mean?"
+          focus: "pacifist"
           show: "Latin you know: *pāx, pācis*, “peace”"
           options: ["someone who stands for peace", "a soldier", "someone who travels"]
           answer: "someone who stands for peace"
           explain: "*pāx, pācis* is peace: a **pacifist** stands for peace."
       - check: choice
         ask: "The road closure is only **temporary**. What does *temporary* probably mean?"
+        focus: "temporary"
         show: "Latin you know: *tempus, temporis*, “time”"
         options: ["lasting for a time, not forever", "dangerous", "far away"]
         answer: "lasting for a time, not forever"
         explain: "*tempus, temporis* is time: **temporary** means lasting for a time."
         again:
           ask: "The imperfect is a past **tense**. What does *tense* probably mean here?"
+          focus: "tense"
           show: "Latin you know: *tempus*, “time” (it came into English through French)"
           options: ["a verb form that shows time", "nervous", "a kind of noun"]
           answer: "a verb form that shows time"
           explain: "From *tempus*, time: a **tense** is a verb form that shows time."
       - check: choice
         ask: "The young king’s uncle ruled as **regent**. What does *regent* probably mean?"
+        focus: "regent"
         show: "Latin you know: *regō*, “rule”"
         options: ["one who rules for someone else", "a king's enemy", "a palace guard"]
         answer: "one who rules for someone else"
         explain: "*regō* is rule: a **regent** rules for someone else."
         again:
           ask: "A virus can **mutate** into a new form. What does *mutate* probably mean?"
+          focus: "mutate"
           show: "Latin you know: *mūtō*, “change”"
           options: ["change", "spread", "die"]
           answer: "change"
