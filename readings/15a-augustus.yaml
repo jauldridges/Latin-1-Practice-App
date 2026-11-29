@@ -7,6 +7,9 @@
 #           imperfect verb is glossed "was ___ing, used to ___", as the class
 #           packet teaches it.
 #   core:   the packet's Core sentences (number in a red box): 1, 2, 3, 8, 9.
+#   en:     a model translation of each sentence, from the Day 1 slides. A
+#           self-paced lesson shows it: after a Core sentence the student has
+#           translated, to compare; after any other, a few seconds in.
 #
 # Questions, in story order: p1, p2, p3, p8, p9 are the class packet's Stretch
 # questions (Day 1 Practice), with the model answers from the Day 1 slides;
@@ -22,6 +25,7 @@ sentences:
   - n: 1
     core: true
     text: "Ōlim duo cōnsulēs urbem Rōmam regēbant, et populus Rōmānus cōnsulēs creābat."
+    en: "Long ago two consuls used to rule the city of Rome, and the Roman people used to elect the consuls."
     new:
       duo cōnsulēs: "two consuls · Subject"
       creābat: "from creō: elect"
@@ -38,6 +42,7 @@ sentences:
   - n: 2
     core: true
     text: "Senātōrēs cōnsilia dabant, et nēmō sōlus imperium tenēbat."
+    en: "The senators used to give advice, and no one held power alone."
     new:
       Senātōrēs: "the senators · Subject"
       nēmō: "no one · Subject"
@@ -52,6 +57,7 @@ sentences:
   - n: 3
     core: true
     text: "Sed multōs annōs Rōmānī contrā Rōmānōs pugnābant, et cīvēs pācem nōn habēbant."
+    en: "But for many years Romans were fighting against Romans, and the citizens did not have peace."
     new:
       multōs annōs: "for many years"
       cīvēs: "the citizens · Subject"
@@ -68,6 +74,7 @@ sentences:
 
   - n: 4
     text: "Nunc Octāvius exercitum, prōvinciās, et pecūniam habet."
+    en: "Now Octavius has the army, the provinces, and the money."
     new:
       exercitum: "the army · Direct Object"
     words:
@@ -80,6 +87,7 @@ sentences:
 
   - n: 5
     text: "In senātū Octāvius dīcit: “Rem pūblicam senātuī et populō reddō.”"
+    en: "In the Senate Octavius says: “I give the Republic back to the Senate and the people.”"
     new:
       senātū: "the Senate · ablative"
       Rem pūblicam: "the Republic · Direct Object"
@@ -94,6 +102,7 @@ sentences:
 
   - n: 6
     text: "Senātōrēs gaudent et Octāviō nōmen novum dant: Augustus."
+    en: "The senators rejoice and give Octavius a new name: Augustus."
     new:
       gaudent: "rejoice"
       Augustus: "“the revered one”"
@@ -107,6 +116,7 @@ sentences:
 
   - n: 7
     text: "Augustus sē rēgem nōn vocat, sed prīncipem, “prīmum cīvem.”"
+    en: "Augustus does not call himself king, but princeps, “first citizen.”"
     new:
       sē: "himself · accusative"
       prīmum cīvem: "first citizen"
@@ -121,6 +131,7 @@ sentences:
   - n: 8
     core: true
     text: "Rōmānī cōnsulēs adhūc creābant, sed Augustus exercitum et pecūniam tenēbat."
+    en: "The Romans were still electing consuls, but Augustus was holding the army and the money."
     new:
       adhūc: "still"
       creābant: "from creō: elect"
@@ -137,6 +148,7 @@ sentences:
   - n: 9
     core: true
     text: "Itaque Augustus sōlus Rōmam regēbat: nōmen erat prīnceps, sed imperium erat rēgis."
+    en: "And so Augustus alone was ruling Rome: his title was princeps, but his power was a king's."
     new:
       Itaque: "and so"
       sōlus: "alone"
@@ -153,6 +165,7 @@ sentences:
 
   - n: 10
     text: "Post bella multa populus pācem amābat, et paucī rem pūblicam veterem dēsīderābant."
+    en: "After many wars the people loved peace, and few missed the old Republic."
     new:
       paucī: "few people · Subject"
       rem pūblicam: "the Republic · Direct Object"
@@ -169,6 +182,7 @@ sentences:
 
   - n: 11
     text: "Rōmānī hanc fābulam nārrant: Augustus urbem et pācem servābat. Sed lībertās Rōmānōrum ubi erat?"
+    en: "The Romans tell this story: Augustus was saving the city and peace. But where was the freedom of the Romans?"
     new:
       hanc fābulam: "this story · Direct Object"
       lībertās: "freedom · Subject"

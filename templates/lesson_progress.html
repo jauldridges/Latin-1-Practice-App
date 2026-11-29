@@ -45,6 +45,7 @@
         {% elif s.checks and s.answered %}{{ s.right }} of {{ s.checks }} right first time{% if s.answered < s.checks %} <span class="muted">({{ s.answered }} answered so far)</span>{% endif %}
         {% endif %}
         {% if s.written_total %}<div>{{ s.written_done }} of {{ s.written_total }} written answers</div>{% endif %}
+        {% if s.translated_total %}<div>{{ s.translated_done }} of {{ s.translated_total }} Core sentences translated</div>{% endif %}
       </td>
     </tr>
     {% for w in s.written or [] %}

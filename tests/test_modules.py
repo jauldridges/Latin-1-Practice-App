@@ -21,6 +21,8 @@ LESSONS, FILE_PROBLEMS = modules.load_all(WORDS)
 def right(c):
     if c["type"] == "written":
         return "My translation."
+    if c["type"] == "translate":
+        return c["model"]
     return c["answer"][0]
 
 
@@ -258,7 +260,7 @@ class TestChecks(unittest.TestCase):
     def test_the_story_is_in_the_lesson_a_sentence_at_a_time(self):
         m = LESSONS["2026-11-30-imperfect"]
         sec = next(s for s in m["sections"] if s["kind"] == "reading")
-        lines = [s for s in sec["screens"] if s["kind"] == "line"]
+        lines = [s for s in sec["screens"] if s["kind"] == "line" or s.get("type") == "translate"]
         self.assertEqual([s["n"] for s in lines], list(range(1, 12)))
         self.assertFalse(any(s["kind"] == "story" for s in sec["screens"]))     # no trip to the Reader
         ids = [s["id"] for s in sec["screens"]]
@@ -277,6 +279,73 @@ class TestChecks(unittest.TestCase):
         self.assertEqual(modules.current(m, run)[1], "explain")          # shows the model
         run, _ = modules.answer(m, run, "next")
         self.assertEqual(run["pos"], m["screens"].index(p1) + 1)
+
+    def test_core_sentences_are_translated_the_rest_show_the_english(self):
+        m = LESSONS["2026-11-30-imperfect"]
+        sec = next(s for s in m["sections"] if s["kind"] == "reading")
+        core = [s["n"] for s in sec["screens"] if s.get("type") == "translate"]
+        self.assertEqual(core, [1, 2, 3, 8, 9])                     # the packet's red boxes
+        plain = [s for s in sec["screens"] if s["kind"] == "line"]
+        self.assertTrue(all(s["en"] and s["en_after"] >= 3000 for s in plain))
+        s1 = m["by_id"]["s4-augustus-s1"]
+        self.assertTrue(s1["model"].startswith("Long ago two consuls"))
+
+    def test_a_translation_must_be_a_real_try(self):
+        c = LESSONS["2026-11-30-imperfect"]["by_id"]["s4-augustus-s9"]
+        for t in ("idk", "IDK!!", "asd;oifahrowgh", "asdf jkl qwer", "i dont know", "I don't know what this means",
+                  "the the the the", "i like pizza a lot", "ruled", "no",
+                  "Itaque Augustus sōlus Rōmam regēbat: nōmen erat prīnceps, sed imperium erat rēgis."):
+            self.assertEqual(modules.judge(c, t), "nonsense", t)
+        self.assertEqual(modules.judge(c, "   "), "blank")
+        for t in (c["model"], "and so augustus ruled rome alone",
+                  "so agustus aloan was rulling rome, his name was prinseps but his power was a kings",
+                  "Augustus ruled alone. title princeps power king", "augustus was the king"):
+            self.assertEqual(modules.judge(c, t), "right", t)
+
+    def test_a_translation_then_the_model_then_on(self):
+        m = LESSONS["2026-11-30-imperfect"]
+        c = m["by_id"]["s4-augustus-s1"]
+        run = modules.new_run()
+        run["pos"] = m["screens"].index(c)
+        run, out = modules.answer(m, run, "asdfgh")
+        self.assertEqual(out["result"], "nonsense")
+        self.assertEqual((run["pos"], run["pending"], run["written"]), (m["screens"].index(c), None, {}))
+        run, out = modules.answer(m, run, "next")                   # no skipping past it
+        self.assertEqual(out["result"], "nonsense")
+        run, _ = modules.answer(m, run, "two consuls ruled rome and the people elected them")
+        self.assertEqual(modules.current(m, run), (m["by_id"][c["id"]], "explain"))
+        self.assertEqual(run["written"][c["id"]], "two consuls ruled rome and the people elected them")
+        run, _ = modules.answer(m, run, "next")
+        self.assertEqual(modules.current(m, run)[0]["id"], "s4-augustus-p1")
+        p1 = m["by_id"]["s4-augustus-p1"]
+        self.assertEqual([(r["n"], r["core"], r["line"]) for r in p1["refs"]], [(1, True, c["id"])])
+        pr = modules.progress(m, run, [], STORIES)
+        story = next(s for s in pr["sections"] if s["kind"] == "reading")
+        self.assertEqual((story["translated_done"], story["translated_total"]), (1, 5))
+
+    def test_the_exit_ticket_is_checked_once_it_is_all_in(self):
+        m = LESSONS["2026-11-30-imperfect"]
+        sec = next(s for s in m["sections"] if s["kind"] == "exit")
+        self.assertEqual(sec["screens"][-1]["kind"], "review")
+        checks = [s for s in sec["screens"] if s["kind"] == "check"]
+        run = modules.new_run()
+        run["pos"] = m["screens"].index(m["by_id"][checks[0]["id"]])
+        for i, c in enumerate(checks):
+            self.assertFalse(run["finished"])
+            run, _ = modules.answer(m, run, wrong(c) if i == 0 else right(c))
+        self.assertEqual(modules.current(m, run)[0]["kind"], "review")
+        self.assertTrue(run["finished"])                            # finished with the last answer
+        rows = modules.exit_review(sec, run)
+        self.assertEqual(len(rows), len(checks))
+        self.assertIs(rows[0]["right"], False)
+        self.assertEqual(rows[0]["correct"], checks[0]["answer"][0])
+        self.assertIs(rows[1]["right"], True)
+        written = [r for r in rows if r["type"] == "written"]
+        self.assertTrue(written and all(r["right"] is None and r["correct"] for r in written))
+        pr = modules.progress(m, run, [], STORIES)
+        self.assertEqual(pr["exit"]["state"], "done")
+        run, _ = modules.answer(m, run, "next")
+        self.assertEqual(modules.current(m, run), (None, "end"))
 
     def test_bad_files_say_what_is_wrong(self):
         with self.assertRaisesRegex(ValueError, "isn't one of the options"):
@@ -608,6 +677,69 @@ class TestRoutes(unittest.TestCase):
         self.assertIn("sentence 5 of 11", page)
         self.assertIn('data-gloss="the Senate"', page)
         self.assertIn('id="glosspop"', page)
+
+    def test_translating_a_core_sentence_through_the_app(self):
+        self.teacher.post("/teacher/self-paced", data={"slug": "2026-11-30-imperfect", "publish": "yes"})
+        m = self.server._MODULES["2026-11-30-imperfect"]
+        url = "/lessons/2026-11-30-imperfect"
+        key = modules.run_key("403217", m["slug"])
+        c = m["by_id"]["s4-augustus-s1"]
+        run = modules.new_run()
+        run["pos"] = m["screens"].index(c)
+        store.set_setting(self.db, key, run)
+        page = self.student.get(url).get_data(as_text=True)
+        self.assertIn("Core sentence", page)
+        self.assertIn("Check my translation", page)
+        self.assertIn('data-gloss="', page)
+        data = {"screen": c["id"], "stage": "screen", "v": ""}
+        self.assertIn("Write your translation first", self.student.post(url + "/answer", data=data).get_data(as_text=True))
+        data["v"] = "asd;oifahrowgh"
+        page = self.student.post(url + "/answer", data=data).get_data(as_text=True)
+        self.assertIn("No, seriously, try your best to write a translation. If you click on the words it tells you "
+                      "what they mean. If you try it, you can learn it. You can&#39;t learn if you don&#39;t try.", page)
+        self.assertIn(">asd;oifahrowgh</textarea>", page)          # what they wrote stays in the box
+        self.assertEqual(store.get_setting(self.db, key)["pos"], m["screens"].index(c))
+        data["v"] = "two consuls ruled rome, the people chose them"
+        self.student.post(url + "/answer", data=data)
+        page = self.student.get(url).get_data(as_text=True)
+        self.assertIn("Check your translation", page)
+        self.assertIn("two consuls ruled rome, the people chose them", page)
+        self.assertIn(c["model"], page)
+        self.student.post(url + "/answer", data={"screen": c["id"], "stage": "explain", "v": "next"})
+        page = self.student.get(url).get_data(as_text=True)               # the question on sentence 1
+        self.assertIn("For reference", page)
+        self.assertIn("Your translation:</span> two consuls ruled rome, the people chose them", page)
+        line = next(s for s in m["screens"] if s["kind"] == "line" and s["n"] == 4)
+        run = store.get_setting(self.db, key)
+        run["pos"] = m["screens"].index(line)
+        store.set_setting(self.db, key, run)
+        page = self.student.get(url).get_data(as_text=True)
+        self.assertIn('data-auto="1"', page)
+        self.assertIn("Now Octavius has the army, the provinces, and the money.", page)
+        events = [e for e in store.events_for_student(self.db, "403217") if e["context"] == "module"]
+        self.assertEqual([e["result"] for e in events], ["written"])
+
+    def test_the_exit_ticket_review_through_the_app(self):
+        self.teacher.post("/teacher/self-paced", data={"slug": "2026-11-30-imperfect", "publish": "yes"})
+        m = self.server._MODULES["2026-11-30-imperfect"]
+        url = "/lessons/2026-11-30-imperfect"
+        key = modules.run_key("403217", m["slug"])
+        sec = next(s for s in m["sections"] if s["kind"] == "exit")
+        run = modules.new_run()
+        run["pos"] = m["screens"].index(m["by_id"][sec["screens"][1]["id"]])
+        store.set_setting(self.db, key, run)
+        for c in [s for s in sec["screens"] if s["kind"] == "check"]:
+            self.student.post(url + "/answer", data={"screen": c["id"], "stage": "screen", "v": right(c)})
+        page = self.student.get(url).get_data(as_text=True)
+        self.assertIn("Your exit ticket, checked", page)
+        self.assertIn("The right answer", page)
+        self.assertIn("A good answer", page)
+        self.assertIn("He kept the army and the money.", page)
+        self.assertIn("Finish: show my progress", page)
+        self.student.post(url + "/answer", data={"screen": sec["id"] + "-review", "stage": "screen", "v": "next"})
+        r = self.student.get(url)
+        self.assertIn("/progress?end=1", r.headers["Location"])
+        self.assertIn("Finished! Bene fēcistī.", self.student.get(r.headers["Location"]).get_data(as_text=True))
 
     def test_a_stale_page_answers_nothing(self):
         self.publish()

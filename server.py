@@ -3992,7 +3992,11 @@ def lesson_screen(slug):
     return _lesson_render(db, student, m, run, cheer=session.pop("mod_cheer", False), flagged=flagged)
 
 
-def _lesson_render(db, student, m, run, notice=None, cheer=False, flagged=False):
+TRY_IT = ("No, seriously, try your best to write a translation. If you click on the words it tells you what they "
+          "mean. If you try it, you can learn it. You can't learn if you don't try.")
+
+
+def _lesson_render(db, student, m, run, notice=None, cheer=False, flagged=False, given=""):
     scr, stage = modules.current(m, run)
     if scr is None:
         return redirect(url_for("lesson_progress", slug=m["slug"], end=1))
@@ -4006,13 +4010,14 @@ def _lesson_render(db, student, m, run, notice=None, cheer=False, flagged=False)
                  "total": n}
     first_of_section = sec["screens"][0]["id"] == scr["id"] and stage == "screen"
     sentence = None
-    if scr["kind"] == "line":
+    if scr["kind"] == "line" or scr.get("type") == "translate":
         r = _READINGS.get(scr["story"]) or {}
         sentence = (r.get("by_n") or {}).get(scr["n"])
+    review = modules.exit_review(sec, run) if scr["kind"] == "review" else None
     idx = {s["id"]: i for i, s in enumerate(sec["screens"])}
     return render_template("lesson_screen.html", m=m, run=run, scr=scr, stage=stage, sec=sec, story=story,
                            first_of_section=first_of_section, notice=notice, cheer=cheer, flagged=flagged,
-                           sentence=sentence,
+                           sentence=sentence, review=review, given=given,
                            sec_pos=idx.get(scr["id"], idx.get(scr["id"].replace("-again", ""), 0)) + 1,
                            options=modules.options_for(scr, student, stage) if scr["kind"] == "check" else [],
                            in_exit=sec["kind"] == "exit", published=m["slug"] in modules_published(db),
@@ -4052,16 +4057,19 @@ def lesson_answer(slug):
                            json.dumps({"type": ev["type"], "stage": ev["stage"], "given": ev["given"],
                                        "section": ev["section"], "flagged": bool(ev.get("flagged"))},
                                       ensure_ascii=False),
-                           "written" if ev["type"] == "written" else ("right" if ev["right"] else "wrong"),
+                           "written" if ev["type"] in ("written", "translate") else ("right" if ev["right"] else "wrong"),
                            latency_ms=request.form.get("latency_ms", type=int), context=modules.CONTEXT,
                            version="v1")
     store.set_setting(db, modules.run_key(student, slug), run)
     if out["result"] == "close":
         return _lesson_render(db, student, m, run, notice="Close: check your spelling and try again.")
+    if out["result"] == "nonsense":
+        return _lesson_render(db, student, m, run, notice=TRY_IT, given=value)
     if out["result"] == "blank":
         return _lesson_render(db, student, m, run, notice="Match every one first." if scr["type"] == "match"
-                              else "Write your answer first.")
-    if out["result"] == "right" and stage in ("screen", "again") and scr["type"] != "written":
+                              else ("Write your translation first. You can't go on without one."
+                                    if scr["type"] == "translate" else "Write your answer first."))
+    if out["result"] == "right" and stage in ("screen", "again") and scr["type"] not in ("written", "translate"):
         session["mod_cheer"] = True                    # a written answer isn't marked, so no cheer
     if out.get("flagged"):
         session["mod_flagged"] = True

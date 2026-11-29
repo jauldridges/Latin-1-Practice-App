@@ -93,6 +93,10 @@ sections:                             # in order; kinds: vocab, learn, reading, 
                                       # each question just after the last sentence it
                                       # `look`s at. A written question shows the
                                       # story's model answer to compare with.
+                                      # With `en:` on the story's sentences (a model
+                                      # translation): a Core sentence gets a box beside
+                                      # it to translate into, then the model to compare
+                                      # with; any other shows its English 5 s in.
 
   - kind: exit                        # no help, no "new one": answers saved and scored
     title: Exit ticket
@@ -101,7 +105,8 @@ sections:                             # in order; kinds: vocab, learn, reading, 
         ...
       - check: written                # read by the teacher; never scored
         ask: "Translate: ..."
-        model: "..."                  # our model answer, shown to the teacher only
+        model: "..."                  # our model answer: the teacher's, and the student's
+                                      #  once the whole exit ticket is in
         also: ["...", "..."]          # other versions a student might write (never flagged)
         flag: ["...", "..."]          # what Google Translate / an AI gives: an answer that
                                       #  is nearly one of these, and clearly closer to it than
@@ -125,6 +130,18 @@ meaning slides in, then the example sentence 2.5 s later, then the words
 that come from it 3.5 s after that, then the Next button. Five words, then a
 check on each of those five (Latin → English; a miss brings English → Latin);
 then the next five. Add a week's words to `vocab.yaml` first.
+
+In a story, a Core sentence (`core: true`) can't be skipped: the student
+writes a translation first. A blank box, "idk", keyboard-mashing or the Latin
+copied back gets "No, seriously, try your best to write a translation..."
+(`modules.real_attempt`: mostly English words, some from the story's glosses
+or model; spelling doesn't matter). Each question on the story shows the
+sentences it asks about, for reference: the Latin, and under it the
+student's own translation (a Core sentence) or the model English.
+
+After the last exit-ticket answer comes one more screen: every answer beside
+the right one (✓ or ✗), and each written answer beside the model. The
+answers are saved by then, and the lesson already counts as finished.
 
 A flagged answer is saved (no second try), the student is told it was
 flagged, and it shows on their progress page and the teacher's. Keep flags

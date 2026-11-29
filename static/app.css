@@ -1222,3 +1222,34 @@ kbd { border: 1px solid #bbb; border-bottom-width: 2px; border-radius: 4px; padd
 .mod-match-key td { padding: 3px 8px 3px 0; vertical-align: top; }
 .mod-line { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 6px 0 14px; }
 .mod-line .rp-text { font-size: 24px; line-height: 1.7; margin: 0; }
+
+/* A story in a lesson: a Core sentence with room to translate beside it, the
+   English of the others, translations side by side, the exit ticket checked */
+.mod-translate { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; margin: 8px 0 14px; }
+@media (max-width: 720px) { .mod-translate { grid-template-columns: 1fr; } }
+.mod-translate .mod-line { margin: 0; }
+.mod-translate-box { display: block; }
+.mod-translate-box .mod-card-label { display: block; margin: 0 0 4px; }
+.mod-translate-box .mod-written { min-height: 140px; }
+.mod-line-en { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--solid);
+  border-radius: 12px; padding: 10px 14px; font-size: 18px; line-height: 1.5; }
+.mod-line-en .mod-card-label { margin-top: 0; }
+.mod-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0 14px; }
+@media (max-width: 640px) { .mod-compare { grid-template-columns: 1fr; } }
+.mod-compare-box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px;
+  font-size: 17px; line-height: 1.5; }
+.mod-compare-box .mod-card-label { margin-top: 0; }
+.mod-compare-model { border-left: 4px solid var(--solid); }
+.mod-refs { background: #f8f6f2; border-radius: 12px; padding: 10px 14px; margin: 6px 0 14px; }
+.mod-refs .mod-card-label { margin-top: 0; }
+.mod-ref p { margin: 4px 0; }
+.mod-ref p.la { font-style: italic; font-size: 18px; }
+.mod-ref + .mod-ref { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 6px; }
+.mod-review { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 10px 14px; margin: 0 0 12px; }
+.mod-review-head { display: flex; align-items: center; gap: 8px; }
+.mod-review-mark { font-weight: 700; font-size: 20px; width: 28px; height: 28px; border-radius: 50%; display: inline-flex;
+  align-items: center; justify-content: center; background: #eee; }
+.mod-review-right .mod-review-mark { background: var(--solid); color: #fff; }
+.mod-review-wrong .mod-review-mark { background: #b3261e; color: #fff; }
+.mod-review-ask { font-weight: 600; margin: 6px 0; }
+.mod-review .mod-compare { margin-bottom: 4px; }

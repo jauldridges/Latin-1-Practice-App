@@ -653,6 +653,13 @@ the section moves on once every question is answered, and a published lesson
 opens its stories even if they aren't published), and the exit ticket. The
 story is read inside the lesson, one sentence per screen with the Reader's
 tap-a-word glosses, each question right after the sentence that answers it.
+A Core sentence has a box beside it: the student must write a translation
+(a blank, "idk" or keyboard-mashing is sent back with "No, seriously, try your
+best..."), then compares it with the model (the story's `en:`); any other
+sentence shows its English after 5 seconds. A question on the story shows the
+sentences it asks about, with the student's translation or the model under
+each. After the exit ticket's last answer, a screen sets every answer beside
+the right one.
 Checks can also be matching (`check: match`), and a page can reveal a Latin
 passage, its English beside it, and a note, one after another (`reveal:`).
 New words come one to a screen: the dictionary entry, then on **Show me** the

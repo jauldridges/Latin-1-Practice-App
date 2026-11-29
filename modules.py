@@ -12,8 +12,13 @@ check for understanding.
   words     generated from vocab.yaml: the week's new words, five at a time,
             each then checked (Latin -> English, and English -> Latin as the
             "new one" after a miss)
-  story     a Reader passage: the student reads it in the Reader and answers
-            its questions there; the section is done when every question is
+  line      a sentence of a Reader story, read in the lesson (tap a word for
+            its gloss); the model translation comes in a few seconds later
+  translate a Core sentence of a story: the student writes a translation
+            (something real: "idk" or keyboard-mashing is sent back), then
+            compares it with the model
+  review    after the exit ticket: each answer beside the right one
+  story     (old) a Reader passage read in the Reader itself
 
 A miss on a check outside the exit ticket shows the right answer and a
 one-line reason, then a new question of the same kind (the check's `again`,
@@ -59,11 +64,12 @@ SECTION_DO = {
     "vocab": "One screen for each new word: say it, then press Show me to see what it means and an example. "
              "After every five words, one question on each.",
     "learn": "Read each page, then answer the questions after it.",
-    "reading": "Read the story in the Reader. Tap any word you don't know, and answer every question.",
+    "reading": "Read the story one sentence at a time. Tap any word you don't know, and answer every question.",
     "exit": "Answer on your own, with no help. Your answers go to your teacher.",
 }
 GREETING = "Salvēte, discipulī meī!"
 CHECK_TYPES = ("choice", "type", "tap", "written", "match")
+LINE_EN_AFTER = 5000      # a story sentence that isn't Core: its English comes in this long after
 
 
 # --------------------------------------------------------------------------
@@ -236,6 +242,24 @@ def _vocab_screens(sid, words, all_words, examples=None):
     return out
 
 
+def line_id(sid, slug, n):
+    return "%s-%s-s%d" % (sid, slug, n)
+
+
+def _story_words(r):
+    """Every English word in a story's glosses and model translations: what a
+    real attempt at translating one of its sentences is mostly made of."""
+    en, glosses, latin = set(), set(), set()
+    for s in r.get("sentences") or []:
+        en |= set(_words(s.get("en")))
+        latin |= set(_words(s.get("text")))
+        for key in ("new", "words"):
+            for v in (s.get(key) or {}).values():
+                glosses |= set(_words(v))
+    # a gloss says "from regō", but the Latin copied back is no translation
+    return sorted(en | (glosses - latin))
+
+
 def _story_screens(sid, r):
     """A Reader story in the lesson, one sentence to a screen (tap a word for
     its gloss, as in the Reader), each question right after the last sentence
@@ -246,15 +270,25 @@ def _story_screens(sid, r):
         look = q.get("look") or [r["sentences"][-1]["n"]]
         after.setdefault(max(look), []).append(q)
     out, total = [], len(r["sentences"])
+    by_n = {s["n"]: s for s in r["sentences"]}
+    known = _story_words(r)
     for i, s in enumerate(r["sentences"]):
-        out.append({"id": "%s-%s-s%d" % (sid, slug, s["n"]), "kind": "line", "story": slug, "title": r["title"],
-                    "n": s["n"], "of": total, "core": bool(s.get("core")), "text": s["text"],
-                    "first": i == 0})
+        line = {"id": line_id(sid, slug, s["n"]), "kind": "line", "story": slug, "title": r["title"],
+                "n": s["n"], "of": total, "core": bool(s.get("core")), "text": s["text"],
+                "en": str(s.get("en") or ""), "first": i == 0, "en_after": LINE_EN_AFTER}
+        if line["core"] and line["en"]:
+            # a Core sentence: the student translates it before going on
+            line.update(kind="check", type="translate", ask="Translate sentence %d." % s["n"], show="",
+                        latin=False, audio="", lead="", answer=[], model=line["en"], explain="", known=known)
+        out.append(line)
         for q in after.get(s["n"], []):
             hint = q.get("hint") or {}
             where = "; ".join("sentence %s: *%s*" % (k, v) for k, v in hint.items())
+            look = q.get("look") or []
+            refs = [{"n": n, "text": by_n[n]["text"], "en": str(by_n[n].get("en") or ""),
+                     "line": line_id(sid, slug, n), "core": bool(by_n[n].get("core"))} for n in look if n in by_n]
             c = {"id": "%s-%s-%s" % (sid, slug, q["id"]), "kind": "check", "ask": q["ask"], "show": "",
-                 "latin": False, "audio": "", "lead": "", "story_q": True, "look": q.get("look") or []}
+                 "latin": False, "audio": "", "lead": "", "story_q": True, "look": look, "refs": refs}
             if q.get("options"):
                 opts = q["options"]
                 c.update(type="choice", options=[str(v) for v in opts.values()], answer=[str(opts[q["answer"]])],
@@ -323,6 +357,9 @@ def build(raw, words_by_week=None, all_words=(), stories=None):
                 sec["screens"] += _story_screens(sid, stories[slug])
         if not sec["screens"]:
             raise ValueError("%s has no screens" % sid)
+        if kind == "exit" and any(c["kind"] == "check" for c in sec["screens"]):
+            # once every answer is in: theirs beside the right ones
+            sec["screens"].append({"id": "%s-review" % sid, "kind": "review"})
         m["sections"].append(sec)
     # Two screens before step 1, in every lesson: the greeting and today's goal,
     # then the plan and how a self-paced lesson works.
@@ -444,6 +481,49 @@ def machine_match(text, check, extra=()):
     return out
 
 
+# Words in any honest English translation of a Latin I sentence, whatever the sentence.
+COMMON_EN = set("""a an the and but or so not no nor of to in on at by for from with without into onto
+up down out over under after before against about as than then there here this that these those
+is are was were be been being am has have had having do does did done will would shall should can
+could may might must used use i me my we us our you your he him his she her it its they them their
+himself herself itself themselves who whom whose what which where when why how all any each every
+few many much more most some other another one two three first new old own still also very too
+now once long ago alone only just even again because if while yet make makes made give gives gave
+given call calls called say says said tell tells told keep kept get got go went come came take took
+people person man men woman women thing things time times year years day days name way""".split())
+GIVE_UP = ("idk", "i dont know", "i do not know", "dont know", "dunno", "no idea", "no clue", "idc",
+           "i dont get it", "i dont understand", "i have no idea", "not sure", "help", "pass", "skip",
+           "nothing", "none", "na", "n a", "no", "yes", "ok", "okay", "lol", "hi", "hello", "test")
+
+
+def real_attempt(text, check):
+    """Is this a real try at translating the sentence? Not "idk", not
+    keyboard-mashing, not the Latin copied back. A rough, misspelt try that's
+    mostly English words, some of them from the glosses, counts: this checks
+    that they tried, not that they're right."""
+    ws = [w.replace("'", "") for w in _words(text)]
+    ws = [w for w in ws if w]
+    if not ws:
+        return False
+    joined = " ".join(ws)
+    if joined in GIVE_UP or any((" %s " % g) in (" %s " % joined) for g in GIVE_UP[:9]):
+        return False
+    if len(ws) < 3:
+        return False
+    import difflib
+    story = set(w.replace("'", "") for w in check.get("known") or []) | set(_words(check.get("model")))
+    story = {w for w in story if w}
+    long_story = [w for w in story if len(w) >= 4]
+
+    def from_story(w):
+        if w in story or w.rstrip("s") in story or (w + "s") in story:
+            return True
+        return len(w) >= 4 and bool(difflib.get_close_matches(w, long_story, n=1, cutoff=0.75))
+    known = [w for w in ws if w in COMMON_EN or from_story(w)]
+    content = [w for w in ws if w not in COMMON_EN and from_story(w)]
+    return len(content) >= 1 and len(known) >= 0.5 * len(ws)
+
+
 def judge(check, value):
     t = check["type"]
     if t == "match":
@@ -455,6 +535,10 @@ def judge(check, value):
         return "right" if str(value) in check["answer"] else "wrong"
     if t == "type":
         return answercheck.check(value or "", check["answer"])
+    if t == "translate":
+        if not (value or "").strip():
+            return "blank"
+        return "right" if real_attempt(value, check) else "nonsense"
     return "right" if (value or "").strip() else "blank"     # written: anything they write
 
 
@@ -479,7 +563,7 @@ def answer(m, run, value, extra_flags=None):
         _advance(m, run)
         return run, {"result": "next", "event": None}
     res = judge(scr, value)
-    if res in ("close", "blank"):
+    if res in ("close", "blank", "nonsense"):
         return run, {"result": res, "event": None}
     right = res == "right"
     in_exit = m_section(m, scr["section"])["kind"] == "exit"
@@ -504,7 +588,9 @@ def answer(m, run, value, extra_flags=None):
             run.setdefault("flags", {})[scr["id"]] = {"match": mm["match"], "score": round(mm["score"], 2)}
             event["flagged"] = True
     run["answers"][scr["id"]] = {"first": right, "given": str(value)[:200]}
-    if scr["type"] == "written" and not in_exit and scr.get("model"):
+    if scr["type"] == "translate":
+        run["written"][scr["id"]] = str(value)[:2000]
+    if scr["type"] in ("written", "translate") and not in_exit and scr.get("model"):
         # nothing to mark: the student compares theirs with a good answer
         run["pending"] = {"stage": "explain", "check": scr["id"], "then": "next", "base": scr["id"]}
     elif right or in_exit:
@@ -514,10 +600,43 @@ def answer(m, run, value, extra_flags=None):
     return run, {"result": res if not in_exit else "saved", "event": event, "flagged": flagged}
 
 
+def exit_review(sec, run):
+    """The exit ticket's answers, each beside the right one: [{"ask", "show",
+    "type", "given", "correct", "right" (True, False, or None for a written
+    answer, which the teacher reads), "flagged", "pairs"}]."""
+    out = []
+    flags = run.get("flags") or {}
+    for c in sec["screens"]:
+        if c["kind"] != "check":
+            continue
+        a = run["answers"].get(c["id"])
+        given = (a or {}).get("given", "")
+        row = {"id": c["id"], "ask": c["ask"], "show": c.get("show") or "", "latin": c.get("latin"),
+               "type": c["type"], "answered": a is not None, "right": bool(a and a.get("first")),
+               "flagged": c["id"] in flags, "pairs": []}
+        if c["type"] == "written":
+            row.update(given=run["written"].get(c["id"], given), correct=c.get("model") or "", right=None)
+        elif c["type"] == "tap":
+            word = lambda i: c["words"][int(i)].strip(",.;:!?“”") if str(i).isdigit() and int(i) < len(c["words"]) else ""
+            row.update(given=word(given), correct=" or ".join(word(i) for i in c["answer"]))
+        elif c["type"] == "match":
+            picked = str(given).split("|")
+            right = c["answer"][0].split("|")
+            row["pairs"] = [{"left": l, "given": picked[i] if i < len(picked) else "", "correct": right[i]}
+                            for i, l in enumerate(c["left"])]
+            row.update(given="", correct="")
+        else:
+            row.update(given=given, correct=c["answer"][0] if c["answer"] else "")
+        out.append(row)
+    return out
+
+
 def _advance(m, run):
     run["pos"] += 1
     run["reached"] = max(run.get("reached", 0), run["pos"])
-    if run["pos"] >= len(m["screens"]) and not run.get("finished"):
+    rest = m["screens"][run["pos"]:]
+    # finished with the last answer: the exit ticket's review after it is to read
+    if all(s["kind"] == "review" for s in rest) and not run.get("finished"):
         run["finished"] = time.time()
 
 
@@ -558,7 +677,7 @@ def progress(m, run, events, stories):
     index = {s["id"]: i for i, s in enumerate(m["screens"])}
     out = []
     for sec in m["sections"]:
-        ids = [s["id"] for s in sec["screens"]]
+        ids = [s["id"] for s in sec["screens"] if s["kind"] != "review"]
         first, last = index[ids[0]], index[ids[-1]]
         if reached > last:
             state = "done"
@@ -567,7 +686,7 @@ def progress(m, run, events, stories):
         else:
             state = "not started"
         row = {"id": sec["id"], "title": sec["title"], "kind": sec["kind"], "state": state}
-        checks = [s for s in sec["screens"] if s["kind"] == "check" and s["type"] != "written"]
+        checks = [s for s in sec["screens"] if s["kind"] == "check" and s["type"] not in ("written", "translate")]
         answered = [run["answers"][c["id"]] for c in checks if c["id"] in run["answers"]]
         row["checks"] = len(checks)
         row["answered"] = len(answered)
@@ -590,6 +709,10 @@ def progress(m, run, events, stories):
         elif written:
             row["written_total"] = len(written)
             row["written_done"] = sum(1 for s in written if (run["written"].get(s["id"]) or "").strip())
+        tr = [s for s in sec["screens"] if s["kind"] == "check" and s["type"] == "translate"]
+        if tr:
+            row["translated_total"] = len(tr)
+            row["translated_done"] = sum(1 for s in tr if (run["written"].get(s["id"]) or "").strip())
         out.append(row)
     here = None
     if run["pos"] < len(m["screens"]):
@@ -613,6 +736,8 @@ def summary_line(pr):
             bits.append("w:%d%s" % (len(w["text"].strip()), ":flag" if w.get("flagged") else ""))
         if s.get("written_total"):
             bits.append("wd:%d/%d" % (s["written_done"], s["written_total"]))
+        if s.get("translated_total"):
+            bits.append("tr:%d/%d" % (s["translated_done"], s["translated_total"]))
     return "|".join(bits)
 
 
@@ -645,14 +770,14 @@ def clips(m):
     for sec in m["sections"]:
         for s in sec["screens"]:
             texts = []
-            if s["kind"] == "line":
+            if s["kind"] == "line" or s.get("type") == "translate":
                 texts.append(("latin", s["text"]))
             if s["kind"] == "page":
                 texts.append(("page", s["text"]))
                 for piece in s.get("reveal") or []:
                     if piece["kind"] == "pair":
                         texts.append(("latin", piece["la"]))
-            elif s["kind"] == "check":
+            elif s["kind"] == "check" and s["type"] != "translate":
                 for c in [s] + ([s["again"]] if s.get("again") else []):
                     if c.get("latin") and c.get("show"):
                         texts.append(("latin", c["show"]))

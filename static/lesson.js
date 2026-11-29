@@ -1,21 +1,25 @@
 // Self-paced lessons: pieces that come in one at a time.
 //
 // A screen with id="mod-card" holds .mod-reveal pieces, each with data-after
-// (milliseconds after Show me). With JavaScript, the pieces hide and a Show
+// (milliseconds after Show me; with data-auto on #mod-card, after the page
+// opens). With JavaScript, the pieces hide and a Show
 // me button (#mod-show) appears in place of Next (#mod-next); pressing it
 // brings each piece in at its moment, slowly enough to read, and then Next.
 // Without JavaScript everything simply shows.
 (function () {
   var card = document.getElementById('mod-card'), show = document.getElementById('mod-show'),
       next = document.getElementById('mod-next'), note = document.getElementById('mod-next-note');
-  if (!card || !show || !next) return;
+  if (!card || !next) return;
   var parts = card.querySelectorAll('.mod-reveal');
   if (!parts.length) return;
+  // data-auto: no Show me; the pieces come in on their own (a story sentence's
+  // English, a few seconds after the sentence, so there's time to read it first)
+  var auto = card.hasAttribute('data-auto');
+  if (!auto && !show) return;
   card.classList.add('mod-js');
-  show.hidden = false; next.hidden = true; if (note) note.hidden = true;
-  show.focus({preventScroll: true});
-  show.addEventListener('click', function () {
-    show.hidden = true;
+  next.hidden = true; if (note) note.hidden = true;
+  function go() {
+    if (show) show.hidden = true;
     var last = 0;
     Array.prototype.forEach.call(parts, function (p) {
       var at = Number(p.getAttribute('data-after') || 0);
@@ -29,8 +33,12 @@
       next.hidden = false; if (note) note.hidden = false;
       next.focus({preventScroll: true});
       next.scrollIntoView({block: 'nearest', behavior: 'smooth'});
-    }, last + 1500);
-  });
+    }, last + (auto ? 800 : 1500));
+  }
+  if (auto) { go(); return; }
+  show.hidden = false;
+  show.focus({preventScroll: true});
+  show.addEventListener('click', go);
 })();
 
 // A story sentence in a lesson: tap a word and its gloss pops up beside it,

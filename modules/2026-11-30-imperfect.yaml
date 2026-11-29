@@ -453,7 +453,9 @@ sections:
     minutes: 12
     do: >-
       Read the background. Then read “Fābula dē Augustō” right here, one
-      sentence at a time: tap any word you don't know, and answer each
+      sentence at a time: tap any word you don't know. Write your own
+      translation of each Core sentence and check it against a model; for
+      the others, the English comes in after a few seconds. Answer each
       question when it comes.
     why: "This is how Octavian became Augustus, Rome's first emperor, and the story is full of imperfect verbs."
     screens:
@@ -480,11 +482,16 @@ sections:
           - Find the verb. Is it singular or plural?
           - Find the subject, and make sure it agrees with the verb's ending.
           - Look for **-ba-** before the ending: was it going on in the past?
-          - Translate it in your head (or on paper).
+          - Work out what it says.
 
           Tap any word you don't know to see what it means. **Underlined** words are new in this story.
-          A question comes right after the sentence that answers it. Sentences in a **red box** are Core
-          sentences: if you have your class packet, translate them there too.
+
+          The five **Core sentences** (the number in a red box) you translate yourself: write your
+          translation in the box beside the sentence, then check it against a model translation. For
+          every other sentence, read it and work it out; after a few seconds the English comes in, so
+          you can check.
+
+          A question comes right after the sentence that answers it.
     stories: [augustus]
 
   - kind: exit

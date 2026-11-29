@@ -52,6 +52,19 @@
     {% if src %}<button type="button" class="minibtn say" data-src="{{ src }}" aria-label="Listen">🔊</button>{% endif %}</div>{% endif %}
 {% endmacro %}
 
+{% macro story_line(c) %}{% set lsrc = mod_say_src(c.text) %}
+  <div class="reader mod-line" id="reader">
+    <p class="rp-text"><span class="rs {{ 'core' if c.core }}"><sup class="{{ 'core' if c.core }}">{{ c.n }}</sup>&nbsp;{% if sentence %}{% for run_ in sentence.groups %}{% for i, p in run_['items'] %}{% if p.kind == 'word' %}<button type="button" class="rw {{ 'new' if p.new }}" data-gloss="{{ p.gloss }}" data-note="{{ p.note }}">{% if p.pre %}<span class="rp">{{ p.pre }}</span>{% endif %}{{ p.text }}{% if p.post %}<span class="rp">{{ p.post }}</span>{% endif %}</button>{% else %}{{ p.text }}{% endif %}{% endfor %}{% endfor %}{% else %}{{ c.text }}{% endif %}</span></p>
+    {% if lsrc %}<button type="button" class="minibtn say" data-src="{{ lsrc }}" aria-label="Hear the sentence">🔊</button>{% endif %}
+  </div>
+  <div class="glosspop" id="glosspop" role="dialog" aria-live="polite" hidden>
+    <button type="button" class="gp-close" aria-label="Close">✕</button>
+    <div><span class="gp-word latin"></span> — <span class="gp-gloss"></span></div>
+    <div class="gp-note"></div>
+    <span class="gp-arrow"></span>
+  </div>
+{% endmacro %}
+
 {% macro right_answer(c) %}
   {% if c.type == 'match' %}<table class="mod-match-key">{% for l in c.left %}<tr><td>{{ mod_md(l) | replace('<p>', '') | replace('</p>', '') | safe }}</td><td>→</td><td><strong>{{ mod_md(c.answer[0].split('|')[loop.index0]) | replace('<p>', '') | replace('</p>', '') | safe }}</strong></td></tr>{% endfor %}</table>
   {% elif c.type == 'tap' %}{% for i in c.answer %}<em class="la">{{ c.words[i | int] | replace(',', '') | replace('.', '') }}</em>{{ ' or ' if not loop.last }}{% endfor %}
@@ -59,7 +72,21 @@
   {% else %}{{ mod_md(c.answer[0]) | replace('<p>', '') | replace('</p>', '') | safe }}{% endif %}
 {% endmacro %}
 
-{% if stage == 'explain' and scr.type == 'written' %}
+{% if stage == 'explain' and scr.type == 'translate' %}
+  <p class="mod-qnum"><span class="la">{{ scr.title }}</span> · sentence {{ scr.n }} of {{ scr.of }} · Core sentence</p>
+  <h2 class="mod-lead">Check your translation</h2>
+  <p class="mod-how">Put yours beside the model. Nothing is marked. Did you get who does what? Did you show the
+    tense (<em>was ___ing</em>, <em>used to ___</em>)? If you missed something, tap that word to see why.</p>
+  {{ story_line(scr) }}
+  <div class="mod-compare">
+    <div class="mod-compare-box"><div class="mod-card-label">Your translation</div>
+      <div class="mod-written-text">{{ run.written.get(scr.id, '') }}</div></div>
+    <div class="mod-compare-box mod-compare-model"><div class="mod-card-label">A model translation</div>
+      <div>{{ scr.model }}</div></div>
+  </div>
+  <button class="bigbtn" type="submit" name="v" value="next">Next</button>
+
+{% elif stage == 'explain' and scr.type == 'written' %}
   <p class="mod-how">Compare your answer with this one. Nothing is marked: see what you had, and what you missed.</p>
   <div class="di-correction">
     <p class="small muted">{{ mod_md(scr.ask) | striptags }}</p>
@@ -187,21 +214,46 @@
 
 {% elif scr.kind == 'line' %}
   <p class="mod-qnum"><span class="la">{{ scr.title }}</span> · sentence {{ scr.n }} of {{ scr.of }}</p>
-  <p class="mod-how">Read the sentence. Tap any word you don't know: what it means pops up.
+  <p class="mod-how">Read the sentence and work out what it says. Tap any word you don't know: what it means pops up.
     {% if scr.first %}<span class="rw-key new">Underlined</span> words are new in this story.{% endif %}
-    {% if scr.core %}This is a <strong>Core sentence</strong> (the red box): translate it in your class packet too, if you have it.{% endif %}</p>
-  {% set lsrc = mod_say_src(scr.text) %}
-  <div class="reader mod-line" id="reader">
-    <p class="rp-text"><span class="rs {{ 'core' if scr.core }}"><sup class="{{ 'core' if scr.core }}">{{ scr.n }}</sup>&nbsp;{% if sentence %}{% for run_ in sentence.groups %}{% for i, p in run_['items'] %}{% if p.kind == 'word' %}<button type="button" class="rw {{ 'new' if p.new }}" data-gloss="{{ p.gloss }}" data-note="{{ p.note }}">{% if p.pre %}<span class="rp">{{ p.pre }}</span>{% endif %}{{ p.text }}{% if p.post %}<span class="rp">{{ p.post }}</span>{% endif %}</button>{% else %}{{ p.text }}{% endif %}{% endfor %}{% endfor %}{% else %}{{ scr.text }}{% endif %}</span></p>
-    {% if lsrc %}<button type="button" class="minibtn say" data-src="{{ lsrc }}" aria-label="Hear the sentence">🔊</button>{% endif %}
+    {% if scr.en %}In a few seconds the English comes in: check what you worked out.{% endif %}</p>
+  {{ story_line(scr) }}
+  {% if scr.en %}
+  <div class="mod-revealbox" id="mod-card" data-auto="1">
+    <div class="mod-reveal mod-line-en" data-after="{{ scr.en_after }}">
+      <div class="mod-card-label">In English</div>
+      <div>{{ scr.en }}</div>
+    </div>
   </div>
-  <div class="glosspop" id="glosspop" role="dialog" aria-live="polite" hidden>
-    <button type="button" class="gp-close" aria-label="Close">✕</button>
-    <div><span class="gp-word latin"></span> — <span class="gp-gloss"></span></div>
-    <div class="gp-note"></div>
-    <span class="gp-arrow"></span>
+  {% endif %}
+  <button class="bigbtn" type="submit" name="v" value="next" id="mod-next">{{ 'Next sentence' if scr.n < scr.of else 'Next' }}</button>
+
+{% elif scr.kind == 'review' %}{% set marked = review | selectattr('right', 'ne', None) | list %}
+  <h2 class="mod-lead">Your exit ticket, checked</h2>
+  <p class="mod-how">Your answers are saved: you can't change them now. Here is each one beside the right answer.
+    {% if marked %}You got <strong>{{ marked | selectattr('right') | list | length }} of {{ marked | length }}</strong> right.{% endif %}
+    {{ m.teacher }} reads your written answers.</p>
+  {% for r in review %}
+  <div class="mod-review {{ 'mod-review-right' if r.right else ('mod-review-wrong' if r.right == False else 'mod-review-written') }}">
+    <div class="mod-review-head"><span class="mod-review-mark">{{ '✓' if r.right else ('✗' if r.right == False else '✎') }}</span>
+      <span class="small muted">Question {{ loop.index }}</span></div>
+    <p class="mod-review-ask">{{ mod_md(r.ask) | replace('<p>', '') | replace('</p>', '') | safe }}</p>
+    {{ show_latin(r) }}
+    {% if r.type == 'match' %}
+      <table class="mod-match-key">{% for pr_ in r.pairs %}<tr><td>{{ mod_md(pr_.left) | replace('<p>', '') | replace('</p>', '') | safe }}</td>
+        <td>{% if pr_.given == pr_.correct %}✓ {{ mod_md(pr_.correct) | replace('<p>', '') | replace('</p>', '') | safe }}{% else %}<s>{{ mod_md(pr_.given or '(blank)') | replace('<p>', '') | replace('</p>', '') | safe }}</s> → <strong>{{ mod_md(pr_.correct) | replace('<p>', '') | replace('</p>', '') | safe }}</strong>{% endif %}</td></tr>{% endfor %}</table>
+    {% else %}
+      <div class="mod-compare">
+        <div class="mod-compare-box"><div class="mod-card-label">Your answer</div>
+          <div class="mod-written-text">{{ r.given if r.answered else 'Not answered' }}</div>
+          {% if r.flagged %}<div class="mod-flag-line">⚑ Flagged: this reads like a machine translation</div>{% endif %}</div>
+        <div class="mod-compare-box mod-compare-model"><div class="mod-card-label">{{ 'A good answer' if r.type == 'written' else 'The right answer' }}</div>
+          <div>{% if r.type == 'written' %}{{ r.correct }}{% else %}{{ mod_md(r.correct) | replace('<p>', '') | replace('</p>', '') | safe }}{% endif %}</div></div>
+      </div>
+    {% endif %}
   </div>
-  <button class="bigbtn" type="submit" name="v" value="next">{{ 'Next sentence' if scr.n < scr.of else 'Next' }}</button>
+  {% endfor %}
+  <button class="bigbtn" type="submit" name="v" value="next">Finish: show my progress</button>
 
 {% elif scr.kind == 'story' %}
   <h2 class="la">{{ story.title }}</h2>
@@ -216,6 +268,30 @@
     {{ story.right }} right the first time{% endif %}.</p>
   <a class="bigbtn secondary" href="{{ url_for('reader_page', slug=story.slug, lesson=m.slug) }}">Open the story</a>
   <button class="bigbtn" type="submit" name="v" value="next">I've answered every question: next</button>
+
+{% elif scr.kind == 'check' and answered and scr.type == 'translate' %}
+  <p class="mod-qnum"><span class="la">{{ scr.title }}</span> · sentence {{ scr.n }} of {{ scr.of }} · Core sentence</p>
+  {{ story_line(scr) }}
+  <div class="mod-compare">
+    <div class="mod-compare-box"><div class="mod-card-label">Your translation</div>
+      <div class="mod-written-text">{{ run.written.get(scr.id, '') }}</div></div>
+    <div class="mod-compare-box mod-compare-model"><div class="mod-card-label">A model translation</div>
+      <div>{{ scr.model }}</div></div>
+  </div>
+  <button class="bigbtn" type="submit" name="v" value="next">Next</button>
+
+{% elif scr.kind == 'check' and scr.type == 'translate' %}
+  <p class="mod-qnum"><span class="la">{{ scr.title }}</span> · sentence {{ scr.n }} of {{ scr.of }} · Core sentence</p>
+  <p class="mod-how">A <strong>Core sentence</strong>: translate it yourself. Tap any word you don't know: what it
+    means pops up. {% if scr.first %}<span class="rw-key new">Underlined</span> words are new in this story. {% endif %}Write
+    your translation in the box, then press <strong>Check my translation</strong> to compare it with a model.</p>
+  <div class="mod-translate">
+    {{ story_line(scr) }}
+    <label class="mod-translate-box"><span class="mod-card-label">Your translation</span>
+      <textarea class="mod-written" name="v" rows="5" maxlength="2000"
+                placeholder="Write your translation here.">{{ given }}</textarea></label>
+  </div>
+  <button class="bigbtn" type="submit">Check my translation</button>
 
 {% elif scr.kind == 'check' and answered %}
   <p class="di-prompt">{{ mod_md(scr.ask) | replace('<p>', '') | replace('</p>', '') | safe }}</p>
@@ -235,6 +311,18 @@
     {% elif scr.type == 'tap' %}Tap the word in the sentence.
     {% elif scr.type == 'type' %}Type your answer, then press {{ 'Save my answer' if in_exit else 'Check' }}. Capitals and macrons don't matter.
     {% else %}Write it in your own words. A rough answer that's yours beats a perfect one that isn't.{% endif %}</p>
+  {% if scr.refs %}
+  <div class="mod-refs">
+    <div class="mod-card-label">For reference</div>
+    {% for r in scr.refs %}{% set mine = run.written.get(r.line, '') if r.core else '' %}
+    <div class="mod-ref">
+      <p class="la"><sup>{{ r.n }}</sup>&nbsp;{{ r.text }}</p>
+      {% if mine %}<p><span class="small muted">Your translation:</span> {{ mine }}</p>
+      {% elif r.en %}<p><span class="small muted">In English:</span> {{ r.en }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
   {% if scr.type == 'tap' %}
     {% set src = mod_say_src(scr.words | join(' ')) %}
     <div class="di-show di-tapline la">{% for w in scr.words %}<button type="submit" name="v" value="{{ loop.index0 }}" class="di-word">{{ w }}</button>{{ ' ' if not loop.last }}{% endfor %}
