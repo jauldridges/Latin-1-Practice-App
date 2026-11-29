@@ -652,6 +652,12 @@ for understanding: choice, typed, tap-a-word), the story (read in the Reader;
 the section moves on once every question is answered, and a published lesson
 opens its stories even if they aren't published), and the exit ticket.
 
+- **Saying what to do.** Every lesson opens with the greeting and the goal
+  (`goal:`), then the plan (each step's `do:` and `minutes:`) and how a
+  self-paced lesson works. Each step's first screen has a "Step 2 of 5" box
+  (what to do, why); each question has a grey line saying how to answer; the
+  exit ticket numbers its questions; finishing opens the progress page with
+  "Finished!" and what to send.
 - **A miss** outside the exit ticket shows the right answer and one line of
   why, then a new question of the same kind (the check's `again`, or the same
   question reshuffled), before moving on. **The exit ticket** gives no help:

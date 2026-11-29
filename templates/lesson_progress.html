@@ -8,6 +8,16 @@
 {% if just_flagged %}<div class="mod-flag">⚑ <strong>Your last answer has been flagged.</strong> It reads like a machine
   translation (Google Translate or an AI), not like a Latin I student's own work. It goes to your teacher with the
   flag.</div>{% endif %}
+{% if pr.done and at_end %}
+<div class="mod-finished">
+  <h1>Finished! Bene fēcistī.</h1>
+  <p><strong>Last step: share how you did.</strong> Take a screenshot of the box below and email it to
+    {{ m.teacher }}. The steps are under the box.</p>
+</div>
+{% elif not pr.done %}
+<p class="mod-how">This is your progress so far. To share it with {{ m.teacher }} at the end of class, follow the
+  steps under the box. Then press <strong>Back to the lesson</strong> to keep going.</p>
+{% endif %}
 <div class="mod-report">
   <div class="mod-report-top">
     <div>
@@ -57,7 +67,7 @@
       the same time. The whole box above must be in it: if it doesn't fit, press <kbd>Ctrl</kbd> and
       <kbd>−</kbd> to zoom out first (<kbd>Ctrl</kbd> and <kbd>0</kbd> puts it back).</li>
     <li><strong>Open your school email</strong> and start a new message
-      {% if email %}to <strong>{{ email }}</strong>{% else %}to your Latin teacher{% endif %}.</li>
+      to {{ m.teacher }}{% if email %} at <strong>{{ email }}</strong>{% endif %}.</li>
     <li><strong>Subject:</strong> Latin lesson{% if m.date %}, {{ m.date | longday }}{% endif %}, {{ student }}</li>
     <li><strong>Put the screenshot in:</strong> click in the message and press <kbd>Ctrl</kbd> + <kbd>V</kbd> (a
       Chromebook copies every screenshot). If that doesn't work, attach it from your <strong>Downloads</strong>

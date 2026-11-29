@@ -11,10 +11,10 @@
   </div>
   <div class="mod-sections" aria-hidden="true">
     {% for s in m.sections %}
-    {% set state = 'now' if s.id == sec.id else ('done' if loop.index0 < (m.sections | map(attribute='id') | list).index(sec.id) else 'todo') %}
+    {% set state = 'todo' if sec.kind == 'start' else ('now' if s.id == sec.id else ('done' if s.step < sec.step else 'todo')) %}
     <div class="di-seg di-seg-{{ state }}" style="flex-grow:{{ s.screens | length }}">
       <div class="di-seg-track"><span style="width:{{ ((sec_pos - 1) / (s.screens | length) * 100) | round | int if state == 'now' else (100 if state == 'done' else 0) }}%"></span></div>
-      <div class="di-seg-label">{{ '✓' if state == 'done' else s.title }}</div>
+      <div class="di-seg-label">{{ '✓' if state == 'done' else s.step ~ '. ' ~ s.title }}</div>
     </div>
     {% endfor %}
   </div>
@@ -25,10 +25,15 @@
 <div class="di-cheer di-cheer-step" role="status" aria-live="polite"><span class="di-cheer-mark">✓</span> <span class="di-cheer-text">Yes!</span></div>
 {% endif %}
 
-{% if first_of_section %}
-  <div class="di-partwhy"><strong>{{ sec.title }}.</strong>{% if sec.why %} {{ sec.why }}{% endif %}
-    {% if sec.kind == 'exit' %}<div class="small" style="margin-top:4px">No help on the exit ticket: each answer is saved as you give it.</div>{% endif %}</div>
-  {% if run.pos == 0 and m.intro %}<p class="mod-intro">{{ m.intro }}</p>{% endif %}
+{% if first_of_section and sec.kind != 'start' %}
+  <div class="mod-step">
+    <div class="mod-step-num">Step {{ sec.step }} of {{ m.sections | length }}</div>
+    <h2>{{ sec.title }}</h2>
+    <p><strong>What to do:</strong> {{ mod_md(sec.do) | replace('<p>', '') | replace('</p>', '') | safe }}</p>
+    {% if sec.why %}<p><strong>Why:</strong> {{ mod_md(sec.why) | replace('<p>', '') | replace('</p>', '') | safe }}</p>{% endif %}
+    {% if sec.kind == 'exit' %}<p class="mod-step-note">No help on the exit ticket, and no second tries: each answer is
+      saved as soon as you send it. Use your own words.</p>{% endif %}
+  </div>
 {% endif %}
 {% if notice %}<div class="di-notice">{{ notice }}</div>{% endif %}
 {% if flagged %}<div class="mod-flag">⚑ <strong>Your last answer has been flagged.</strong> It reads like a machine
@@ -53,6 +58,7 @@
 {% endmacro %}
 
 {% if stage == 'explain' %}
+  <p class="mod-how">Not quite. Read the right answer and why. {{ 'Then you get a new question like it.' if run.pending.then == 'again' else 'Then keep going.' }}</p>
   <div class="di-correction">
     <p class="small muted">The answer</p>
     {{ show_latin(scr) }}
@@ -60,6 +66,45 @@
     {% if scr.explain %}<div class="di-rule">{{ mod_md(scr.explain) }}</div>{% endif %}
   </div>
   <button class="bigbtn" type="submit" name="v" value="next">{{ 'Next: try a new one' if run.pending.then == 'again' else 'Next' }}</button>
+
+{% elif scr.kind == 'welcome' %}
+  <div class="mod-welcome">
+    <h1 class="la">{{ m.greeting }}</h1>
+    <p class="muted">{% if m.date %}{{ m.date | longday }} · {% endif %}Latin I · a lesson on your own</p>
+    {% if m.goal %}
+    <div class="mod-goal">
+      <div class="mod-goal-label">Goal for today</div>
+      <p>{{ mod_md(m.goal) | replace('<p>', '') | replace('</p>', '') | safe }}</p>
+    </div>
+    {% endif %}
+  </div>
+  <button class="bigbtn" type="submit" name="v" value="next">Next</button>
+
+{% elif scr.kind == 'plan' %}
+  <h2>Today's lesson: {{ m.title }}</h2>
+  <p>Here's what you'll do, in order. The bar at the top shows where you are.</p>
+  <ol class="mod-plan">
+    {% for s in m.sections %}
+    <li><strong>{{ s.title }}</strong>{% if s.minutes %} <span class="small muted">· about {{ s.minutes }} minutes</span>{% endif %}
+      <div class="small">{{ mod_md(s.do) | replace('<p>', '') | replace('</p>', '') | safe }}</div></li>
+    {% endfor %}
+  </ol>
+  <div class="mod-howbox">
+    <h3>How a self-paced lesson works</h3>
+    <ul>
+      <li><strong>On your own, at your own pace.</strong> Work independently. Take the time you need; you don't wait
+        for anyone, and no one waits for you.</li>
+      <li><strong>One screen at a time.</strong> Every screen tells you what to do. Read it before you answer.</li>
+      <li><strong>Mistakes are part of learning.</strong> Miss a question and you'll see the right answer and why,
+        then get a new question like it.</li>
+      <li><strong>The exit ticket is yours alone.</strong> It has no help: it shows {{ m.teacher }} what you
+        learned. Use your own words. Answers from Google Translate or an AI get flagged.</li>
+      <li><strong>At the end of class, share how you did.</strong> Press <strong>Show my progress</strong> (top
+        right of every screen), take a screenshot, and email it to {{ m.teacher }}. The page shows you how. Send it
+        even if you haven't finished.</li>
+    </ul>
+  </div>
+  <button class="bigbtn" type="submit" name="v" value="next">Start step 1: {{ m.sections[0].title }}</button>
 
 {% elif scr.kind == 'page' %}
   {% set src = mod_say_src(scr.text) %}
@@ -69,7 +114,10 @@
   <button class="bigbtn" type="submit" name="v" value="next">Next</button>
 
 {% elif scr.kind == 'words' %}
-  <p class="di-prompt">Learn these words. Tap 🔊 to hear one. A check on each comes next.</p>
+  <p class="di-prompt">Learn these words.</p>
+  {% set ns = namespace(heard=false) %}{% for w in scr.words %}{% if say_url(w.latin) %}{% set ns.heard = true %}{% endif %}{% endfor %}
+  <p class="mod-how">Say each Latin word out loud, then read what it means and its example.{% if ns.heard %} Tap 🔊 to
+    hear a word.{% endif %} When you're ready, press the button at the bottom: you'll get one question on each word.</p>
   <ul class="mod-words">
     {% for w in scr.words %}{% set src = say_url(w.latin) %}
     <li><span class="mod-word-la la">{{ w.entry }}</span>
@@ -79,12 +127,17 @@
       {% if w['from'] %}<span class="mod-word-from small muted">In English and Spanish: {{ w['from'] }}</span>{% endif %}</li>
     {% endfor %}
   </ul>
-  <button class="bigbtn" type="submit" name="v" value="next">I've studied them: check me</button>
+  <button class="bigbtn" type="submit" name="v" value="next">I've studied them: quiz me</button>
 
 {% elif scr.kind == 'story' %}
   <h2 class="la">{{ story.title }}</h2>
-  <p>Read it in the Reader: tap any word to see what it means, and answer every question as you go. Then come back
-    here.</p>
+  <ol class="mod-steps">
+    <li>Press <strong>Open the story</strong>. It opens in the Reader.</li>
+    <li>Read one sentence at a time. Tap any word you don't know to see what it means.</li>
+    <li>Answer every question as you go, and press <strong>Check</strong> on each one.</li>
+    <li>When all {{ story.total }} are answered, press <strong>Back to your lesson</strong> at the top of the story, then
+      <strong>Next</strong> here.</li>
+  </ol>
   <p class="mod-story-count"><strong>{{ story.answered }} of {{ story.total }}</strong> questions answered{% if story.answered %},
     {{ story.right }} right the first time{% endif %}.</p>
   <a class="bigbtn secondary" href="{{ url_for('reader_page', slug=story.slug, lesson=m.slug) }}">Open the story</a>
@@ -97,8 +150,14 @@
   <button class="bigbtn" type="submit" name="v" value="next">Next</button>
 
 {% elif scr.kind == 'check' %}
-  {% if stage == 'again' %}<p class="mod-again small">A new one, the same kind:</p>{% endif %}
+  {% if stage == 'again' %}<p class="mod-again small">A new question like the one you missed. Use what you just read.</p>{% endif %}
+  {% if in_exit %}{% set exit_checks = sec.screens | selectattr('kind', 'equalto', 'check') | list %}
+  <p class="mod-qnum">Exit ticket · question {{ (exit_checks | map(attribute='id') | list).index(scr.id) + 1 }} of {{ exit_checks | length }}</p>{% endif %}
   <p class="di-prompt">{{ mod_md(scr.ask) | replace('<p>', '') | replace('</p>', '') | safe }}</p>
+  <p class="mod-how">{% if scr.type == 'choice' %}Tap the right answer.
+    {% elif scr.type == 'tap' %}Tap the word in the sentence.
+    {% elif scr.type == 'type' %}Type your answer, then press {{ 'Save my answer' if in_exit else 'Check' }}. Capitals and macrons don't matter.
+    {% else %}Write it in your own words. A rough answer that's yours beats a perfect one that isn't.{% endif %}</p>
   {% if scr.type == 'tap' %}
     {% set src = mod_say_src(scr.words | join(' ')) %}
     <div class="di-show di-tapline la">{% for w in scr.words %}<button type="submit" name="v" value="{{ loop.index0 }}" class="di-word">{{ w }}</button>{{ ' ' if not loop.last }}{% endfor %}

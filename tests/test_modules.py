@@ -70,6 +70,27 @@ class TestEveryLessonFile(unittest.TestCase):
                 self.assertEqual([s["state"] for s in pr["sections"] if s["kind"] == "reading"], ["started"])
 
 
+class TestTheStart(unittest.TestCase):
+    def test_every_lesson_opens_with_the_greeting_then_the_plan(self):
+        for slug, m in LESSONS.items():
+            self.assertEqual([s["kind"] for s in m["screens"][:2]], ["welcome", "plan"], slug)
+            self.assertTrue(m["goal"], slug)
+            self.assertEqual([s["step"] for s in m["sections"]], list(range(1, len(m["sections"]) + 1)))
+            self.assertTrue(all(s["do"] for s in m["sections"]), slug)
+
+    def test_mondays_lesson_starts_with_the_do_now(self):
+        m = LESSONS["2026-11-30-imperfect"]
+        self.assertEqual(m["sections"][0]["title"], "Do Now: vocab review")
+        self.assertEqual(m["teacher"], "Magister Sullivan")
+        self.assertEqual(sum(s["minutes"] for s in m["sections"]), 40)
+
+    def test_the_start_is_not_a_step_on_the_progress_page(self):
+        m = LESSONS["2026-11-30-imperfect"]
+        pr = modules.progress(m, modules.new_run(), [], STORIES)
+        self.assertEqual([s["title"] for s in pr["sections"]][0], "Do Now: vocab review")
+        self.assertEqual(pr["here"], "Start")
+
+
 class TestChecks(unittest.TestCase):
     def setUp(self):
         self.m = LESSONS["sample-ablative"]
@@ -117,8 +138,10 @@ class TestChecks(unittest.TestCase):
             {"kind": "learn", "screens": [{"check": "choice", "ask": "Pick b", "options": ["a", "b", "c", "d"],
                                             "answer": "b", "explain": "It's b."}]},
             {"kind": "exit", "screens": [{"check": "written", "ask": "Write"}]}]})
-        c = m["screens"][0]
-        run, _ = modules.answer(m, modules.new_run(), "a")
+        c = next(s for s in m["screens"] if s["kind"] == "check")
+        run = modules.new_run()
+        run["pos"] = m["screens"].index(c)
+        run, _ = modules.answer(m, run, "a")
         run, _ = modules.answer(m, run, "next")
         scr, stage = modules.current(m, run)
         self.assertEqual((scr["id"], stage), (c["id"], "again"))
@@ -270,6 +293,10 @@ class TestProgressAndCode(unittest.TestCase):
                   {"item_id": q[1]["item_id"], "result": "right", "context": "reading", "timestamp": 3}]
         self.assertEqual(modules.story_results(events, "actium", len(q)), (2, 1, len(q)))
 
+    def test_a_list_item_can_run_onto_the_next_line(self):
+        html = modules.md("- one that is long\n  and goes on\n- two")
+        self.assertEqual(html, "<ul><li>one that is long and goes on</li><li>two</li></ul>")
+
     def test_markdown_escapes_and_draws_tables(self):
         html = modules.md("| a | b |\n|---|---|\n| *x* | **y** |\n\n- one\n- two\n\n<script>")
         self.assertIn("<table", html)
@@ -329,6 +356,8 @@ class TestRoutes(unittest.TestCase):
         self.teacher.post("/teacher/student-mode")
         page = self.teacher.get("/lessons/sample-ablative").get_data(as_text=True)
         self.assertIn("Not published: only you can see this lesson", page)
+        self.assertIn("Salvēte, discipulī meī!", page)
+        self.assertIn("Goal for today", page)
 
     def test_teacher_pages_are_the_teachers(self):
         for url in ("/teacher/self-paced", "/teacher/self-paced/sample-ablative"):
@@ -439,6 +468,24 @@ class TestRoutes(unittest.TestCase):
         tpage = self.teacher.get("/teacher/self-paced/%s" % m["slug"]).get_data(as_text=True)
         self.assertIn("machine translation?", tpage)
         self.assertIn(mine, tpage)
+
+    def test_the_first_screens_say_what_to_do(self):
+        self.teacher.post("/teacher/self-paced", data={"slug": "2026-11-30-imperfect", "publish": "yes"})
+        url = "/lessons/2026-11-30-imperfect"
+        page = self.student.get(url).get_data(as_text=True)
+        self.assertIn("Salvēte, discipulī meī!", page)
+        self.assertIn("imperfect tense", page)
+        key = modules.run_key("403217", "2026-11-30-imperfect")
+        m = self.server._MODULES["2026-11-30-imperfect"]
+        for want in ("How a self-paced lesson works", "Step 1 of 5"):
+            run = store.get_setting(self.db, key)
+            scr, stage = modules.current(m, run)
+            self.student.post(url + "/answer", data={"screen": scr["id"], "stage": stage, "v": "next"})
+            page = self.student.get(url).get_data(as_text=True)
+            self.assertIn(want, page)
+        self.assertIn("Do Now: vocab review", page)
+        self.assertIn("What to do:", page)
+        self.assertIn("Tap the right answer.", page)
 
     def test_a_stale_page_answers_nothing(self):
         self.publish()

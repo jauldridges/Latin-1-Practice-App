@@ -11,12 +11,16 @@ title: "Where? Where from? The ablative of place"
 date: 2026-11-30                      # the class day it replaces
 week: 2026-11-30                      # Monday of that week
 source: "Week 14 class packet, Day 1; slide deck"
-intro: "One or two sentences on the first screen: what today is."
+teacher: Magister Sullivan             # how the lesson names the teacher ("email it to ...")
+goal: "You will be able to ..."       # the slides' Goal for the Day: on the first screen
+intro: "One or two sentences on the student's home-screen card."
 
 sections:                             # in order; kinds: vocab, learn, reading, exit
   - kind: vocab
     title: New words
-    why: "One line in the box on the section's first screen."
+    minutes: 8                        # about how long: on the plan screen
+    do: "What the student does in this step, and how."   # the box on its first screen
+    why: "Why this step: one line."                         # (do has a default per kind)
     words: week_of_nov_30             # every word that week in vocab.yaml,
     # words: [cum, sine, "in (+ abl.)"]   # or these headwords (vocab.yaml `latin:`)
     examples:                         # optional, from the vocabulary slides
@@ -89,6 +93,14 @@ sections:                             # in order; kinds: vocab, learn, reading, 
         tells: ["therefore", "thus"]  # words a Latin I student wouldn't reach for: with
                                       #  one of these, a looser match is flagged
 ```
+
+Every lesson opens with two screens before step 1, made from the file: the
+greeting (Salvēte, discipulī meī!) and the goal; then the plan (each step,
+what to do, about how long) and how a self-paced lesson works (on your own,
+at your own pace; a miss brings the answer and a new question; the exit
+ticket has no help; at the end of class, screenshot Show my progress and
+email it). Each step's first screen has a "Step 2 of 5" box with `do` and
+`why`; each question has a grey line saying how to answer it.
 
 Vocabulary pages are made from `vocab.yaml`: five words to a page (with the
 teacher's recordings), then a check on each (Latin → English; a miss brings

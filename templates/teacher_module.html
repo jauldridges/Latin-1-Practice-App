@@ -43,9 +43,13 @@
   the first time). ⚑ marks a written answer that matched a machine translation: the student was told it was flagged.</p>
 
 <h2>Every screen</h2>
+<p class="small">Before step 1, every lesson opens with two screens: <strong>{{ m.greeting }}</strong> and the goal
+  for today{% if m.goal %} (“{{ mod_md(m.goal) | striptags }}”){% endif %}, then the plan (each step, what to do,
+  about how long) and how a self-paced lesson works.</p>
 {% for sec in m.sections %}
 <h3>{{ loop.index }}. {{ sec.title }} <span class="small muted">({{ sec.kind }})</span></h3>
-{% if sec.why %}<p class="small muted">Box on its first screen: {{ sec.why }}</p>{% endif %}
+<p class="small muted">Box on its first screen: <strong>What to do:</strong> {{ mod_md(sec.do) | striptags }}
+  {% if sec.why %}<strong>Why:</strong> {{ mod_md(sec.why) | striptags }}{% endif %}{% if sec.minutes %} · about {{ sec.minutes }} minutes{% endif %}</p>
 <ol class="mod-read">
   {% for s in sec.screens %}
   <li>

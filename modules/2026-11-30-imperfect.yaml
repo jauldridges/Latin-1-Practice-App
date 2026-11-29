@@ -18,15 +18,18 @@ title: "The imperfect tense: Augustus takes power"
 date: 2026-11-30
 week: 2026-11-30
 source: "Week 15 Day 1 slides, class packet and story packet"
+teacher: Magister Sullivan
+goal: "You will be able to read and write Latin sentences with verbs in the **imperfect tense**."
 intro: >
-  Goal for today: read and write Latin sentences with verbs in the imperfect
-  tense. You'll warm up with old words, learn nine new ones, learn the
-  imperfect, read how Octavian became Augustus, and finish with an exit ticket.
+  Read and write Latin sentences with verbs in the imperfect tense: nine new
+  words, the imperfect, and the story of how Octavian became Augustus.
 
 sections:
   - kind: learn
-    title: Warm-up
-    why: "Old words first. A verb's conjugation decides how today's new tense is built."
+    title: "Do Now: vocab review"
+    minutes: 3
+    do: "Three questions on words you already know. Answer each one from memory, without looking anything up."
+    why: "Today's new tense is built differently for each conjugation, so you need to know which conjugation a verb is."
     screens:
       - check: choice
         ask: "What does *portō, portāre* mean?"
@@ -61,7 +64,12 @@ sections:
 
   - kind: vocab
     title: New words
-    why: "Nine words for today's story: Augustus takes power."
+    minutes: 8
+    do: >-
+      Study nine new words: what each means, an example sentence, and English
+      and Spanish words that come from it. Then answer one question on each
+      word, and work out what some English words mean from the Latin.
+    why: "You'll meet all nine in today's grammar and story, and on Wednesday's vocabulary quiz."
     words: [prīnceps, imperium, urbs, pāx, tempus, aetās, ōlim, mūtō, regō]
     examples:
       prīnceps: {la: "Augustus est prīnceps Rōmae.", en_ex: "Augustus is the first citizen of Rome.", from: "prince, principal; Spanish príncipe"}
@@ -130,7 +138,11 @@ sections:
 
   - kind: learn
     title: The imperfect tense
-    why: "Today's new tense: how Latin says what was going on, or used to happen, in the past."
+    minutes: 12
+    do: >-
+      Read each page about the imperfect tense, then answer the questions
+      after it. They start easy and get harder: spot it, build it, translate it.
+    why: "The imperfect is how Latin says what was going on, or used to happen, in the past. Today's story is told in it."
     screens:
       - page: |
           ## Straight from a Roman
@@ -317,7 +329,11 @@ sections:
 
   - kind: reading
     title: The story
-    why: "How Octavian became Augustus, told in the imperfect."
+    minutes: 12
+    do: >-
+      Read the background, then read “Fābula dē Augustō” in the Reader and
+      answer all seven questions.
+    why: "This is how Octavian became Augustus, Rome's first emperor, and the story is full of imperfect verbs."
     screens:
       - page: |
           ## Before you read: from Octavian to Augustus
@@ -348,7 +364,9 @@ sections:
 
   - kind: exit
     title: Exit ticket
-    why: "No help on these: they show your teacher what you learned today. Translate in your own words."
+    minutes: 5
+    do: "Five questions, on your own. The last three you write yourself: translate in your own words."
+    why: "It shows Magister Sullivan what you learned today."
     screens:
       - check: choice
         ask: "Is *regēbāmus* present or imperfect? How do you know?"

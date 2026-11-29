@@ -54,6 +54,14 @@ WORDS_PER_PAGE = 5
 
 SECTION_KINDS = ("vocab", "learn", "reading", "exit")
 SECTION_NAMES = {"vocab": "New words", "learn": "Learn", "reading": "Read", "exit": "Exit ticket"}
+# What a student does in each kind of section, when the lesson file doesn't say.
+SECTION_DO = {
+    "vocab": "Read each new word, what it means and its example sentence. Then answer one question on each word.",
+    "learn": "Read each page, then answer the questions after it.",
+    "reading": "Read the story in the Reader. Tap any word you don't know, and answer every question.",
+    "exit": "Answer on your own, with no help. Your answers go to your teacher.",
+}
+GREETING = "Salvēte, discipulī meī!"
 CHECK_TYPES = ("choice", "type", "tap", "written")
 
 
@@ -70,8 +78,15 @@ def md(text):
         lines = [l.rstrip() for l in block.strip().split("\n") if l.strip()]
         if not lines:
             continue
-        if all(l.lstrip().startswith("- ") for l in lines):
-            out.append("<ul>%s</ul>" % "".join("<li>%s</li>" % lessons.inline(l.lstrip()[2:]) for l in lines))
+        if lines[0].lstrip().startswith("- "):
+            # a list; a line that doesn't start with "- " carries on the item above it
+            items = []
+            for l in lines:
+                if l.lstrip().startswith("- ") or not items:
+                    items.append(l.lstrip()[2:] if l.lstrip().startswith("- ") else l.strip())
+                else:
+                    items[-1] += " " + l.strip()
+            out.append("<ul>%s</ul>" % "".join("<li>%s</li>" % lessons.inline(i) for i in items))
         elif all(l.lstrip().startswith("|") for l in lines):
             rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in lines
                     if not re.match(r"^\|?\s*:?-{2,}", l.strip())]
@@ -186,14 +201,17 @@ def build(raw, words_by_week=None, all_words=()):
     words_by_week = words_by_week or {}
     m = {"slug": str(raw["slug"]), "title": raw.get("title") or raw["slug"],
          "date": str(raw.get("date") or ""), "week": str(raw.get("week") or ""),
-         "intro": raw.get("intro") or "", "source": raw.get("source") or "", "sections": []}
+         "intro": raw.get("intro") or "", "source": raw.get("source") or "", "sections": [],
+         "goal": raw.get("goal") or raw.get("intro") or "", "greeting": raw.get("greeting") or GREETING,
+         "teacher": raw.get("teacher") or "your teacher"}
     for si, sraw in enumerate(raw.get("sections") or []):
         kind = sraw.get("kind") or "learn"
         if kind not in SECTION_KINDS:
             raise ValueError("section %d: kind must be one of %s" % (si + 1, ", ".join(SECTION_KINDS)))
         sid = "s%d" % (si + 1)
         sec = {"id": sid, "kind": kind, "title": sraw.get("title") or SECTION_NAMES[kind],
-               "why": sraw.get("why") or "", "stories": [], "screens": []}
+               "why": sraw.get("why") or "", "do": sraw.get("do") or SECTION_DO[kind],
+               "minutes": sraw.get("minutes"), "stories": [], "screens": []}
         if kind == "vocab":
             spec = sraw.get("words")
             if isinstance(spec, str):                   # a week key: every word that week
@@ -228,7 +246,14 @@ def build(raw, words_by_week=None, all_words=()):
         if not sec["screens"]:
             raise ValueError("%s has no screens" % sid)
         m["sections"].append(sec)
-    m["screens"] = [dict(s, section=sec["id"]) for sec in m["sections"] for s in sec["screens"]]
+    # Two screens before step 1, in every lesson: the greeting and today's goal,
+    # then the plan and how a self-paced lesson works.
+    m["start"] = {"id": "s0", "kind": "start", "title": "Start", "why": "", "do": "", "stories": [],
+                  "screens": [{"id": "s0-welcome", "kind": "welcome"}, {"id": "s0-plan", "kind": "plan"}]}
+    for i, sec in enumerate(m["sections"]):
+        sec["step"] = i + 1
+    m["screens"] = [dict(s, section="s0") for s in m["start"]["screens"]] + \
+        [dict(s, section=sec["id"]) for sec in m["sections"] for s in sec["screens"]]
     m["by_id"] = {s["id"]: s for s in m["screens"]}
     for s in m["screens"]:
         if s.get("again"):
@@ -418,6 +443,8 @@ def back(m, run):
 
 
 def m_section(m, sid):
+    if sid == "s0":
+        return m["start"]
     return next(s for s in m["sections"] if s["id"] == sid)
 
 

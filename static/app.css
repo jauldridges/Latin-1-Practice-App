@@ -1139,3 +1139,31 @@ kbd { border: 1px solid #bbb; border-bottom-width: 2px; border-radius: 4px; padd
 .mod-written-row .small { font-size: 12px; }
 .mod-report .mod-written-text { font-size: 14px; padding: 4px 8px; }
 .mod-report-id .mod-code { font-size: 16px; }
+
+/* Self-paced lessons: saying what to do at every step */
+.mod-welcome { text-align: center; padding: 18px 0 8px; }
+.mod-welcome h1 { font-size: 34px; margin: 6px 0 4px; }
+.mod-goal { background: var(--card); border: 2px solid var(--solid); border-radius: 14px; padding: 14px 18px;
+  margin: 18px auto 18px; max-width: 560px; text-align: left; }
+.mod-goal-label { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--solid); }
+.mod-goal p { font-size: 19px; line-height: 1.45; margin: 6px 0 0; }
+.mod-plan { padding-left: 24px; margin: 8px 0 14px; }
+.mod-plan li { margin: 0 0 10px; line-height: 1.4; }
+.mod-howbox { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  border-radius: 10px; padding: 10px 14px; margin: 0 0 14px; }
+.mod-howbox h3 { margin: 4px 0 6px; font-size: 17px; }
+.mod-howbox ul { padding-left: 20px; margin: 0; }
+.mod-howbox li { margin: 0 0 7px; line-height: 1.4; }
+.mod-step { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--solid);
+  border-radius: 10px; padding: 10px 14px; margin: 8px 0 14px; }
+.mod-step-num { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--solid); }
+.mod-step h2 { margin: 2px 0 6px; font-size: 21px; }
+.mod-step p { margin: 4px 0; line-height: 1.4; }
+.mod-step-note { font-size: 14px; color: #7a2418; }
+.mod-how { color: var(--muted); font-size: 14px; line-height: 1.4; margin: 2px 0 10px; }
+.mod-qnum { font-size: 13px; font-weight: 700; color: var(--solid); margin: 0 0 2px; }
+.mod-steps { padding-left: 22px; line-height: 1.45; }
+.mod-steps li { margin-bottom: 4px; }
+.mod-finished { text-align: center; background: #e3f1e8; border-radius: 12px; padding: 12px 14px; margin: 4px 0 12px; }
+.mod-finished h1 { color: var(--solid); margin: 4px 0; font-size: 26px; }
+.mod-finished p { margin: 4px 0; }
