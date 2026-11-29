@@ -56,7 +56,8 @@ SECTION_KINDS = ("vocab", "learn", "reading", "exit")
 SECTION_NAMES = {"vocab": "New words", "learn": "Learn", "reading": "Read", "exit": "Exit ticket"}
 # What a student does in each kind of section, when the lesson file doesn't say.
 SECTION_DO = {
-    "vocab": "Read each new word, what it means and its example sentence. Then answer one question on each word.",
+    "vocab": "One screen for each new word: say it, then press Show me to see what it means and an example. "
+             "After every five words, one question on each.",
     "learn": "Read each page, then answer the questions after it.",
     "reading": "Read the story in the Reader. Tap any word you don't know, and answer every question.",
     "exit": "Answer on your own, with no help. Your answers go to your teacher.",
@@ -163,18 +164,21 @@ def _bare(word):
 
 
 def _vocab_screens(sid, words, all_words, examples=None):
-    """Five words to a page, then a check on each. The "new one" after a miss
-    is the same word the other way round. examples: {latin: {la, en, from}},
-    a word's example sentence and derivatives from the slides."""
+    """A screen for each word -- its dictionary entry first; the meaning, an
+    example sentence and the words that come from it appear one at a time --
+    five words at a time, then a check on each of those five. The "new one"
+    after a miss is the same word the other way round. examples: {latin: {la,
+    en_ex, from}}, a word's example sentence and derivatives from the slides."""
     examples = examples or {}
     out = []
     pool = [w for w in all_words if w.get("en")]
     for start in range(0, len(words), WORDS_PER_PAGE):
         chunk = words[start:start + WORDS_PER_PAGE]
-        out.append({"id": "%s-w%d" % (sid, start), "kind": "words",
-                    "words": [dict({"latin": w["latin"], "entry": w.get("entry") or w["latin"],
-                                    "en": ", ".join(w["en"][:3])}, **(examples.get(w["latin"]) or {}))
-                              for w in chunk]})
+        for k, w in enumerate(chunk):
+            out.append({"id": "%s-w%d" % (sid, start + k), "kind": "word", "n": start + k + 1, "of": len(words),
+                        "last_in_group": k == len(chunk) - 1, "group_size": len(chunk),
+                        "word": dict({"latin": w["latin"], "entry": w.get("entry") or w["latin"],
+                                      "en": ", ".join(w["en"][:3])}, **(examples.get(w["latin"]) or {}))})
         for k, w in enumerate(chunk):
             rnd = random.Random("%s|%s" % (sid, w["latin"]))
             others = [o for o in pool if o["en"][0] != w["en"][0] and o["latin"] != w["latin"]]

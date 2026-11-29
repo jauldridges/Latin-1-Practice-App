@@ -112,9 +112,11 @@ sections:
     title: New words
     minutes: 8
     do: >-
-      Study nine new words: what each means, an example sentence, and English
-      and Spanish words that come from it. Then answer one question on each
-      word, and work out what some English words mean from the Latin.
+      One screen for each of nine new words. Say the word out loud, then press
+      Show me: what it means, an example sentence, and English and Spanish
+      words that come from it appear one at a time. After the first five
+      words, a question on each; then the last four, and a question on each.
+      Last, work out what some English words mean from the Latin.
     why: "You'll meet all nine in today's grammar and story, and on Wednesday's vocabulary quiz."
     words: [prīnceps, imperium, urbs, pāx, tempus, aetās, ōlim, mūtō, regō]
     examples:

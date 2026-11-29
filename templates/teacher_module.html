@@ -54,7 +54,9 @@
   {% for s in sec.screens %}
   <li>
     {% if s.kind == 'page' %}<div class="mod-page small">{{ mod_md(s.text) }}</div>
-    {% elif s.kind == 'words' %}<div class="small">Words: {% for w in s.words %}<em class="la">{{ w.entry }}</em> {{ w.en }}{{ ' · ' if not loop.last }}{% endfor %}</div>
+    {% elif s.kind == 'word' %}<div class="small">New word {{ s.n }} of {{ s.of }}: <em class="la">{{ s.word.entry }}</em> · {{ s.word.en }}
+      {% if s.word.la %}· <em class="la">{{ s.word.la }}</em> “{{ s.word.en_ex }}”{% endif %}{% if s.word['from'] %} · {{ s.word['from'] }}{% endif %}
+      <span class="muted">(revealed one at a time)</span></div>
     {% elif s.kind == 'story' %}<div class="small">Story in the Reader: <a href="{{ url_for('reader_page', slug=s.story) }}"><em class="la">{{ (stories.get(s.story) or {}).get('title', s.story) }}</em></a> (every question answered to move on)</div>
     {% else %}
       {% for c in [s] + ([s.again] if s.again else []) %}

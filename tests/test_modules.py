@@ -208,6 +208,17 @@ class TestChecks(unittest.TestCase):
         run, _ = modules.answer(self.m, run, wrong(c))
         self.assertEqual(modules.back(self.m, run)["pos"], self.m["screens"].index(c))
 
+    def test_a_screen_per_word_then_a_check_on_each_five(self):
+        m = LESSONS["2026-11-30-imperfect"]
+        vocab = next(s for s in m["sections"] if s["kind"] == "vocab")
+        kinds = [("W" if s["kind"] == "word" else "C") for s in vocab["screens"] if s["kind"] in ("word", "check")
+                 and (s["kind"] == "word" or s["id"].split("-")[1].startswith("v"))]
+        self.assertEqual("".join(kinds), "WWWWWCCCCCWWWWCCCC")
+        first = vocab["screens"][0]
+        self.assertEqual((first["n"], first["of"], first["word"]["entry"]), (1, 9, "prīnceps, prīncipis, m."))
+        self.assertEqual(first["word"]["la"], "Augustus est prīnceps Rōmae.")
+        self.assertTrue(vocab["screens"][4]["last_in_group"])
+
     def test_bad_files_say_what_is_wrong(self):
         with self.assertRaisesRegex(ValueError, "isn't one of the options"):
             modules.build({"slug": "t", "sections": [{"kind": "learn", "screens": [
@@ -493,6 +504,13 @@ class TestRoutes(unittest.TestCase):
             page = self.student.get(url).get_data(as_text=True)
             self.assertIn(want, page)
         self.assertIn("Do Now: vocab review", page)
+        run = store.get_setting(self.db, key)
+        run["pos"] = next(i for i, s in enumerate(m["screens"]) if s["kind"] == "word")
+        store.set_setting(self.db, key, run)
+        word = self.student.get(url).get_data(as_text=True)
+        for want in ("New word 1 of 9", "prīnceps, prīncipis, m.", "Show me", "What it means", "In a sentence",
+                     "Words that come from it", "Next word"):
+            self.assertIn(want, word)
         self.assertIn("What to do:", page)
         self.assertIn("Tap the right answer.", page)
 

@@ -1167,3 +1167,22 @@ kbd { border: 1px solid #bbb; border-bottom-width: 2px; border-radius: 4px; padd
 .mod-finished { text-align: center; background: #e3f1e8; border-radius: 12px; padding: 12px 14px; margin: 4px 0 12px; }
 .mod-finished h1 { color: var(--solid); margin: 4px 0; font-size: 26px; }
 .mod-finished p { margin: 4px 0; }
+
+/* A new word, one at a time: the entry, then (on "Show me") the meaning, the
+   example and the derivatives, each sliding in after the last. */
+.mod-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 6px 0 14px; }
+.mod-card-la { font-size: 30px; font-weight: 700; line-height: 1.25; }
+.mod-card-label { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--solid);
+  margin-top: 16px; }
+.mod-card-en { font-size: 24px; margin-top: 2px; }
+.mod-card-ex { font-size: 19px; line-height: 1.45; margin-top: 2px; }
+.mod-card-from { font-size: 18px; margin-top: 2px; }
+.mod-card.mod-js .mod-reveal { display: none; }
+.mod-card.mod-js .mod-reveal.in { display: block; animation: mod-in .9s ease both; }
+@keyframes mod-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .mod-card.mod-js .mod-reveal.in { animation: mod-fade .4s ease both; }
+}
+@keyframes mod-fade { from { opacity: 0; } to { opacity: 1; } }
+/* the lesson's own buttons hide while the word comes in (.bigbtn would show them) */
+.di-form [hidden], .mod-next-note[hidden] { display: none !important; }

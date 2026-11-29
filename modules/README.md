@@ -102,9 +102,12 @@ ticket has no help; at the end of class, screenshot Show my progress and
 email it). Each step's first screen has a "Step 2 of 5" box with `do` and
 `why`; each question has a grey line saying how to answer it.
 
-Vocabulary pages are made from `vocab.yaml`: five words to a page (with the
-teacher's recordings), then a check on each (Latin → English; a miss brings
-English → Latin). Add a week's words to `vocab.yaml` first.
+New words are made from `vocab.yaml` (plus `examples:`): a screen for each
+word, showing its dictionary entry (and 🔊 if recorded); on **Show me** the
+meaning slides in, then the example sentence 2.5 s later, then the words
+that come from it 3.5 s after that, then the Next button. Five words, then a
+check on each of those five (Latin → English; a miss brings English → Latin);
+then the next five. Add a week's words to `vocab.yaml` first.
 
 A flagged answer is saved (no second try), the student is told it was
 flagged, and it shows on their progress page and the teacher's. Keep flags

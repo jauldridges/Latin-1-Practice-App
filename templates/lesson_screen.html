@@ -113,21 +113,68 @@
   {% if scr.image %}<img class="mod-img" src="{{ url_for('static', filename='modules/' ~ scr.image) }}" alt="">{% endif %}
   <button class="bigbtn" type="submit" name="v" value="next">Next</button>
 
-{% elif scr.kind == 'words' %}
-  <p class="di-prompt">Learn these words.</p>
-  {% set ns = namespace(heard=false) %}{% for w in scr.words %}{% if say_url(w.latin) %}{% set ns.heard = true %}{% endif %}{% endfor %}
-  <p class="mod-how">Say each Latin word out loud, then read what it means and its example.{% if ns.heard %} Tap 🔊 to
-    hear a word.{% endif %} When you're ready, press the button at the bottom: you'll get one question on each word.</p>
-  <ul class="mod-words">
-    {% for w in scr.words %}{% set src = say_url(w.latin) %}
-    <li><span class="mod-word-la la">{{ w.entry }}</span>
-      {% if src %}<button type="button" class="minibtn say" data-src="{{ src }}" aria-label="Hear {{ w.latin }}">🔊</button>{% endif %}
-      <span class="mod-word-en">{{ w.en }}</span>
-      {% if w.la %}<span class="mod-word-ex"><em class="la">{{ w.la }}</em>{% if w.en_ex %} “{{ w.en_ex }}”{% endif %}</span>{% endif %}
-      {% if w['from'] %}<span class="mod-word-from small muted">In English and Spanish: {{ w['from'] }}</span>{% endif %}</li>
-    {% endfor %}
-  </ul>
-  <button class="bigbtn" type="submit" name="v" value="next">I've studied them: quiz me</button>
+{% elif scr.kind == 'word' %}{% set w = scr.word %}{% set src = say_url(w.latin) %}
+  <p class="mod-qnum">New word {{ scr.n }} of {{ scr.of }}</p>
+  <p class="mod-how" id="mod-word-how">Say the word out loud, every part of it.{% if src %} Tap 🔊 to hear it.{% endif %}
+    Then press <strong>Show me</strong>: what it means, an example, and English words that come from it appear one at
+    a time.</p>
+  <div class="mod-card" id="mod-card">
+    <div class="mod-card-la la">{{ w.entry }}
+      {% if src %}<button type="button" class="minibtn say" data-src="{{ src }}" aria-label="Hear {{ w.latin }}">🔊</button>{% endif %}</div>
+    <div class="mod-reveal" data-after="0">
+      <div class="mod-card-label">What it means</div>
+      <div class="mod-card-en">{{ w.en }}</div>
+    </div>
+    {% if w.la %}
+    <div class="mod-reveal" data-after="2500">
+      <div class="mod-card-label">In a sentence</div>
+      <div class="mod-card-ex"><em class="la">{{ w.la }}</em>{% if w.en_ex %}<div>“{{ w.en_ex }}”</div>{% endif %}</div>
+    </div>
+    {% endif %}
+    {% if w['from'] %}
+    <div class="mod-reveal" data-after="{{ 6000 if w.la else 2500 }}">
+      <div class="mod-card-label">Words that come from it</div>
+      <div class="mod-card-from">{{ w['from'] }}</div>
+    </div>
+    {% endif %}
+  </div>
+  <button type="button" class="bigbtn" id="mod-show" hidden>Show me</button>
+  <button class="bigbtn" type="submit" name="v" value="next" id="mod-next">
+    {%- if scr.last_in_group %}Quiz me on {{ 'these ' ~ scr.group_size ~ ' words' if scr.group_size > 1 else 'this word' }}{% else %}Next word{% endif -%}
+  </button>
+  {% if scr.last_in_group %}<p class="small muted mod-next-note" id="mod-next-note">Next: one question on each of the
+    {{ scr.group_size }} words you just studied.</p>{% endif %}
+  <script>
+  // The meaning, the example and the derivatives come in one at a time once
+  // the student asks, slowly enough to read each. Without JavaScript all of it
+  // simply shows.
+  (function () {
+    var card = document.getElementById('mod-card'), show = document.getElementById('mod-show'),
+        next = document.getElementById('mod-next'), note = document.getElementById('mod-next-note');
+    if (!card || !show) return;
+    var parts = card.querySelectorAll('.mod-reveal');
+    card.classList.add('mod-js');
+    show.hidden = false; next.hidden = true; if (note) note.hidden = true;
+    show.focus({preventScroll: true});
+    show.addEventListener('click', function () {
+      show.hidden = true;
+      var last = 0;
+      Array.prototype.forEach.call(parts, function (p) {
+        var at = Number(p.getAttribute('data-after') || 0);
+        last = Math.max(last, at);
+        setTimeout(function () {
+          p.classList.add('in');
+          p.scrollIntoView({block: 'nearest', behavior: 'smooth'});   // on a small screen, keep it in view
+        }, at);
+      });
+      setTimeout(function () {
+        next.hidden = false; if (note) note.hidden = false;
+        next.focus({preventScroll: true});
+        next.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+      }, last + 1500);
+    });
+  })();
+  </script>
 
 {% elif scr.kind == 'story' %}
   <h2 class="la">{{ story.title }}</h2>
