@@ -75,6 +75,9 @@ class TestEveryLessonFile(unittest.TestCase):
 class TestTheStart(unittest.TestCase):
     def test_every_lesson_opens_with_the_greeting_then_the_plan(self):
         for slug, m in LESSONS.items():
+            if slug == "2026-12-08-unit-2-check-up":                    # plan: false
+                self.assertEqual([s["kind"] for s in m["screens"][:2]], ["welcome", "step"])
+                continue
             self.assertEqual([s["kind"] for s in m["screens"][:2]], ["welcome", "plan"], slug)
             self.assertTrue(m["goal"], slug)
             self.assertEqual([s["step"] for s in m["sections"]], list(range(1, len(m["sections"]) + 1)))

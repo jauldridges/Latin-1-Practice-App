@@ -12,6 +12,7 @@ date: 2026-11-30                      # the class day it replaces
 week: 2026-11-30                      # Monday of that week
 source: "Week 14 class packet, Day 1; slide deck"
 teacher: Magister Sullivan             # how the lesson names the teacher ("email it to ...")
+plan: false                           # optional: no "how a self-paced lesson works" screen
 goal: "You will be able to ..."       # the slides' Goal for the Day: on the first screen
 intro: "One or two sentences on the student's home-screen card."
 

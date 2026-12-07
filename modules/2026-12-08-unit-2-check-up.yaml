@@ -5,6 +5,7 @@ week: '2026-12-07'
 source: Week 16 Unit 2 review
 teacher: Magister Sullivan
 goal: You will be able to find which Unit 2 skills are solid and which are shaky.
+plan: false          # no "how a self-paced lesson works" screen: the first page says how this one works
 intro: Start here. Two questions on each of the nine skills, then you’ll know which Review lessons to open.
 sections:
 - kind: learn

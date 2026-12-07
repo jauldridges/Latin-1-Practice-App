@@ -385,6 +385,9 @@ def build(raw, words_by_week=None, all_words=(), stories=None):
     # then the plan and how a self-paced lesson works.
     m["start"] = {"id": "s0", "kind": "start", "title": "Start", "why": "", "do": "", "stories": [],
                   "screens": [{"id": "s0-welcome", "kind": "welcome"}, {"id": "s0-plan", "kind": "plan"}]}
+    if raw.get("plan") is False:
+        # a lesson whose own first page says how it works (the Unit 2 Check-up)
+        m["start"]["screens"].pop()
     for i, sec in enumerate(m["sections"]):
         sec["step"] = i + 1
         # each step opens on a screen of its own: Step 3 of 5, what to do, why
