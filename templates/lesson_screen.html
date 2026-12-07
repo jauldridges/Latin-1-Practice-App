@@ -31,7 +31,8 @@
     <h2>{{ sec.title }}</h2>
     <p><strong>What to do:</strong> {{ mod_md(sec.do) | replace('<p>', '') | replace('</p>', '') | safe }}</p>
     {% if sec.why %}<p><strong>Why:</strong> {{ mod_md(sec.why) | replace('<p>', '') | replace('</p>', '') | safe }}</p>{% endif %}
-    {% if sec.kind == 'exit' %}<p class="mod-step-note">No help on the exit ticket, and no second tries: each answer is
+    {# the warning is about writing in your own words: only on an exit ticket that asks for writing #}
+    {% if sec.kind == 'exit' and sec.screens | selectattr('type', 'equalto', 'written') | list %}<p class="mod-step-note">No help on the exit ticket, and no second tries: each answer is
       saved as soon as you send it. Use your own words.</p>{% endif %}
     {% if sec.minutes %}<p class="small muted">About {{ sec.minutes }} minutes.</p>{% endif %}
   </div>

@@ -839,6 +839,16 @@ class TestRoutes(unittest.TestCase):
         page = self.teacher.get("/teacher/self-paced").get_data(as_text=True)
         self.assertIn("🎙 1 of %d recorded" % len(clips), page)
 
+    def test_the_red_warning_only_where_students_write(self):
+        self.teacher.post("/teacher/student-mode")
+        for slug, shown in (("2026-11-30-imperfect", True), ("2026-12-08-unit-2-check-up", False)):
+            m = self.server._MODULES[slug]
+            run = modules.new_run()
+            run["pos"] = m["screens"].index(m["by_id"][next(s for s in m["sections"] if s["kind"] == "exit")["id"] + "-step"])
+            store.set_setting(self.db, modules.run_key(store.DEMO_STUDENT, slug), run)
+            page = self.teacher.get("/lessons/" + slug).get_data(as_text=True)
+            self.assertEqual("mod-step-note" in page, shown, slug)
+
     def test_a_stale_page_answers_nothing(self):
         self.publish()
         self.student.get("/lessons/sample-ablative")
