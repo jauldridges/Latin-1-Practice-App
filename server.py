@@ -4145,12 +4145,15 @@ def teacher_modules():
     pub = modules_published(db)
     roster = [r["student_id"] for r in store.roster(db, active_only=True)]
     rows = []
+    versions = _audio_versions()
     for m in sorted(_MODULES.values(), key=lambda m: (m["date"], m["slug"]), reverse=True):
         runs = [store.get_setting(db, modules.run_key(sid, m["slug"])) for sid in roster]
+        keys = [c["key"] for c in modules.clips(m)]                 # what its Record it page lists
         rows.append({"m": m, "published": m["slug"] in pub, "problems": modules.problems(m, _READINGS),
                      "publish_at": module_schedule(db).get(m["slug"], ""),
                      "publish_at_ts": _at(module_schedule(db).get(m["slug"], "")),
-                     "started": sum(1 for r in runs if r), "finished": sum(1 for r in runs if r and r.get("finished"))})
+                     "started": sum(1 for r in runs if r), "finished": sum(1 for r in runs if r and r.get("finished")),
+                     "clips": len(keys), "recorded": sum(1 for k in keys if k in versions)})
     return render_template("teacher_modules.html", rows=rows, email=module_email(db),
                            file_problems=_MODULE_PROBLEMS, n_students=len(roster))
 

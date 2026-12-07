@@ -25,6 +25,12 @@
   <h2>{{ m.title }}</h2>
   <p class="small">{{ m.sections | length }} sections, {{ m.screens | length }} screens ·
     {{ r.started }} of {{ n_students }} students started, {{ r.finished }} finished</p>
+  {% if r.clips %}{% set pct = (100 * r.recorded / r.clips) | round | int %}
+  <div class="mod-rec">
+    <div class="small"><strong>🎙 {{ r.recorded }} of {{ r.clips }} recorded</strong>{% if r.recorded == r.clips %} · all done{% endif %}</div>
+    <div class="mod-rec-bar" role="img" aria-label="{{ pct }}% recorded"><span style="width:{{ pct }}%"></span></div>
+  </div>
+  {% endif %}
   {% if r.problems %}<div class="flags small"><ul>{% for p in r.problems %}<li>{{ p }}</li>{% endfor %}</ul></div>{% endif %}
   {% if not r.published or r.publish_at %}
   <form method="post" class="mod-schedule">

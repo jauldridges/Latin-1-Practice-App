@@ -828,6 +828,14 @@ class TestRoutes(unittest.TestCase):
         r = self.student.get("/drill/session?week=%s&direction=la_en" % weeks)
         self.assertEqual(r.status_code, 200)
 
+    def test_the_lesson_list_says_how_much_is_recorded(self):
+        clips = modules.clips(self.m)
+        page = self.teacher.get("/teacher/self-paced").get_data(as_text=True)
+        self.assertIn("🎙 0 of %d recorded" % len(clips), page)
+        store.save_word_audio(self.db, clips[0]["key"], "audio/wav", b"RIFF0000WAVEdata")
+        page = self.teacher.get("/teacher/self-paced").get_data(as_text=True)
+        self.assertIn("🎙 1 of %d recorded" % len(clips), page)
+
     def test_a_stale_page_answers_nothing(self):
         self.publish()
         self.student.get("/lessons/sample-ablative")
