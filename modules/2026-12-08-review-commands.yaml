@@ -1,0 +1,125 @@
+slug: 2026-12-08-review-commands
+title: 'Review 5: Commands'
+date: '2026-12-08'
+week: '2026-12-07'
+source: Week 16 Unit 2 review
+teacher: Magister Sullivan
+goal: You will be able to read commands, including *dīc, dūc, fac, fer* and *nōlī, nōlīte*.
+intro: 'Skill 5 on your tracker: do it! don’t do it!'
+sections:
+- kind: learn
+  title: Remember the rule
+  minutes: 3
+  do: Read the rule and the example. Tap Next when you can say the rule in your own words.
+  why: One clear rule makes every question after it easier.
+  screens:
+  - page: |
+      ## Commands
+      - One person: the infinitive minus *-re*. *vocā! monē! mitte! audī!*
+      - More than one: add *-te*. *vocāte! monēte! mittite! audīte!*
+      - Four short ones: **dīc! dūc! fac! fer!** (plural *dīcite, dūcite, facite, ferte*).
+      - **Don’t!** *nōlī* (one person) or *nōlīte* (more than one) + infinitive: *Nōlī pugnāre!* “Don’t fight!”
+      - The person spoken to is in the vocative: *Mārce, puerī, fīlī*.
+- kind: learn
+  title: Practice
+  minutes: 7
+  do: Answer each question. A miss shows the right answer, then gives you a new one.
+  why: Pulling the answer out of your memory is what makes it stick.
+  screens:
+  - check: choice
+    ask: Choose the best translation.
+    latin: Nōlīte pugnāre, puerī!
+    options:
+    - Boys, don’t fight!
+    - Boys, fight!
+    - The boys are not fighting.
+    answer: Boys, don’t fight!
+    explain: '*nōlīte* + infinitive: “don’t!” to more than one.'
+    again:
+      ask: Choose the best translation.
+      latin: Nōlīte urbem relinquere, amīcī!
+      options:
+      - Don’t leave the city, friends!
+      - Friends, leave the city!
+      - The friends don’t leave.
+      answer: Don’t leave the city, friends!
+      explain: '*nōlīte* + infinitive.'
+  - check: choice
+    ask: Choose the best translation.
+    latin: Fer aquam, fīlia!
+    options:
+    - Carry the water, daughter!
+    - She carries water.
+    - Daughter, don’t carry water!
+    answer: Carry the water, daughter!
+    explain: '*Fer* is the short command of *ferō*.'
+  - check: choice
+    ask: The mother speaks to one daughter. Which command fits?
+    latin: Māter fīliae clāmat, “______, fīlia!”
+    options:
+    - Venī
+    - Venīte
+    - Venit
+    answer: Venī
+    explain: 'One person: *Venī!*'
+    again:
+      ask: The teacher speaks to the whole class. Which fits?
+      latin: Magister clāmat, “______, discipulī!”
+      options:
+      - Audīte
+      - Audī
+      - Audit
+      answer: Audīte
+      explain: 'More than one: add *-te*.'
+  - check: match
+    ask: Match each command to its meaning.
+    pairs:
+    - - Dīc!
+      - Say!
+    - - Dūc!
+      - Lead!
+    - - Fac!
+      - Do!
+    - - Fer!
+      - Carry!
+  - check: tap
+    ask: Tap the person being spoken to.
+    latin: Dūc equōs ad agrum, Mārce!
+    answer: Mārce
+    explain: '*Mārce* is vocative: Marcus is being told.'
+- kind: exit
+  title: Exit ticket
+  minutes: 2
+  do: Three questions, no help. Then mark this skill ✓ or ✗ on your tracker.
+  why: This tells you whether the skill is solid before the exam.
+  screens:
+  - check: choice
+    ask: Choose the best translation.
+    latin: Dūc equōs ad agrum, Mārce!
+    options:
+    - Lead the horses to the field, Marcus!
+    - Marcus leads the horses to the field.
+    - Don’t lead the horses, Marcus!
+    - Marcus, lead the horse!
+    answer: Lead the horses to the field, Marcus!
+    explain: '*Dūc* is a command to one person.'
+  - check: choice
+    ask: Which fits? A father speaks to one son.
+    latin: Pater fīliō dīcit, “______, fīlī!”
+    options:
+    - Nōlī pugnāre
+    - Nōlīte pugnāre
+    - Nōn pugnat
+    - Pugnāre
+    answer: Nōlī pugnāre
+    explain: 'One person: *nōlī* + infinitive.'
+  - check: choice
+    ask: Choose the best translation.
+    latin: Dīc mihi fābulam, avia!  (avia = grandmother)
+    options:
+    - Tell me a story, Grandmother!
+    - Grandmother tells me a story.
+    - Grandmother, don’t tell a story!
+    - Tell me stories, grandmothers!
+    answer: Tell me a story, Grandmother!
+    explain: '*Dīc* is a command.'

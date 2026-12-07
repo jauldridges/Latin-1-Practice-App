@@ -1,0 +1,206 @@
+slug: 2026-12-08-unit-2-check-up
+title: Unit 2 Check-up
+date: '2026-12-08'
+week: '2026-12-07'
+source: Week 16 Unit 2 review
+teacher: Magister Sullivan
+goal: You will be able to find which Unit 2 skills are solid and which are shaky.
+intro: Start here. Two questions on each of the nine skills, then you’ll know which Review lessons to open.
+sections:
+- kind: learn
+  title: How the check-up works
+  minutes: 1
+  do: Read how it works, then tap Next.
+  why: Knowing your weak spots tells you what to practice.
+  screens:
+  - page: |
+      ## Unit 2 Check-up
+      - 18 questions: two on each skill. Each question names its skill.
+      - No help on these. Do your best.
+      - At the end you’ll see every answer beside the right one.
+      - On your tracker, mark ✗ for every skill where you missed a question. Then open that skill’s **Review** lesson.
+- kind: exit
+  title: Check-up
+  minutes: 10
+  do: 'Answer all 18. Then mark your tracker: one ✗ for each skill you missed.'
+  why: This shows you which Review lessons to do first.
+  screens:
+  - check: choice
+    lead: 'Skill 1: The genitive'
+    ask: What does the underlined word mean?
+    latin: Fīlia agricolae equum spectat.
+    underline: "agricolae"
+    options:
+    - of the farmer
+    - to the farmer
+    - the farmers
+    - by the farmer
+    answer: of the farmer
+  - check: choice
+    lead: 'Skill 1: The genitive'
+    ask: What does it mean?
+    latin: Puer satis aquae nōn habet.
+    options:
+    - enough water
+    - the water’s enough
+    - to the water
+    - many waters
+    answer: enough water
+  - check: choice
+    lead: 'Skill 2: The dative'
+    ask: What does *puellae* mean here?
+    latin: Nauta puellae dōnum dat.
+    options:
+    - to the girl
+    - the girls
+    - of the girl
+    - with the girl
+    answer: to the girl
+  - check: choice
+    lead: 'Skill 2: The dative'
+    ask: Choose the best translation.
+    latin: Mīlitēs ducī pārent.
+    options:
+    - The soldiers obey the general.
+    - The general obeys the soldiers.
+    - The soldiers prepare the general.
+    - The soldiers of the general obey.
+    answer: The soldiers obey the general.
+  - check: choice
+    lead: 'Skill 3: Third declension'
+    ask: What does *mīlitum* mean?
+    latin: Rēx nōmina mīlitum scrībit.
+    options:
+    - of the soldiers
+    - the soldier
+    - to the soldiers
+    - soldiers (Subject)
+    answer: of the soldiers
+  - check: choice
+    lead: 'Skill 3: Third declension'
+    ask: Choose the best translation.
+    latin: Lēx rēgis est bona.
+    options:
+    - The king’s law is good.
+    - The law is good for the king.
+    - The laws of the kings are good.
+    - The king is a good law.
+    answer: The king’s law is good.
+  - check: choice
+    lead: 'Skill 4: Adjectives'
+    ask: Choose the adjective that agrees.
+    latin: Mātrem ______ laudāmus.  (good)
+    options:
+    - bonam
+    - bonem
+    - bona
+    - bonum
+    answer: bonam
+  - check: choice
+    lead: 'Skill 4: Adjectives'
+    ask: Choose the adjective that agrees.
+    latin: Omnēs mīlitēs ducī ______ pārent.  (brave)
+    options:
+    - fortī
+    - fortem
+    - fortis
+    - fortibus
+    answer: fortī
+  - check: choice
+    lead: 'Skill 5: Commands'
+    ask: Choose the best translation.
+    latin: Nōlīte pugnāre, puerī!
+    options:
+    - Boys, don’t fight!
+    - Boys, fight!
+    - The boys are not fighting.
+    - The boys don’t want to fight.
+    answer: Boys, don’t fight!
+  - check: choice
+    lead: 'Skill 5: Commands'
+    ask: Choose the best translation.
+    latin: Fer aquam, fīlia!
+    options:
+    - Carry the water, daughter!
+    - She carries water.
+    - Daughter, don’t carry water!
+    - The daughter carries water.
+    answer: Carry the water, daughter!
+  - check: choice
+    lead: 'Skill 6: Four conjugations'
+    ask: Choose the verb.
+    latin: Mīlitēs verba ducis ______.  (hear)
+    options:
+    - audiunt
+    - audit
+    - audīmus
+    - audī
+    answer: audiunt
+  - check: choice
+    lead: 'Skill 6: Four conjugations'
+    ask: Which verb is fourth conjugation?
+    options:
+    - veniunt
+    - mittunt
+    - dūcunt
+    - scrībunt
+    answer: veniunt
+  - check: choice
+    lead: 'Skill 7: The ablative'
+    ask: What does the underlined phrase mean?
+    latin: Puella in silvam venit.
+    underline: "in silvam"
+    options:
+    - into the forest
+    - in the forest
+    - out of the forest
+    - near the forest
+    answer: into the forest
+  - check: choice
+    lead: 'Skill 7: The ablative'
+    ask: What does *verbīs* mean?
+    latin: Poēta verbīs vincit.
+    options:
+    - with words
+    - to the words
+    - the words
+    - of the words
+    answer: with words
+  - check: choice
+    lead: 'Skill 8: Past and future'
+    ask: What does *mūtābat* mean?
+    latin: Augustus urbem mūtābat.
+    options:
+    - was changing
+    - changes
+    - will change
+    - has changed
+    answer: was changing
+  - check: choice
+    lead: 'Skill 8: Past and future'
+    ask: Choose the form that means “they will be.”
+    latin: Mox poētae clārī ______.
+    options:
+    - erunt
+    - erant
+    - sunt
+    - erat
+    answer: erunt
+  - check: choice
+    lead: 'Skill 9: The Roman World'
+    ask: Marius and Cicero were both a *homō novus*. What does that mean?
+    options:
+    - a patrician from an old family
+    - the first man in his family to become consul
+    - a general who marched on Rome
+    - a soldier with no land
+    answer: the first man in his family to become consul
+  - check: choice
+    lead: 'Skill 9: The Roman World'
+    ask: Cleopatra was the queen of
+    options:
+    - Greece
+    - Carthage
+    - Egypt
+    - Gaul
+    answer: Egypt

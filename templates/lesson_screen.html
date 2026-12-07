@@ -50,6 +50,7 @@
   {% if c.focus %}<div class="mod-focus">{{ c.focus }}</div>{% endif %}
   {% if c.show %}{% set src = mod_say_src(c.show) if c.latin else '' %}
   <div class="di-show {{ 'la' if c.latin }} {{ 'mod-hint' if c.focus }}">{{ mod_md(c.show) if not c.latin else mod_md('*' ~ c.show ~ '*') }}
+    {% if c.note %}<span class="mod-latin-note">({{ c.note }})</span>{% endif %}
     {% if src %}<button type="button" class="minibtn say" data-src="{{ src }}" aria-label="Listen">🔊</button>{% endif %}</div>{% endif %}
 {% endmacro %}
 
@@ -153,8 +154,9 @@
 {% elif scr.kind == 'page' %}
   {% set src = mod_say_src(scr.text) %}
   {% if src %}<button type="button" class="minibtn say mod-listen" data-src="{{ src }}">🔊 Listen</button>{% endif %}
+  {% set img = mod_image(scr.image) %}
+  {% if img %}<img class="mod-img" src="{{ img }}" alt="">{% endif %}
   <div class="mod-page">{{ mod_md(scr.text) }}</div>
-  {% if scr.image %}<img class="mod-img" src="{{ url_for('static', filename='modules/' ~ scr.image) }}" alt="">{% endif %}
   {% if scr.reveal %}
   <div class="mod-revealbox" id="mod-card">
     {% for piece in scr.reveal %}
@@ -230,14 +232,14 @@
   <button class="bigbtn" type="submit" name="v" value="next" id="mod-next">{{ 'Next sentence' if scr.n < scr.of else 'Next' }}</button>
 
 {% elif scr.kind == 'review' %}{% set marked = review | selectattr('right', 'ne', None) | list %}
-  <h2 class="mod-lead">Your exit ticket, checked</h2>
+  <h2 class="mod-lead">{{ sec.title }}: your answers, checked</h2>
   <p class="mod-how">Your answers are saved: you can't change them now. Here is each one beside the right answer.
     {% if marked %}You got <strong>{{ marked | selectattr('right') | list | length }} of {{ marked | length }}</strong> right.{% endif %}
-    {{ m.teacher }} reads your written answers.</p>
+    {% if review | selectattr('type', 'equalto', 'written') | list %}{{ m.teacher }} reads your written answers.{% endif %}</p>
   {% for r in review %}
   <div class="mod-review {{ 'mod-review-right' if r.right else ('mod-review-wrong' if r.right == False else 'mod-review-written') }}">
     <div class="mod-review-head"><span class="mod-review-mark">{{ '✓' if r.right else ('✗' if r.right == False else '✎') }}</span>
-      <span class="small muted">Question {{ loop.index }}</span></div>
+      <span class="small muted">Question {{ loop.index }}{% if r.lead %} · <strong>{{ mod_md(r.lead) | replace('<p>', '') | replace('</p>', '') | safe }}</strong>{% endif %}</span></div>
     <p class="mod-review-ask">{{ mod_md(r.ask) | replace('<p>', '') | replace('</p>', '') | safe }}</p>
     {{ show_latin(r) }}
     {% if r.type == 'match' %}
@@ -252,6 +254,7 @@
           <div>{% if r.type == 'written' %}{{ r.correct }}{% else %}{{ mod_md(r.correct) | replace('<p>', '') | replace('</p>', '') | safe }}{% endif %}</div></div>
       </div>
     {% endif %}
+    {% if r.explain and r.type != 'written' %}<div class="mod-review-why">{{ mod_md(r.explain) | replace('<p>', '') | replace('</p>', '') | safe }}</div>{% endif %}
   </div>
   {% endfor %}
   <button class="bigbtn" type="submit" name="v" value="next">Finish: show my progress</button>
@@ -305,7 +308,7 @@
   {% if scr.lead %}<h2 class="mod-lead">{{ mod_md(scr.lead) | replace('<p>', '') | replace('</p>', '') | safe }}</h2>{% endif %}
   {% if scr.story_q %}<p class="mod-qnum">A question on the story{% if scr.look %}: sentence{{ 's' if scr.look | length > 1 }} {{ scr.look | join(' and ') }}{% endif %}</p>{% endif %}
   {% if in_exit %}{% set exit_checks = sec.screens | selectattr('kind', 'equalto', 'check') | list %}
-  <p class="mod-qnum">Exit ticket · question {{ (exit_checks | map(attribute='id') | list).index(scr.id) + 1 }} of {{ exit_checks | length }}</p>{% endif %}
+  <p class="mod-qnum">{{ sec.title }} · question {{ (exit_checks | map(attribute='id') | list).index(scr.id) + 1 }} of {{ exit_checks | length }}</p>{% endif %}
   <p class="di-prompt">{{ mod_md(scr.ask) | replace('<p>', '') | replace('</p>', '') | safe }}</p>
   <p class="mod-how">{% if scr.type == 'match' %}For each one on the left, tap what it matches on the right. Then press Check.
     {% elif scr.type == 'choice' %}Tap the right answer.

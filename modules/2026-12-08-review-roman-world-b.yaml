@@ -1,0 +1,244 @@
+slug: 2026-12-08-review-roman-world-b
+title: 'Review 9B: Rome in Comics, Caesar to Augustus'
+date: '2026-12-08'
+week: '2026-12-07'
+source: Week 16 Unit 2 review
+teacher: Magister Sullivan
+goal: You will be able to tell the Unit 2 stories from Caesar to Marcellus, and say why Romans told them.
+intro: 'Skill 9 on your tracker, part B: eight comics, from Caesar to Marcellus.'
+sections:
+- kind: learn
+  title: How to read the comics
+  minutes: 1
+  do: Read how it works, then tap Next.
+  why: Knowing what to look for makes each comic faster to read.
+  screens:
+  - page: |
+      ## Rome in Comics
+      - Each comic has four panels. Read the numbered lines under the picture to match each panel.
+      - The last line says **why Romans told the story**. That line matters most.
+      - After each comic, one question. A miss shows the right answer.
+      - Comics 11–18: Caesar to Marcellus.
+- kind: learn
+  title: Comics
+  minutes: 10
+  do: Read each comic, then answer its question.
+  why: The Roman World is 8 of the 40 questions on the exam.
+  screens:
+  - page: |
+      ## 11. Caesar Ignores the Warnings
+      *Fābula dē Caesare*
+
+      **1.** In 49 BCE Caesar led his army across the Rubicon, a small river at the edge of Italy. He fought a civil war against Pompey and won.
+
+      **2.** In 44 BCE Caesar was named dictator for life. Many senators feared he wanted to be king.
+
+      **3.** A priest named Spurinna warned him. His wife Calpurnia had a terrible dream and begged him to stay home. **Spurinna:** “Beware the Ides of March!”
+
+      **4.** On the way, someone handed him a note about the plot. He never read it.
+
+      > **Why it matters:** Romans told it to show a man so sure of his power that he would not listen.
+    image: comics/comic-11-caesar-warnings.png
+  - check: choice
+    ask: Which one was NOT a warning to Caesar?
+    options:
+    - the priest Spurinna
+    - Calpurnia’s dream
+    - a letter from Pompey
+    - a note handed to him in the street
+    answer: a letter from Pompey
+    explain: Pompey had died in 48 BCE. The other three were all warnings.
+  - page: |
+      ## 12. The Ides of March
+      *Fābula dē Īdibus Mārtiīs*
+
+      **1.** March 15, 44 BCE. About sixty senators had joined a plot. Their leaders were Brutus and Cassius. They called themselves liberators.
+
+      **2.** One of them handed Caesar a petition. While he read it, the others surrounded him.
+
+      **3.** Caesar was stabbed 23 times and fell at the foot of Pompey’s statue. (A Roman writer says his last words were in Greek: “You too, child?”) **Caesar:** “Et tū, Brūte? You too, Brutus?”
+
+      **4.** Antony read Caesar’s will to the people: Caesar had left them money and gardens. The people turned on the killers.
+
+      > **Why it matters:** Romans told it to ask: did killing Caesar save the Republic? It didn’t. More civil war came.
+    image: comics/comic-12-ides-of-march.png
+  - check: choice
+    ask: Why did the conspirators call themselves “liberators”?
+    options:
+    - They had freed Caesar’s slaves.
+    - They believed they were freeing Rome from a king.
+    - They had escaped from prison.
+    - They freed Pompey from Egypt.
+    answer: They believed they were freeing Rome from a king.
+    explain: They thought Caesar wanted to be king. To them, killing him set Rome free.
+  - page: |
+      ## 13. Octavian, Caesar’s Heir
+      *Fābula dē Octāviō*
+
+      **1.** Gaius Octavius was 18 when Caesar died. In his will, Caesar adopted him as his son. He took the name Caesar; historians call him Octavian.
+
+      **2.** **His mother:** “It’s too dangerous. Don’t go to Rome!”
+
+      **3.** Caesar’s soldiers followed the name of Caesar. **Antony:** “You’re just a boy who knows nothing!”
+
+      **4.** Octavian, Antony, and Lepidus agreed to share power. In 42 BCE they defeated Brutus and Cassius at Philippi.
+
+      > **Why it matters:** Romans told it to show that a name could be stronger than an army.
+    image: comics/comic-13-octavian.png
+  - check: choice
+    ask: What did Caesar’s will do for Octavian?
+    options:
+    - It made him king of Egypt.
+    - It gave him Pompey’s ships.
+    - It made him consul for life.
+    - It adopted him as Caesar’s son.
+    answer: It adopted him as Caesar’s son.
+    explain: Caesar adopted his great-nephew in his will, so Octavian carried the name Caesar.
+  - page: |
+      ## 14. Antony, Cleopatra, and Actium
+      *Fābula dē Antōniō et Cleopātrā; Fābula dē Actiō*
+
+      **1.** Antony took charge of the rich East. Cleopatra, queen of Egypt, sailed to meet him in a golden ship. He followed her to Alexandria.
+
+      **2.** But Antony was married to Octavia, Octavian’s sister, and he left her for Cleopatra. Octavian read Antony’s will to the Senate. Rome declared war on Cleopatra.
+
+      **3.** 31 BCE, at Actium. Octavian’s admiral Agrippa beat Antony’s big ships with small, fast ones.
+
+      **4.** Cleopatra fled. Antony left his men and sailed after her.
+
+      > **Why it matters:** Romans told it as the battle that ended the civil wars, and as a war against a foreign queen instead of against Romans.
+    image: comics/comic-14-actium.png
+  - check: choice
+    ask: Who was Octavia?
+    options:
+    - Octavian’s sister and Antony’s wife
+    - Cleopatra’s daughter
+    - Antony’s mother
+    - a queen of Egypt
+    answer: Octavian’s sister and Antony’s wife
+    explain: Antony left Octavia, Octavian’s sister, for Cleopatra.
+  - page: |
+      ## 15. Alexandria
+      *Fābula dē Alexandrīā*
+
+      **1.** A year later Octavian came to Alexandria. Antony’s soldiers went over to him. Then a false message came: “Cleopatra is dead!”
+
+      **2.** Antony did not want to live without her. He killed himself with his own sword and died in Cleopatra’s arms.
+
+      **3.** Octavian wanted to lead Cleopatra through Rome in his triumph. She would not let him. A snake was brought to her in a basket of figs.
+
+      **4.** Egypt became a Roman province. Octavian’s poets wrote the story. Who tells Cleopatra’s side?
+
+      > **Why it matters:** Romans told it to make Octavian the hero. But we only have his side of the story.
+    image: comics/comic-15-alexandria.png
+  - check: choice
+    ask: Why do we mostly hear Octavian’s side of this story?
+    options:
+    - Cleopatra could not read or write.
+    - Egypt had no writers.
+    - His friends and poets wrote it down.
+    - Antony wrote the whole story.
+    answer: His friends and poets wrote it down.
+    explain: The winners wrote the history. Cleopatra spoke several languages, but her side was not kept.
+  - page: |
+      ## 16. Augustus
+      *Fābula dē Augustō*
+
+      **1.** Octavian told the Senate he was giving the Republic back to the Senate and the people of Rome.
+
+      **2.** The Senate thanked him with a new name: Augustus, “the revered one.”
+
+      **3.** Rome still had consuls, a Senate, and elections. But Augustus kept the army and the money. He called himself prīnceps, “first citizen,” never king.
+
+      **4.** He ruled for more than 40 years, until 14 CE. Historians call this the start of the Roman Empire.
+
+      > **Why it matters:** Romans told it the way Augustus did: he saved the Republic. Many historians say he ended it.
+    image: comics/comic-16-augustus.png
+  - check: choice
+    ask: Augustus called himself *prīnceps*. What does it mean?
+    options:
+    - king
+    - first citizen
+    - god
+    - dictator for life
+    answer: first citizen
+    explain: He avoided “king.” Caesar had been killed for acting like one.
+  - page: |
+      ## 17. Maecenas and the Poets
+      *Fābula dē Maecēnāte et Poētīs; Fābula dē Iove et Venere*
+
+      **1.** Augustus’s rich friend Maecenas loved poetry. He gave money, land, and houses to the best poets, especially Vergil and Horace.
+
+      **2.** Horace got a farm in the Sabine hills. He wrote about it for the rest of his life.
+
+      **3.** Vergil spent about ten years on the Aeneid, a long poem about Aeneas, a Trojan hero and ancestor of the Romans.
+
+      **4.** In the poem, Venus asks why her son Aeneas must suffer. Jupiter tells her the future of Rome, all the way to Augustus.
+
+      > **Why it matters:** The poets got support. Augustus got poems that made his rule look like fate. Today a rich supporter of artists is still called a Maecenas (Spanish: mecenas).
+    image: comics/comic-17-maecenas-poets.png
+  - check: choice
+    ask: In the Aeneid, what does Jupiter tell Venus?
+    options:
+    - that Troy will win the war
+    - that Aeneas must go home to Troy
+    - that Venus must leave Olympus
+    - the future of Rome, all the way to Augustus
+    answer: the future of Rome, all the way to Augustus
+    explain: Jupiter’s promise made Augustus’s rule part of the gods’ plan.
+  - page: |
+      ## 18. Marcellus
+      *Fābula dē Marcellō*
+
+      **1.** Augustus had no son. His nephew Marcellus, son of his sister Octavia, married Augustus’s daughter Julia. Many Romans thought he would rule next.
+
+      **2.** In 23 BCE Marcellus fell sick and died. He was 19.
+
+      **3.** In the Aeneid, Aeneas’s father shows him the Romans who will be born one day. One of them is Marcellus.
+
+      **4.** When Vergil read these lines aloud, Octavia fainted.
+
+      > **Why it matters:** Romans told it to remember what Rome lost, and to show that even Augustus could not control the future.
+    image: comics/comic-18-marcellus.png
+  - check: choice
+    ask: Who was Marcellus?
+    options:
+    - Augustus’s nephew, who died young
+    - the son of Cleopatra
+    - the poet who wrote the Aeneid
+    - the admiral at Actium
+    answer: Augustus’s nephew, who died young
+    explain: Marcellus was Octavia’s son and Julia’s husband. He died at 19.
+- kind: exit
+  title: Exit ticket
+  minutes: 2
+  do: Three questions, no help. Then mark skill 9 ✓ or ✗ on your tracker.
+  why: This tells you whether the stories stuck before the exam.
+  screens:
+  - check: choice
+    ask: Where did Octavian and Antony defeat Brutus and Cassius?
+    options:
+    - Actium
+    - Philippi
+    - Alexandria
+    - the Rubicon
+    answer: Philippi
+    explain: Philippi, 42 BCE.
+  - check: choice
+    ask: What did Antony do at the end of the battle of Actium?
+    options:
+    - He captured Octavian’s fleet.
+    - He went back to Octavia in Rome.
+    - He gave his ships to Agrippa.
+    - He sailed after Cleopatra and left his men.
+    answer: He sailed after Cleopatra and left his men.
+    explain: 'Fābula dē Actiō: he saw the queen flee and followed her.'
+  - check: choice
+    ask: Who wrote the Aeneid?
+    options:
+    - Vergil
+    - Horace
+    - Maecenas
+    - Cicero
+    answer: Vergil
+    explain: Vergil, with help from Maecenas.

@@ -1,0 +1,140 @@
+slug: 2026-12-08-review-dative
+title: 'Review 2: The dative'
+date: '2026-12-08'
+week: '2026-12-07'
+source: Week 16 Unit 2 review
+teacher: Magister Sullivan
+goal: 'You will be able to read the dative: “to” or “for,” and the special verbs that take it.'
+intro: 'Skill 2 on your tracker: who receives it?'
+sections:
+- kind: learn
+  title: Remember the rule
+  minutes: 3
+  do: Read the rule and the example. Tap Next when you can say the rule in your own words.
+  why: One clear rule makes every question after it easier.
+  screens:
+  - page: |
+      ## The dative: to whom? for whom?
+      - With giving, showing, and telling verbs (*dō, mōnstrō, nārrō, nūntiō*), the dative is the person who **receives**: “to.”
+      - Seven special verbs take the dative as a plain object, with no “to”: *crēdō* (trust), *faveō* (favor), *imperō* (command), *noceō* (harm), *pāreō* (obey), *persuādeō* (persuade), *placeō* (please).
+      - With *cārus, grātus, inimīcus*: “dear **to**,” “pleasing **to**,” “hostile **to**.”
+
+      | | One | More than one |
+      |---|---|---|
+      | 1st | *puellae* | *puellīs* |
+      | 2nd | *dominō* | *dominīs* |
+      | 3rd | *rēgī* | *rēgibus* |
+- kind: learn
+  title: Practice
+  minutes: 7
+  do: Answer each question. A miss shows the right answer, then gives you a new one.
+  why: Pulling the answer out of your memory is what makes it stick.
+  screens:
+  - check: choice
+    ask: What does the underlined word mean?
+    latin: Nauta puellae dōnum dat.
+    underline: "puellae"
+    options:
+    - to the girl
+    - the girls
+    - of the girl
+    answer: to the girl
+    explain: '*dat* is singular, so *puellae* is not the Subject. With a giving verb it is “to the girl.”'
+    again:
+      ask: What does *fēminae* mean here?
+      latin: Poēta fēminae fābulam nārrat.
+      options:
+      - to the woman
+      - the women
+      - of the woman
+      answer: to the woman
+      explain: '*nārrat* is a telling verb: the listener is dative.'
+  - check: choice
+    ask: Choose the best translation.
+    latin: Mīlitēs ducī pārent.
+    options:
+    - The soldiers obey the general.
+    - The soldiers obey to the general.
+    - The general obeys the soldiers.
+    answer: The soldiers obey the general.
+    explain: '*pāreō* takes the dative, but in English it is a plain object: no “to.”'
+  - check: choice
+    ask: Choose the form that completes the sentence.
+    latin: Servī ______ nōn pārent.
+    options:
+    - dominō
+    - dominum
+    - dominus
+    answer: dominō
+    explain: '*pāreō* takes the dative: *dominō*.'
+    again:
+      ask: Choose the form that completes the sentence.
+      latin: Populus ______ crēdit.
+      options:
+      - rēgī
+      - rēgem
+      - rēx
+      answer: rēgī
+      explain: '*crēdō* takes the dative: *rēgī*.'
+  - check: tap
+    ask: Tap the dative.
+    latin: Dux mīlitibus pecūniam dat.
+    answer: mīlitibus
+    explain: '*-ibus* is third declension dative plural: “to the soldiers.”'
+  - check: match
+    ask: Match each verb to its meaning.
+    pairs:
+    - - pāreō
+      - obey
+    - - noceō
+      - harm
+    - - crēdō
+      - trust
+    - - placeō
+      - please
+  - check: type
+    ask: Type the English for *cārus mātrī*.
+    answer:
+    - dear to his mother
+    - dear to the mother
+    - dear to her mother
+    - dear to mother
+    - dear to my mother
+    explain: '*cārus* + dative: “dear to.”'
+- kind: exit
+  title: Exit ticket
+  minutes: 2
+  do: Three questions, no help. Then mark this skill ✓ or ✗ on your tracker.
+  why: This tells you whether the skill is solid before the exam.
+  screens:
+  - check: choice
+    ask: Choose the best translation.
+    latin: Populus tribūnō crēdit.
+    options:
+    - The people believe the tribune.
+    - The tribune believes the people.
+    - The tribune’s people believe.
+    - The people give to the tribune.
+    answer: The people believe the tribune.
+    explain: '*crēdō* takes the dative: *tribūnō*.'
+  - check: choice
+    ask: What does the underlined phrase mean?
+    latin: Senex puerō parvō fābulam nārrat.
+    underline: "puerō parvō"
+    options:
+    - to the little boy
+    - of the little boy
+    - the little boys
+    - with the little boy
+    answer: to the little boy
+    explain: Dative with a telling verb.
+  - check: choice
+    ask: Choose the form that completes the sentence.
+    latin: Carmen poētae ______ placet.  (the people)
+    options:
+    - populō
+    - populum
+    - populī
+    - populus
+    answer: populō
+    explain: '*placeō* takes the dative: “pleases the people.”'

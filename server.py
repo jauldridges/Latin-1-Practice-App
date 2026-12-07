@@ -465,6 +465,17 @@ def mod_md(text):
     return Markup(modules.md(text))
 
 
+@app.template_global()
+def mod_image(path):
+    """A lesson page's picture (static/modules/<path>), or "" while the file
+    isn't there yet: the page shows its text, with no broken-image icon."""
+    path = str(path or "").strip().lstrip("/")
+    full = os.path.normpath(os.path.join(app.static_folder, "modules", path))
+    if not path or ".." in path.split("/") or not os.path.isfile(full):
+        return ""
+    return url_for("static", filename="modules/" + path)
+
+
 @app.template_filter("when")
 def when(ts):
     """A timestamp as a teacher reads it: "2h ago", "yesterday", a date.
@@ -1045,7 +1056,7 @@ def due_today(db, student, events=None):
 
 @app.route("/drill")
 def drill_home():
-    return render_template("drill_home.html", weeks=drill.WEEK_ORDER,
+    return render_template("drill_home.html", weeks=drill.WEEK_ORDER, units=drill.UNITS,
                            week_labels=drill.WEEK_LABELS,
                            due=due_today(get_db(), current_student()))
 
@@ -4149,7 +4160,7 @@ def mod_say_src(text):
     """The teacher's recording of this page or Latin sentence, or ""."""
     if not text:
         return ""
-    return say_url_for_key_cached(modules.clip_key(str(text).strip())) or ""
+    return say_url_for_key_cached(modules.clip_key(modules.plain(text).strip())) or ""
 
 
 def _module_clip_keys():

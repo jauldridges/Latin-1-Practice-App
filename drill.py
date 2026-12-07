@@ -41,6 +41,12 @@ _WEEK_MONDAY = {
 # How each week is written for students: "Week of Monday September 14".
 WEEK_LABELS = {k: "Week of " + dates.day(v) for k, v in _WEEK_MONDAY.items()}
 
+# A unit's words, to drill on their own before its exam: (label, weeks).
+UNITS = [
+    ("Unit 2 words (weeks of October 19 to November 30)",
+     ["week_of_oct_19", "week_of_oct_26", "week_of_nov_2", "week_of_nov_9", "week_of_nov_16", "week_of_nov_30"]),
+]
+
 Card = namedtuple("Card", ["latin", "ask", "prompt", "instruction", "week"])
 
 

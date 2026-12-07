@@ -1258,3 +1258,13 @@ kbd { border: 1px solid #bbb; border-bottom-width: 2px; border-radius: 4px; padd
    Latin it comes from a small reminder under it */
 .mod-focus { font-size: 40px; font-weight: 800; line-height: 1.15; margin: 10px 0 6px; overflow-wrap: anywhere; }
 .di-show.mod-hint { font-size: 16px; color: var(--muted, #6b7280); margin: 0 0 14px; }
+
+/* Review lessons: an underlined word in a question's Latin, an English hint
+   after the Latin, a "Why it matters" box, a comic, why on the answer screen */
+.di-show u { text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.mod-latin-note { font-style: normal; font-size: 16px; color: var(--muted); margin-left: 6px; }
+.mod-quote { margin: 12px 0; padding: 10px 14px; background: #f8f6f2; border-left: 4px solid var(--solid);
+  border-radius: 8px; }
+.mod-page .mod-quote { font-size: inherit; }
+.mod-img { display: block; width: 100%; max-width: 560px; margin: 8px auto 12px; }
+.mod-review-why { font-size: 15px; color: var(--muted); margin-top: 6px; }

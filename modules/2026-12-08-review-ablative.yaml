@@ -1,0 +1,136 @@
+slug: 2026-12-08-review-ablative
+title: 'Review 7: The ablative'
+date: '2026-12-08'
+week: '2026-12-07'
+source: Week 16 Unit 2 review
+teacher: Magister Sullivan
+goal: You will be able to read prepositions with the accusative and the ablative, and the ablative of means.
+intro: 'Skill 7 on your tracker: with, from, in, into.'
+sections:
+- kind: learn
+  title: Remember the rule
+  minutes: 3
+  do: Read the rule and the example. Tap Next when you can say the rule in your own words.
+  why: One clear rule makes every question after it easier.
+  screens:
+  - page: |
+      ## The ablative
+      - **+ ablative:** *cum, sine, ā/ab, ē/ex, dē, in* (in, on), *sub, prō*.
+      - **+ accusative:** *ad, in* (into), *per, trāns, ante, post, contrā, inter, circum, prope, super*.
+      - *in* + accusative = **into** (motion): *in urbem*. *in* + ablative = **in** (place): *in urbe*.
+      - An ablative with **no** preposition is often a tool: *gladiō pugnat*, “he fights with a sword.” A person who comes along takes *cum*.
+
+      | | One | More than one |
+      |---|---|---|
+      | 1st | *puellā* | *puellīs* |
+      | 2nd | *dominō* | *dominīs* |
+      | 3rd | *rēge* | *rēgibus* |
+- kind: learn
+  title: Practice
+  minutes: 7
+  do: Answer each question. A miss shows the right answer, then gives you a new one.
+  why: Pulling the answer out of your memory is what makes it stick.
+  screens:
+  - check: choice
+    ask: What does the underlined phrase mean?
+    latin: Puella in silvam venit.
+    underline: "in silvam"
+    options:
+    - into the forest
+    - in the forest
+    - out of the forest
+    answer: into the forest
+    explain: '*in* + accusative is motion: “into.”'
+    again:
+      ask: What does it mean?
+      latin: Mīlitēs in urbe manent.
+      options:
+      - in the city
+      - into the city
+      - out of the city
+      answer: in the city
+      explain: '*in* + ablative is place: “in.”'
+  - check: choice
+    ask: What does *verbīs* mean?
+    latin: Poēta verbīs vincit.
+    options:
+    - with words
+    - to the words
+    - of the words
+    answer: with words
+    explain: 'No preposition, and words are a tool: ablative of means.'
+  - check: choice
+    ask: Choose the form that completes the sentence.
+    latin: Nautae trāns ______ nāvigant.  (nāvigant = sail)
+    options:
+    - aquam
+    - aquā
+    - aquae
+    answer: aquam
+    explain: '*trāns* takes the accusative.'
+    again:
+      ask: Choose the form.
+      latin: Poēta dē ______ nārrat.  (the king)
+      options:
+      - rēge
+      - rēgem
+      - rēgis
+      answer: rēge
+      explain: '*dē* takes the ablative.'
+  - check: match
+    ask: Match each preposition to its meaning.
+    pairs:
+    - - sine
+      - without
+    - - contrā
+      - against
+    - - prope
+      - near
+    - - dē
+      - about
+  - check: type
+    ask: Type the English for *cum amīcīs*.
+    answer:
+    - with friends
+    - with his friends
+    - with the friends
+    - with her friends
+    - with my friends
+    explain: '*cum* + ablative: “with.”'
+- kind: exit
+  title: Exit ticket
+  minutes: 2
+  do: Three questions, no help. Then mark this skill ✓ or ✗ on your tracker.
+  why: This tells you whether the skill is solid before the exam.
+  screens:
+  - check: choice
+    ask: What does the underlined phrase mean?
+    latin: Nautae in īnsulam veniunt.
+    underline: "in īnsulam"
+    options:
+    - into the island
+    - on the island
+    - near the island
+    - out of the island
+    answer: into the island
+    explain: '*in* + accusative: motion, into.'
+  - check: choice
+    ask: What do *cum amīcīs* and *in agrō* mean?
+    latin: Agricola cum amīcīs in agrō labōrat.
+    options:
+    - with his friends in the field
+    - without friends into the field
+    - with friends into the field
+    - against his friends in the field
+    answer: with his friends in the field
+    explain: '*cum* + abl. = with; *in* + abl. = in.'
+  - check: choice
+    ask: What does *dē Augustō* mean?
+    latin: Poēta dē Augustō scrībit.
+    options:
+    - about Augustus
+    - from Augustus
+    - to Augustus
+    - after Augustus
+    answer: about Augustus
+    explain: '*dē* + ablative = about.'

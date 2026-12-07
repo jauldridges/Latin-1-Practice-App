@@ -1,0 +1,137 @@
+slug: 2026-12-08-review-third-declension
+title: 'Review 3: Third declension'
+date: '2026-12-08'
+week: '2026-12-07'
+source: Week 16 Unit 2 review
+teacher: Magister Sullivan
+goal: You will be able to read third declension nouns, including neuters like *nōmen*.
+intro: 'Skill 3 on your tracker: *rēx, rēgis*.'
+sections:
+- kind: learn
+  title: Remember the rule
+  minutes: 3
+  do: Read the rule and the example. Tap Next when you can say the rule in your own words.
+  why: One clear rule makes every question after it easier.
+  screens:
+  - page: |
+      ## Third declension
+      - The dictionary entry gives the stem: take *-is* off the second form. *rēx, rēgis* → **rēg-**.
+      - Neuters (*nōmen, corpus, tempus, caput*): nominative = accusative; plural ends in **-a**.
+
+      | | rēx · one | more than one | nōmen · one | more than one |
+      |---|---|---|---|---|
+      | Nominative | *rēx* | *rēgēs* | *nōmen* | *nōmina* |
+      | Genitive | *rēgis* | *rēgum* | *nōminis* | *nōminum* |
+      | Dative | *rēgī* | *rēgibus* | *nōminī* | *nōminibus* |
+      | Accusative | *rēgem* | *rēgēs* | *nōmen* | *nōmina* |
+      | Ablative | *rēge* | *rēgibus* | *nōmine* | *nōminibus* |
+
+      **Watch out:** *-um* here is “of” (*rēgum*), not a Direct Object. *-is* is “of” (*rēgis*), not *-īs*.
+- kind: learn
+  title: Practice
+  minutes: 7
+  do: Answer each question. A miss shows the right answer, then gives you a new one.
+  why: Pulling the answer out of your memory is what makes it stick.
+  screens:
+  - check: choice
+    ask: What does the underlined word mean?
+    latin: Rēx nōmina mīlitum scrībit.
+    underline: "mīlitum"
+    options:
+    - of the soldiers
+    - the soldier
+    - to the soldiers
+    answer: of the soldiers
+    explain: '*-um* on a third declension noun is genitive plural.'
+    again:
+      ask: What does *rēgum* mean?
+      latin: Lēgēs rēgum bonae sunt.
+      options:
+      - of the kings
+      - the king
+      - to the kings
+      answer: of the kings
+      explain: '*-um*: genitive plural.'
+  - check: choice
+    ask: Choose the form that completes the sentence.
+    latin: Puer ______ amat.  (mother)
+    options:
+    - mātrem
+    - māter
+    - mātrī
+    answer: mātrem
+    explain: '*amat* needs a Direct Object: accusative *-em*.'
+    again:
+      ask: Choose the form that completes the sentence.
+      latin: Mīlitēs ______ laudant.  (the general)
+      options:
+      - ducem
+      - dux
+      - ducī
+      answer: ducem
+      explain: 'Direct Object: accusative *-em*.'
+  - check: type
+    ask: Type the stem of *homō, hominis*.
+    answer:
+    - homin-
+    - homin
+    explain: 'Take *-is* off *hominis*: **homin-**.'
+  - check: tap
+    ask: Tap the Subject.
+    latin: Nōmen ducis mīlitibus placet.
+    answer: Nōmen
+    explain: '*nōmen* is neuter nominative; *placet* is singular.'
+  - check: choice
+    ask: What does *rēgibus* mean?
+    latin: Poēta rēgibus carmina canit.
+    options:
+    - to the kings
+    - the kings
+    - of the king
+    answer: to the kings
+    explain: '*-ibus* is dative (or ablative) plural.'
+  - check: choice
+    ask: Which word is plural?
+    options:
+    - corpora
+    - corpus
+    - corporis
+    answer: corpora
+    explain: Neuter plural ends in *-a*.
+- kind: exit
+  title: Exit ticket
+  minutes: 2
+  do: Three questions, no help. Then mark this skill ✓ or ✗ on your tracker.
+  why: This tells you whether the skill is solid before the exam.
+  screens:
+  - check: choice
+    ask: What does the underlined word mean?
+    latin: Dux mīlitibus pecūniam dat.
+    underline: "mīlitibus"
+    options:
+    - to the soldiers
+    - the soldiers (Subject)
+    - of the soldiers
+    - the soldier
+    answer: to the soldiers
+    explain: '*-ibus*: dative plural.'
+  - check: choice
+    ask: Choose the form that completes the sentence.
+    latin: Fīlius ______ pāret.  (his father)
+    options:
+    - patrī
+    - patrem
+    - patris
+    - pater
+    answer: patrī
+    explain: '*pāreō* takes the dative: *patrī*.'
+  - check: choice
+    ask: Choose the best translation.
+    latin: Corpora mīlitum fortia sunt.
+    options:
+    - The soldiers’ bodies are strong.
+    - The soldier’s body is strong.
+    - The strong soldiers have bodies.
+    - The bodies are strong for the soldiers.
+    answer: The soldiers’ bodies are strong.
+    explain: '*corpora* is the Subject; *mīlitum* is “of the soldiers.”'

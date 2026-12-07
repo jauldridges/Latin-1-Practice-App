@@ -1,0 +1,124 @@
+slug: 2026-12-08-review-adjectives
+title: 'Review 4: Adjectives'
+date: '2026-12-08'
+week: '2026-12-07'
+source: Week 16 Unit 2 review
+teacher: Magister Sullivan
+goal: You will be able to choose the adjective that agrees with its noun.
+intro: 'Skill 4 on your tracker: same gender, number, and case.'
+sections:
+- kind: learn
+  title: Remember the rule
+  minutes: 3
+  do: Read the rule and the example. Tap Next when you can say the rule in your own words.
+  why: One clear rule makes every question after it easier.
+  screens:
+  - page: |
+      ## Adjectives agree
+      - An adjective matches its noun in **gender, number, and case**, but the letters don’t have to match.
+      - *rēgem bonum* · *mātrem bonam* · *nōmen bonum*.
+      - *fortis, forte* and *omnis, omne* use third declension endings, with any noun: *puella fortis*, *puellae fortī*, *omnēs Rōmānī*.
+
+      **How to choose:** find the noun’s gender in its dictionary entry, then its case and number. Use that ending.
+
+      **Watch out:** don’t copy letters. *lēgem novam*, not *lēgem novem* (*novem* means nine).
+- kind: learn
+  title: Practice
+  minutes: 7
+  do: Answer each question. A miss shows the right answer, then gives you a new one.
+  why: Pulling the answer out of your memory is what makes it stick.
+  screens:
+  - check: choice
+    ask: Choose the adjective that agrees.
+    latin: Mātrem ______ laudāmus.  (good)
+    options:
+    - bonam
+    - bonem
+    - bonum
+    answer: bonam
+    explain: '*māter* is feminine; *mātrem* is accusative singular: *bonam*.'
+    again:
+      ask: Choose the adjective that agrees.
+      latin: Populus lēgem ______ amat.  (new)
+      options:
+      - novam
+      - novem
+      - novum
+      answer: novam
+      explain: '*lēx* is feminine; *lēgem* is accusative: *novam*.'
+  - check: choice
+    ask: Choose the adjective that agrees.
+    latin: Mīlitēs rēgem ______ timent.  (new)
+    options:
+    - novum
+    - novus
+    - novam
+    answer: novum
+    explain: '*rēx* is masculine; *rēgem* is accusative singular: *novum*.'
+  - check: choice
+    ask: Choose the adjective that agrees.
+    latin: Omnēs mīlitēs ducī ______ pārent.  (brave)
+    options:
+    - fortī
+    - fortem
+    - fortis
+    answer: fortī
+    explain: '*ducī* is dative singular: *fortī*.'
+    again:
+      ask: Choose the adjective that agrees.
+      latin: Verba ______ placent.  (brave)
+      options:
+      - fortia
+      - fortēs
+      - forte
+      answer: fortia
+      explain: '*verba* is neuter plural: *fortia*.'
+  - check: tap
+    ask: Tap the noun that *fortī* describes.
+    latin: Rēx mīlitī fortī pecūniam dat.
+    answer: mīlitī
+    explain: 'Both are dative singular: “to the brave soldier.”'
+  - check: choice
+    ask: What does *omnēs Rōmānī* mean?
+    options:
+    - all the Romans
+    - every Roman
+    - the Roman’s everything
+    answer: all the Romans
+    explain: '*omnis* in the plural means “all.”'
+- kind: exit
+  title: Exit ticket
+  minutes: 2
+  do: Three questions, no help. Then mark this skill ✓ or ✗ on your tracker.
+  why: This tells you whether the skill is solid before the exam.
+  screens:
+  - check: choice
+    ask: Choose the adjective that agrees.
+    latin: Rēgēs ______ timēmus.  (all)
+    options:
+    - omnēs
+    - omnis
+    - omnia
+    - omnī
+    answer: omnēs
+    explain: '*rēgēs* is masculine accusative plural.'
+  - check: choice
+    ask: Choose the adjective that agrees.
+    latin: Nōmen ______ placet.  (new)
+    options:
+    - novum
+    - novus
+    - nova
+    - novem
+    answer: novum
+    explain: '*nōmen* is neuter nominative singular.'
+  - check: choice
+    ask: Choose the adjective that agrees.
+    latin: Verba ______ omnibus placent.  (brave)
+    options:
+    - fortia
+    - fortis
+    - fortēs
+    - forte
+    answer: fortia
+    explain: '*verba* is neuter plural.'

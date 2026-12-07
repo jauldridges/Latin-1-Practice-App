@@ -69,6 +69,7 @@ SECTION_DO = {
 }
 GREETING = "Salvēte, discipulī meī!"
 CHECK_TYPES = ("choice", "type", "tap", "written", "match")
+U_OPEN, U_CLOSE = "\u27e6", "\u27e7"   # ⟦ ⟧ around the underlined words of a check's Latin
 LINE_EN_AFTER = 5000      # a story sentence that isn't Core: its English comes in this long after
 
 
@@ -80,7 +81,9 @@ def md(text):
     """Paragraphs, "- " lists, "| a | b |" tables, "## " headings, with
     **bold** and *Latin*. Everything else is escaped."""
     out = []
-    blocks = re.split(r"\n\s*\n", str(text or "").strip())
+    # a "## " heading is a block of its own, even with a line right under it
+    text = re.sub(r"(?m)^(## .*)$", "\\1\n", str(text or "").strip())
+    blocks = re.split(r"\n\s*\n", text)
     for block in blocks:
         lines = [l.rstrip() for l in block.strip().split("\n") if l.strip()]
         if not lines:
@@ -103,10 +106,15 @@ def md(text):
                 "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % lessons.inline(c) for c in r) for r in body)))
         elif lines[0].startswith("## ") and len(lines) == 1:
             out.append("<h3>%s</h3>" % lessons.inline(lines[0][3:]))
+        elif all(l.lstrip().startswith(">") for l in lines):
+            # "> **Why it matters:** ..." : a box of its own
+            out.append('<blockquote class="mod-quote">%s</blockquote>' % lessons.inline(
+                " ".join(l.lstrip()[1:].strip() for l in lines)))
         else:
             # a paragraph written over several lines is one paragraph, as in Markdown
             out.append("<p>%s</p>" % lessons.inline(" ".join(l.strip() for l in lines)))
-    return "".join(out)
+    # a check's underlined word or phrase (see _check: underline)
+    return "".join(out).replace(U_OPEN, "<u>").replace(U_CLOSE, "</u>")
 
 
 def inline(text):
@@ -126,7 +134,18 @@ def _check(raw, sid, n, where):
     c = {"id": "%s-%d" % (sid, n), "kind": "check", "type": t, "ask": raw.get("ask") or "",
          "show": raw.get("show") or raw.get("latin") or "", "latin": bool(raw.get("latin")),
          "explain": raw.get("explain") or "", "audio": raw.get("audio") or raw.get("latin") or "",
-         "lead": raw.get("lead") or "", "focus": str(raw.get("focus") or "")}
+         "lead": raw.get("lead") or "", "focus": str(raw.get("focus") or ""), "note": ""}
+    # "Mātrem ______ laudāmus.  (good)": the bracket is a hint in English, not Latin
+    m_note = re.match(r"^(.*\S)\s+\(([^()]+)\)\s*$", c["show"]) if c["latin"] else None
+    if m_note:
+        c["show"], c["note"] = m_note.group(1), m_note.group(2)
+    under = str(raw.get("underline") or "")
+    if under:
+        if under not in c["show"]:
+            raise ValueError("%s: the underlined %r isn't in the sentence" % (where, under))
+        c["show"] = c["show"].replace(under, U_OPEN + under + U_CLOSE, 1)
+    elif "underlined" in c["ask"]:
+        raise ValueError("%s: the question says “underlined”: add underline: with the word(s)" % where)
     if t == "match":
         # pairs: [[left, right], ...] in the right order; the rights are the
         # choices for every row, shuffled per student (plus any `extra`)
@@ -134,7 +153,8 @@ def _check(raw, sid, n, where):
         if len(pairs) < 2 or any(len(p) != 2 for p in pairs):
             raise ValueError("%s: a match needs pairs: [[left, right], ...], at least two" % where)
         c["left"] = [str(p[0]) for p in pairs]
-        c["options"] = [str(p[1]) for p in pairs] + [str(x) for x in raw.get("extra") or []]
+        # each choice once, though two rows can share it ("future")
+        c["options"] = list(dict.fromkeys([str(p[1]) for p in pairs] + [str(x) for x in raw.get("extra") or []]))
         c["answer"] = ["|".join(str(p[1]) for p in pairs)]
     elif t == "choice":
         opts = [str(o) for o in raw.get("options") or []]
@@ -612,6 +632,7 @@ def exit_review(sec, run):
         a = run["answers"].get(c["id"])
         given = (a or {}).get("given", "")
         row = {"id": c["id"], "ask": c["ask"], "show": c.get("show") or "", "latin": c.get("latin"),
+               "lead": c.get("lead") or "", "explain": c.get("explain") or "", "note": c.get("note") or "",
                "type": c["type"], "answered": a is not None, "right": bool(a and a.get("first")),
                "flagged": c["id"] in flags, "pairs": []}
         if c["type"] == "written":
@@ -759,6 +780,11 @@ def code(secret, student, slug, pr):
 # Recordings: the teacher reads each page, and each Latin sentence, aloud
 # --------------------------------------------------------------------------
 
+def plain(text):
+    """A check's Latin without its underline marks."""
+    return str(text or "").replace(U_OPEN, "").replace(U_CLOSE, "")
+
+
 def clip_key(text):
     """A recording's key, from its exact text (edit the text, record again)."""
     return "mod-" + hashlib.sha1(str(text or "").strip().encode("utf-8")).hexdigest()[:20]
@@ -780,7 +806,7 @@ def clips(m):
             elif s["kind"] == "check" and s["type"] != "translate":
                 for c in [s] + ([s["again"]] if s.get("again") else []):
                     if c.get("latin") and c.get("show"):
-                        texts.append(("latin", c["show"]))
+                        texts.append(("latin", plain(c["show"])))
                     elif c["type"] == "tap":
                         texts.append(("latin", " ".join(c["words"])))
             for kind, text in texts:

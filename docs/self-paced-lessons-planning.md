@@ -31,10 +31,13 @@ The chat writes plans and drafts. It doesn't change the app.
 | Nov 2 | 3rd declension, masculine and feminine |
 | Nov 9 | 3rd declension neuters and i-stems; 3rd and 4th conjugation present; telling conjugations apart |
 | Nov 16 | Ablative: 1st, 2nd and 3rd declension; prepositions with the ablative and the accusative; *in* + ablative vs. *in* + accusative |
-| Nov 30 | Ablative of place where and place from which; imperfect tense (meaning, aspect, -ba-); future (-bi-, and -a-/-e-) |
-| Dec 7 | Ablative of manner, time when, time within which |
-| Dec 14 | Imperfect and future of *sum* |
+| Nov 30 | Ablative of place where and place from which; imperfect tense (meaning, aspect, -ba-); future in -bi- (1st and 2nd conjugation). The 3rd and 4th conjugation future (-a-/-ē-) was shown but isn't required. |
+| Dec 7 | Imperfect and future of *sum* (Monday December 7); then the Unit 2 review (Tuesday and Wednesday, the Unit 2 Check-up and Review lessons) and the Unit 2 exam |
+| not yet taught | Ablative of manner, time when, time within which |
 | Jan 4 on | Principal parts and the perfect system |
+
+Unit 2 is the weeks of October 19 to November 30. Its words can be drilled
+on their own: Vocabulary → What to practice → **Unit 2 words**.
 
 ## What a self-paced lesson is
 

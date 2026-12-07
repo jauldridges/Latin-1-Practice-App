@@ -1,0 +1,148 @@
+slug: 2026-12-08-review-genitive
+title: 'Review 1: The genitive'
+date: '2026-12-08'
+week: '2026-12-07'
+source: Week 16 Unit 2 review
+teacher: Magister Sullivan
+goal: 'You will be able to read the genitive: “of” or ’s, and amounts like *satis aquae*.'
+intro: 'Skill 1 on your tracker: whose is it?'
+sections:
+- kind: learn
+  title: Remember the rule
+  minutes: 3
+  do: Read the rule and the example. Tap Next when you can say the rule in your own words.
+  why: One clear rule makes every question after it easier.
+  screens:
+  - page: |
+      ## The genitive: whose is it?
+      - The genitive shows **whose**. Translate it with **“of”** or **’s**.
+      - It usually comes right after the noun it belongs to.
+
+      | | One | More than one |
+      |---|---|---|
+      | 1st | *puellae* | *puellārum* |
+      | 2nd | *dominī* | *dominōrum* |
+      | 3rd | *rēgis* | *rēgum* |
+
+      **Amounts** take the genitive too: *satis aquae*, “enough water”; *nihil pecūniae*, “no money.”
+
+      **Watch out:** *puellae* can be “of the girl” or “the girls.” Check the verb: a singular verb means it is not the Subject.
+- kind: learn
+  title: Practice
+  minutes: 7
+  do: Answer each question. A miss shows the right answer, then gives you a new one.
+  why: Pulling the answer out of your memory is what makes it stick.
+  screens:
+  - check: choice
+    ask: What does the underlined word mean?
+    latin: Fīlia agricolae equum spectat.
+    underline: "agricolae"
+    options:
+    - of the farmer
+    - the farmers
+    - to the farmer
+    answer: of the farmer
+    explain: '*spectat* is singular, so *fīlia* is the Subject. *agricolae* tells whose.'
+    again:
+      ask: What does *nautae* mean here?
+      latin: Fīlius nautae equum amat.
+      options:
+      - of the sailor
+      - the sailors
+      - to the sailor
+      answer: of the sailor
+      explain: '*amat* is singular. *nautae* tells whose.'
+  - check: choice
+    ask: Choose the best translation.
+    latin: Equus puellārum est magnus.
+    options:
+    - The girls’ horse is big.
+    - The girl’s horse is big.
+    - The horses of the girl are big.
+    answer: The girls’ horse is big.
+    explain: '*-ārum* is genitive plural: “of the girls.”'
+    again:
+      ask: Choose the best translation.
+      latin: Fīliī dominōrum labōrant.
+      options:
+      - The masters’ sons work.
+      - The master’s son works.
+      - The sons work for the master.
+      answer: The masters’ sons work.
+      explain: '*-ōrum* is genitive plural: “of the masters.”'
+  - check: tap
+    ask: Tap the word that tells whose.
+    latin: Fīlius rēgis equum habet.
+    answer: rēgis
+    explain: '*rēgis* is third declension genitive singular: “of the king.”'
+  - check: choice
+    ask: What does it mean?
+    latin: satis aquae
+    options:
+    - enough water
+    - the water’s enough
+    - to the water
+    answer: enough water
+    explain: '*satis* + genitive: the amount, then what it is an amount of.'
+    again:
+      ask: What does it mean?
+      latin: multum pecūniae
+      options:
+      - a lot of money
+      - money for many
+      - the money of a lot
+      answer: a lot of money
+      explain: '*multum* + genitive: “a lot of money.”'
+  - check: type
+    ask: Type the English for *lēx rēgis*.
+    answer:
+    - the law of the king
+    - the king's law
+    - the king’s law
+    - law of the king
+    explain: '*rēgis* is genitive singular: “of the king.”'
+  - check: choice
+    ask: Is *fēminae* the Subject here?
+    latin: Equus fēminae aquam portat.
+    options:
+    - 'No: the verb is singular, so it is genitive.'
+    - 'Yes: it is nominative plural.'
+    answer: 'No: the verb is singular, so it is genitive.'
+    explain: '*portat* is singular, and *equus* is the Subject.'
+- kind: exit
+  title: Exit ticket
+  minutes: 2
+  do: Three questions, no help. Then mark this skill ✓ or ✗ on your tracker.
+  why: This tells you whether the skill is solid before the exam.
+  screens:
+  - check: choice
+    ask: What does the underlined phrase mean?
+    latin: Fīliī nautārum pecūniam nōn habent.
+    underline: "nautārum"
+    options:
+    - of the sailors
+    - the sailors
+    - to the sailors
+    - sailor
+    answer: of the sailors
+    explain: '*-ārum* is genitive plural.'
+  - check: choice
+    ask: Choose the best translation.
+    latin: Puer multum pecūniae habet.
+    options:
+    - The boy has a lot of money.
+    - The boy has money for many.
+    - Many boys have money.
+    - The boy has no money.
+    answer: The boy has a lot of money.
+    explain: '*multum pecūniae*: “a lot of money.”'
+  - check: choice
+    ask: Choose the best translation.
+    latin: Nōmen ducis clārum est.
+    options:
+    - The general’s name is famous.
+    - The generals are famous.
+    - The name is famous to the general.
+    - The famous general has a name.
+    answer: The general’s name is famous.
+    explain: '*ducis* is genitive singular of *dux*.'

@@ -354,6 +354,47 @@ class TestChecks(unittest.TestCase):
         self.assertEqual(focus[0]["again"]["focus"], "urban")
         self.assertTrue(all(s["show"].startswith("Latin you know") for s in focus))
 
+    def test_an_underlined_word_and_a_hint_after_the_latin(self):
+        c = modules._check({"check": "choice", "ask": "What does the underlined word mean?",
+                            "latin": "Fīlia agricolae equum spectat.  (spectat = looks at)", "underline": "agricolae",
+                            "options": ["of the farmer", "the farmers"], "answer": "of the farmer"}, "s", 1, "t")
+        self.assertEqual(c["note"], "spectat = looks at")
+        self.assertIn("<u>agricolae</u>", modules.md("*" + c["show"] + "*"))
+        self.assertEqual(modules.plain(c["show"]), "Fīlia agricolae equum spectat.")     # what's recorded
+        with self.assertRaisesRegex(ValueError, "underline"):
+            modules._check({"check": "choice", "ask": "What does the underlined word mean?", "latin": "Puella venit.",
+                            "options": ["a", "b"], "answer": "a"}, "s", 1, "t")
+        with self.assertRaisesRegex(ValueError, "isn't in the sentence"):
+            modules._check({"check": "choice", "ask": "?", "latin": "Puella venit.", "underline": "puer",
+                            "options": ["a", "b"], "answer": "a"}, "s", 1, "t")
+
+    def test_a_why_box_and_a_heading_with_a_line_under_it(self):
+        out = modules.md("## 1. Where the Gods Came From\n*Fābula dē Deīs Prīmīs*\n\n> **Why it matters:** Romans told it.")
+        self.assertTrue(out.startswith("<h3>1. Where the Gods Came From</h3><p>"))
+        self.assertIn('<blockquote class="mod-quote"><strong>Why it matters:</strong> Romans told it.</blockquote>', out)
+
+    def test_two_rows_can_match_the_same_choice(self):
+        c = modules._check({"check": "match", "ask": "?", "pairs": [["portābit", "future"], ["portat", "present"],
+                                                                     ["erit", "future"]]}, "s", 1, "t")
+        self.assertEqual(c["options"], ["future", "present"])
+        self.assertEqual(modules.judge(c, "future|present|future"), "right")
+
+    def test_the_unit_2_review_lessons(self):
+        slugs = [s for s in LESSONS if s.startswith("2026-12-08-")]
+        self.assertEqual(len(slugs), 11)
+        check = LESSONS["2026-12-08-unit-2-check-up"]
+        exit_ = next(s for s in check["sections"] if s["kind"] == "exit")
+        checks = [c for c in exit_["screens"] if c["kind"] == "check"]
+        self.assertEqual(len(checks), 18)
+        self.assertTrue(all(c["lead"].startswith("Skill ") for c in checks))
+        run = modules.new_run()
+        for c in checks:
+            run["answers"][c["id"]] = {"first": True, "given": c["answer"][0]}
+        rows = modules.exit_review(exit_, run)
+        self.assertEqual(rows[0]["lead"], "Skill 1: The genitive")
+        comics = [s for s in LESSONS["2026-12-08-review-roman-world-a"]["screens"] if s.get("image")]
+        self.assertEqual(len(comics), 10)
+
     def test_bad_files_say_what_is_wrong(self):
         with self.assertRaisesRegex(ValueError, "isn't one of the options"):
             modules.build({"slug": "t", "sections": [{"kind": "learn", "screens": [
@@ -744,7 +785,7 @@ class TestRoutes(unittest.TestCase):
         for c in [s for s in sec["screens"] if s["kind"] == "check"]:
             self.student.post(url + "/answer", data={"screen": c["id"], "stage": "screen", "v": right(c)})
         page = self.student.get(url).get_data(as_text=True)
-        self.assertIn("Your exit ticket, checked", page)
+        self.assertIn("Exit ticket: your answers, checked", page)
         self.assertIn("The right answer", page)
         self.assertIn("A good answer", page)
         self.assertIn("He kept the army and the money.", page)
@@ -753,6 +794,39 @@ class TestRoutes(unittest.TestCase):
         r = self.student.get(url)
         self.assertIn("/progress?end=1", r.headers["Location"])
         self.assertIn("Finished! Bene fēcistī.", self.student.get(r.headers["Location"]).get_data(as_text=True))
+
+    def test_a_comic_shows_once_its_picture_is_there(self):
+        self.teacher.post("/teacher/student-mode")
+        slug = "2026-12-08-review-roman-world-a"
+        m = self.server._MODULES[slug]
+        page_ = next(s for s in m["screens"] if s.get("image"))
+        run = modules.new_run()
+        run["pos"] = m["screens"].index(page_)
+        store.set_setting(self.db, modules.run_key(store.DEMO_STUDENT, slug), run)
+        html_ = self.teacher.get("/lessons/" + slug).get_data(as_text=True)
+        self.assertNotIn("<img", html_.split('id="di-form"')[1])          # not there yet: just the text
+        self.assertIn("Why it matters:", html_)
+        folder = os.path.join(self.server.app.static_folder, "modules", os.path.dirname(page_["image"]))
+        path = os.path.join(self.server.app.static_folder, "modules", page_["image"])
+        existed = os.path.isdir(folder)
+        os.makedirs(folder, exist_ok=True)
+        try:
+            open(path, "wb").close()
+            html_ = self.teacher.get("/lessons/" + slug).get_data(as_text=True)
+            self.assertIn('src="/static/modules/%s"' % page_["image"], html_)
+        finally:
+            os.remove(path)
+            if not existed:
+                os.removedirs(folder)
+        self.assertEqual(self.server.mod_image("../../server.py"), "")
+
+    def test_unit_2_words_can_be_drilled_on_their_own(self):
+        page = self.student.get("/drill").get_data(as_text=True)
+        self.assertIn("Unit 2 words (weeks of October 19 to November 30)", page)
+        weeks = "week_of_oct_19,week_of_oct_26,week_of_nov_2,week_of_nov_9,week_of_nov_16,week_of_nov_30"
+        self.assertIn('value="%s"' % weeks, page)
+        r = self.student.get("/drill/session?week=%s&direction=la_en" % weeks)
+        self.assertEqual(r.status_code, 200)
 
     def test_a_stale_page_answers_nothing(self):
         self.publish()

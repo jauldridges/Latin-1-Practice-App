@@ -1,0 +1,136 @@
+slug: 2026-12-08-review-conjugations
+title: 'Review 6: Four conjugations'
+date: '2026-12-08'
+week: '2026-12-07'
+source: Week 16 Unit 2 review
+teacher: Magister Sullivan
+goal: You will be able to read present-tense verbs in all four conjugations and match them to their Subjects.
+intro: 'Skill 6 on your tracker: *-unt* or *-iunt*?'
+sections:
+- kind: learn
+  title: Remember the rule
+  minutes: 3
+  do: Read the rule and the example. Tap Next when you can say the rule in your own words.
+  why: One clear rule makes every question after it easier.
+  screens:
+  - page: |
+      ## The four conjugations
+      The infinitive tells you the family: **-āre** 1st · **-ēre** 2nd · **-ere** 3rd · **-īre** 4th.
+
+      | | amō · 1st | moneō · 2nd | dūcō · 3rd | audiō · 4th |
+      |---|---|---|---|---|
+      | he, she, it | *amat* | *monet* | *dūcit* | *audit* |
+      | they | *amant* | *monent* | *dūcunt* | *audiunt* |
+
+      - *-t* is one person; *-nt* is more than one. Find the Subject that matches.
+      - Two Subjects joined by *et* take a plural verb.
+      - *faciō* is 3rd, but says *faciunt*. Check the infinitive: *facere*.
+- kind: learn
+  title: Practice
+  minutes: 7
+  do: Answer each question. A miss shows the right answer, then gives you a new one.
+  why: Pulling the answer out of your memory is what makes it stick.
+  screens:
+  - check: choice
+    ask: Choose the verb that completes the sentence.
+    latin: Mīlitēs verba ducis ______.  (hear)
+    options:
+    - audiunt
+    - audit
+    - audī
+    answer: audiunt
+    explain: '*mīlitēs* is plural; *audiō* is 4th: *-iunt*.'
+    again:
+      ask: Choose the verb.
+      latin: Amīcī ad urbem ______.  (come)
+      options:
+      - veniunt
+      - venit
+      - venī
+      answer: veniunt
+      explain: Plural Subject, 4th conjugation.
+  - check: choice
+    ask: Choose the verb that completes the sentence.
+    latin: Puer et puella fābulam ______.  (write)
+    options:
+    - scrībunt
+    - scrībit
+    - scrībe
+    answer: scrībunt
+    explain: 'Two Subjects with *et*: plural.'
+  - check: choice
+    ask: Which verb is fourth conjugation?
+    options:
+    - veniunt
+    - mittunt
+    - dūcunt
+    answer: veniunt
+    explain: '*-iunt*, and its infinitive is *venīre*.'
+  - check: match
+    ask: Match each infinitive to its conjugation.
+    pairs:
+    - - portāre
+      - 1st
+    - - monēre
+      - 2nd
+    - - mittere
+      - 3rd
+    - - audīre
+      - 4th
+  - check: choice
+    ask: What does *mittunt* mean?
+    options:
+    - they send
+    - he sends
+    - send!
+    answer: they send
+    explain: '*-unt* is “they.”'
+    again:
+      ask: What does *dūcit* mean?
+      options:
+      - he leads
+      - they lead
+      - lead!
+      answer: he leads
+      explain: '*-it* is “he, she, it.”'
+  - check: tap
+    ask: Tap the Subject.
+    latin: Equus puellārum aquam portat.
+    answer: Equus
+    explain: '*portat* is singular; *puellārum* is genitive and can’t be the Subject.'
+- kind: exit
+  title: Exit ticket
+  minutes: 2
+  do: Three questions, no help. Then mark this skill ✓ or ✗ on your tracker.
+  why: This tells you whether the skill is solid before the exam.
+  screens:
+  - check: choice
+    ask: Choose the verb.
+    latin: Poētae carmina ______.  (write)
+    options:
+    - scrībunt
+    - scrībit
+    - scrībimus
+    - scrībe
+    answer: scrībunt
+    explain: Plural Subject.
+  - check: choice
+    ask: What does *mittunt* mean?
+    latin: Mittunt epistulam.
+    options:
+    - They send
+    - He sends
+    - Send!
+    - We send
+    answer: They send
+    explain: '*-unt* is “they.”'
+  - check: choice
+    ask: Choose the best translation.
+    latin: Amīcī patriam nōn relinquunt.
+    options:
+    - The friends do not leave the fatherland.
+    - The fatherland does not leave the friends.
+    - Friends, don’t leave the fatherland!
+    - The friend does not leave the fatherland.
+    answer: The friends do not leave the fatherland.
+    explain: '*relinquunt* is plural; *amīcī* is the Subject.'

@@ -83,6 +83,20 @@ sections:                             # in order; kinds: vocab, learn, reading, 
             source: "Ovid, *Metamorphōsēs* 1.89–90"
           - text: "Look at the last word..."
 
+      - check: choice                 # NLE style: "the underlined word"
+        ask: "What does the underlined word mean?"
+        latin: "Fīlia agricolae equum spectat.  (spectat = looks at)"   # a bracket at the
+        underline: "agricolae"        #  end is an English hint, shown plain; underline: is
+        options: [...]                #  the word(s) to underline (needed if ask says so)
+
+      - page: |                       # a picture above the text, and a box
+          ## 1. Where the Gods Came From
+          **1.** First came Caelus...
+
+          > **Why it matters:** Romans told it to explain...
+        image: comics/comic-01-first-gods.png   # static/modules/...; until the file is
+                                                #  there, the page shows only its text
+
       - check: tap                    # tap a word in the sentence
         ask: "Tap the word that says where."
         latin: "Nauta in īnsulā habitat."
@@ -146,7 +160,8 @@ sentences it asks about, for reference: the Latin, and under it the
 student's own translation (a Core sentence) or the model English.
 
 After the last exit-ticket answer comes one more screen: every answer beside
-the right one (✓ or ✗), and each written answer beside the model. The
+the right one (✓ or ✗) with its `lead` and `explain`, and each written answer
+beside the model. (On the exit ticket `explain` shows only there.) The
 answers are saved by then, and the lesson already counts as finished.
 
 A flagged answer is saved (no second try), the student is told it was

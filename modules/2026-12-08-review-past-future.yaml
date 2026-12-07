@@ -1,0 +1,135 @@
+slug: 2026-12-08-review-past-future
+title: 'Review 8: Past and future'
+date: '2026-12-08'
+week: '2026-12-07'
+source: Week 16 Unit 2 review
+teacher: Magister Sullivan
+goal: You will be able to tell the imperfect, present, and future apart, including *erat* and *erit*.
+intro: 'Skill 8 on your tracker: was, is, will be.'
+sections:
+- kind: learn
+  title: Remember the rule
+  minutes: 3
+  do: Read the rule and the example. Tap Next when you can say the rule in your own words.
+  why: One clear rule makes every question after it easier.
+  screens:
+  - page: |
+      ## Was, is, will be
+      Find the sign before the ending:
+
+      | | Past (was ___ing, used to) | Present | Future (will) |
+      |---|---|---|---|
+      | *portō* · 1st | *portābat* | *portat* | *portābit* |
+      | *maneō* · 2nd | *manēbant* | *manent* | *manēbunt* |
+      | *regō* · 3rd | *regēbat* | *regit* | |
+      | *sum* | *erat, erant* | *est, sunt* | *erit, erunt* |
+
+      - **-ba-** = past. **-bi-, -bō, -bu-** = future (1st and 2nd conjugation).
+      - *sum*: **era-** is past, **erō, eri-, eru-** is future.
+- kind: learn
+  title: Practice
+  minutes: 7
+  do: Answer each question. A miss shows the right answer, then gives you a new one.
+  why: Pulling the answer out of your memory is what makes it stick.
+  screens:
+  - check: choice
+    ask: What does the underlined word mean?
+    latin: Augustus urbem mūtābat.
+    underline: "mūtābat"
+    options:
+    - was changing
+    - will change
+    - changes
+    answer: was changing
+    explain: '*-ba-* is the past, still going on.'
+    again:
+      ask: What does *regēbant* mean?
+      latin: Ōlim rēgēs Rōmam regēbant.
+      options:
+      - were ruling
+      - will rule
+      - rule
+      answer: were ruling
+      explain: '*-ba-*: past.'
+  - check: choice
+    ask: Choose the verb that means “will stay.”
+    latin: Mox agricolae in agrīs ______.
+    options:
+    - manēbunt
+    - manēbant
+    - manent
+    answer: manēbunt
+    explain: '*-bu-* (*-bunt*) is the future.'
+  - check: choice
+    ask: Choose the form that means “they will be.”
+    latin: Mox poētae clārī ______.
+    options:
+    - erunt
+    - erant
+    - sunt
+    answer: erunt
+    explain: '*erunt*: future of *sum*.'
+    again:
+      ask: Choose the form that means “was.”
+      latin: Ōlim Rōma parva ______.
+      options:
+      - erat
+      - erit
+      - est
+      answer: erat
+      explain: '*erat*: past of *sum*.'
+  - check: match
+    ask: Match each verb to its time.
+    pairs:
+    - - portābat
+      - past
+    - - portat
+      - present
+    - - portābit
+      - future
+    - - erit
+      - future
+  - check: type
+    ask: Type the English for *laudābunt*.
+    answer:
+    - they will praise
+    - they'll praise
+    - they’ll praise
+    explain: '*-bu-* (*-bunt*): “they will.”'
+- kind: exit
+  title: Exit ticket
+  minutes: 2
+  do: Three questions, no help. Then mark this skill ✓ or ✗ on your tracker.
+  why: This tells you whether the skill is solid before the exam.
+  screens:
+  - check: choice
+    ask: What does the underlined word mean?
+    latin: Ōlim Rōma parva erat.
+    underline: "erat"
+    options:
+    - was
+    - is
+    - will be
+    - has been
+    answer: was
+    explain: '*erat*: past of *sum*.'
+  - check: choice
+    ask: What does *iuvābunt* mean?
+    latin: Mox puerī patrem iuvābunt.
+    options:
+    - will help
+    - helped
+    - are helping
+    - were helping
+    answer: will help
+    explain: '*-bu-*: future.'
+  - check: choice
+    ask: Choose the verb that means “will stay.”
+    latin: Mox agricolae in agrīs ______.
+    options:
+    - manēbunt
+    - manēbant
+    - manent
+    - manēbat
+    answer: manēbunt
+    explain: '*-bu-*: future.'

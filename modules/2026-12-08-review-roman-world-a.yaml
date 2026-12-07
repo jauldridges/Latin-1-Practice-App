@@ -1,0 +1,290 @@
+slug: 2026-12-08-review-roman-world-a
+title: 'Review 9A: Rome in Comics, Gods and the Republic'
+date: '2026-12-08'
+week: '2026-12-07'
+source: Week 16 Unit 2 review
+teacher: Magister Sullivan
+goal: You will be able to tell the Unit 2 stories from the first gods to Cicero, and say why Romans told them.
+intro: 'Skill 9 on your tracker, part A: ten comics, from the first gods to Cicero.'
+sections:
+- kind: learn
+  title: How to read the comics
+  minutes: 1
+  do: Read how it works, then tap Next.
+  why: Knowing what to look for makes each comic faster to read.
+  screens:
+  - page: |
+      ## Rome in Comics
+      - Each comic has four panels. Read the numbered lines under the picture to match each panel.
+      - The last line says **why Romans told the story**. That line matters most.
+      - After each comic, one question. A miss shows the right answer.
+      - Comics 1–10: the first gods to Cicero.
+- kind: learn
+  title: Comics
+  minutes: 10
+  do: Read each comic, then answer its question.
+  why: The Roman World is 8 of the 40 questions on the exam.
+  screens:
+  - page: |
+      ## 1. Where the Gods Came From
+      *Fābula dē Deīs Prīmīs*
+
+      **1.** First came Caelus, the Sky, and Terra, the Earth. Their children were the Titans.
+
+      **2.** The Titan Saturn overthrew his father and ruled the gods. Venus was born from the sea foam at that moment, so she is older than the Olympians.
+
+      **3.** Saturn was warned that his children would overthrow him, so he swallowed each baby. Ops saved the last one. She gave Saturn a stone in a blanket instead.
+
+      **4.** Jupiter grew up, made Saturn spit out his brothers and sisters, and defeated the Titans. Now the Olympians ruled.
+
+      > **Why it matters:** Romans told it to explain why Jupiter is king of the gods, and how one generation of gods replaced another.
+    image: comics/comic-01-first-gods.png
+  - check: choice
+    ask: Why is Venus older than Jupiter’s brothers and sisters?
+    options:
+    - She is Jupiter’s mother.
+    - She is one of the Titans.
+    - She was born out of Jupiter’s head.
+    - She was born from the sea foam when Saturn overthrew Caelus.
+    answer: She was born from the sea foam when Saturn overthrew Caelus.
+    explain: Venus came from the sea foam when Saturn overthrew his father, before the Olympians were born.
+  - page: |
+      ## 2. Jupiter’s Children
+      *Fābula dē Līberīs Iovis*
+
+      **1.** Jupiter married his sister Juno, queen of the gods. Their sons were Mars, god of war, and Vulcan, god of fire, who made weapons for the gods.
+
+      **2.** Latona had twins with Jupiter, but no one would help her. Her children were Apollo, god of the sun and music, and Diana, goddess of the forests and the moon.
+
+      **3.** Mercury was the messenger of the gods and the god of travelers and merchants. He always had plenty of money.
+
+      **4.** Minerva had no mother. She sprang out of Jupiter’s head in full armor. She is the goddess of wisdom.
+
+      > **Why it matters:** Romans told it so that every part of life had a god to pray to: war, fire, music, the hunt, trade, and wisdom.
+    image: comics/comic-02-jupiters-children.png
+  - check: choice
+    ask: A Roman merchant is about to travel to sell his goods. Which god should he pray to?
+    options:
+    - Mercury
+    - Mars
+    - Vulcan
+    - Diana
+    answer: Mercury
+    explain: Mercury is the god of travelers and merchants.
+  - page: |
+      ## 3. Ceres and Proserpina
+      *Fābula dē Cerere et Prōserpinā*
+
+      **1.** Ceres, goddess of grain, had a daughter named Proserpina.
+
+      **2.** Pluto, king of the underworld, kidnapped Proserpina and carried her under the earth.
+
+      **3.** Ceres stopped working. Nothing grew. The people were hungry, and even the gods were afraid.
+
+      **4.** Proserpina had eaten pomegranate seeds, the food of the dead, so she must stay below for part of each year. When she is below, it is winter. When she comes back, spring returns.
+
+      > **Why it matters:** Romans told it to explain the seasons, and why farmers honored Ceres.
+    image: comics/comic-03-ceres-proserpina.png
+  - check: choice
+    ask: Why must Proserpina stay in the underworld for part of every year?
+    options:
+    - Pluto won her in a race.
+    - Jupiter was angry with Ceres.
+    - She ate the food of the dead.
+    - She wanted to be queen of the dead.
+    answer: She ate the food of the dead.
+    explain: Whoever tastes the food of the dead must stay. She ate pomegranate seeds.
+  - page: |
+      ## 4. Cornelia’s Jewels
+      *Fābulae dē Cornēliā*
+
+      **1.** Cornelia was the daughter of the great general Scipio. One day a rich visitor showed off her jewels.
+
+      **2.** **Visitor:** “And where are your jewels, Cornelia?”
+
+      **3.** **Cornelia:** “Haec sunt ōrnāmenta mea. These are my jewels.”
+
+      **4.** Cornelia taught her sons herself. She was also a patrōna: people came to her for help, and she protected them.
+
+      > **Why it matters:** Romans told it to praise pietās, duty to family and to Rome. A mother’s real wealth was her children.
+    image: comics/comic-04-cornelia.png
+  - check: choice
+    ask: Cornelia was a *patrōna*. What did a patron do?
+    options:
+    - led an army in war
+    - helped and protected the people who came for help
+    - served as consul for a year
+    - wrote the laws of the Senate
+    answer: helped and protected the people who came for help
+    explain: A patron helped and protected clients. In return, clients supported the patron.
+  - page: |
+      ## 5. Patricians and Plebeians
+      *Fābula dē Patriciīs et Plēbēiīs*
+
+      **1.** In the early Republic, the patricians, the old rich families, held the power. The plebeians, everyone else, had almost none.
+
+      **2.** So the plebeians walked out. They left Rome and camped on a hill. No farmers, no workers, no soldiers.
+
+      **3.** The Senate sent Menenius Agrippa. He told a fable: the hands and mouth refused to feed the belly, and the whole body grew weak. Rome is one body.
+
+      **4.** The plebeians came home. They won tribunes, officials who protected the plebeians and could stop the Senate. **Tribune:** “Vetō! I forbid it!”
+
+      > **Why it matters:** Romans told it to teach concordia: the parts of Rome must work together.
+    image: comics/comic-05-patricians-plebeians.png
+  - check: choice
+    ask: What does Menenius Agrippa’s fable teach?
+    options:
+    - The belly should do all the work.
+    - The plebeians should leave Rome for good.
+    - Only soldiers should rule Rome.
+    - Rome is one body, and every part needs the others.
+    answer: Rome is one body, and every part needs the others.
+    explain: If one part of the body stops working, the whole body grows weak.
+  - page: |
+      ## 6. The Gracchi
+      *Fābula dē Gracchīs*
+
+      **1.** Rome grew rich from its wars. But rich men bought up the land, and poor soldiers came home to nothing.
+
+      **2.** Tiberius Gracchus, Cornelia’s son, became tribune in 133 BCE. He passed a law to give public land to poor citizens.
+
+      **3.** Senators said he wanted to be king. A crowd of them beat him to death.
+
+      **4.** Ten years later his brother Gaius tried again. He was killed too. Romans had started to settle politics with violence.
+
+      > **Why it matters:** Romans told it as the moment concordia broke. When Romans stopped working together, the Republic began to fall.
+    image: comics/comic-06-gracchi.png
+  - check: choice
+    ask: What did Tiberius Gracchus want to give to poor citizens?
+    options:
+    - land
+    - weapons
+    - money from Egypt
+    - seats in the Senate
+    answer: land
+    explain: His law gave public land to poor citizens.
+  - page: |
+      ## 7. Marius and His Soldiers
+      *Fābula dē Mariō*
+
+      **1.** Once, only men who owned land could be Roman soldiers. They fought, then went home to their farms.
+
+      **2.** Jugurtha, a king in North Africa, paid off Roman senators. The war dragged on, and the people were angry.
+
+      **3.** Gaius Marius was a homō novus, the first in his family to become consul. In 107 BCE he let poor men with no land join the army, and he paid them.
+
+      **4.** The soldiers won, and Marius got them land. Now soldiers were loyal to their general, not the Senate. Marius was consul seven times.
+
+      > **Why it matters:** Romans told it as a warning: an army loyal to one man, not to Rome.
+    image: comics/comic-07-marius.png
+  - check: choice
+    ask: What was a *homō novus*?
+    options:
+    - a soldier who owned no land
+    - a king who paid off senators
+    - the first man in his family to become consul
+    - a general who marched on Rome
+    answer: the first man in his family to become consul
+    explain: A “new man” was the first in his family to reach the consulship. Marius and Cicero were both new men.
+  - page: |
+      ## 8. Sulla Marches on Rome
+      *Fābula dē Sullā*
+
+      **1.** In 88 BCE the Senate gave Sulla command of a rich war in the East. Marius got a tribune to take it away and give it to him.
+
+      **2.** Sulla’s soldiers were loyal to him. He marched them into Rome, the first Roman general to do it.
+
+      **3.** As dictator, Sulla posted lists of names, the proscriptions. Anyone on a list could be killed for a reward, and his property was taken.
+
+      **4.** Sulla called himself Fēlīx, “Lucky.” Then he gave up his power and retired.
+
+      > **Why it matters:** Romans told it to show what happens to the laws once a general marches on Rome.
+    image: comics/comic-08-sulla.png
+  - check: choice
+    ask: What were Sulla’s proscriptions?
+    options:
+    - new laws to protect the plebeians
+    - lists of names; anyone on a list could be killed for a reward
+    - lists of soldiers who would get land
+    - rules for who could have a triumph
+    answer: lists of names; anyone on a list could be killed for a reward
+    explain: A name on the list meant death and the loss of your property.
+  - page: |
+      ## 9. Pompey the Great
+      *Fābula dē Pompeiō*
+
+      **1.** At 23, Gnaeus Pompeius raised his own army with his family’s money and fought on Sulla’s side.
+
+      **2.** Sulla gave him a nickname. **Sulla:** “Magnus! The Great!”
+
+      **3.** Pompey was under 30 and held no office. He demanded a triumph, a victory parade through Rome. The law said no. So did Sulla.
+
+      **4.** Sulla gave in. Pompey got his triumph. **Pompey:** “More people worship the rising sun than the setting sun.”
+
+      > **Why it matters:** Romans told it to show how a popular general with an army could bend the law.
+    image: comics/comic-09-pompey.png
+  - check: choice
+    ask: Why did the law say Pompey could not have a triumph?
+    options:
+    - He had lost the war.
+    - He was not a Roman citizen.
+    - He was too old.
+    - He held no elected office.
+    answer: He held no elected office.
+    explain: Only a man elected to high office could have a triumph.
+  - page: |
+      ## 10. Cicero and Catiline
+      *Fābula dē Cicerōne*
+
+      **1.** Marcus Tullius Cicero came from Arpinum, the same small town as Marius. He was a homō novus too, but he rose by speaking, not fighting.
+
+      **2.** In 63 BCE Cicero was consul. Catiline, a noble who had lost the election, planned to kill the consuls and take power with an army.
+
+      **3.** Cicero found out and attacked Catiline with speeches in the Senate. **Cicero:** “Quō ūsque tandem abūtēre, Catilīna, patientiā nostrā? How long, Catiline, will you abuse our patience?”
+
+      **4.** Catiline fled. Cicero had five of his friends put to death without a trial. Years later, his enemies drove Cicero out of Rome for it. **Cicero:** “Cēdant arma togae. Let weapons give way to the toga.”
+
+      > **Why it matters:** Romans told it to ask: can words protect a republic from a man with an army?
+    image: comics/comic-10-cicero.png
+  - check: choice
+    ask: Cicero’s motto was *Cēdant arma togae*. What does it mean?
+    options:
+    - Let weapons give way to the toga.
+    - The army is stronger than the Senate.
+    - Every citizen needs a sword.
+    - The toga is the dress of a soldier.
+    answer: Let weapons give way to the toga.
+    explain: The toga was what a citizen wore in peace. Words and laws should beat weapons.
+- kind: exit
+  title: Exit ticket
+  minutes: 2
+  do: Three questions, no help. Then mark skill 9 ✓ or ✗ on your tracker.
+  why: This tells you whether the stories stuck before the exam.
+  screens:
+  - check: choice
+    ask: Who gave Pompey the name *Magnus*?
+    options:
+    - Marius
+    - Cicero
+    - Sulla
+    - Caesar
+    answer: Sulla
+    explain: Sulla called the young general “the Great.”
+  - check: choice
+    ask: What could a tribune do?
+    options:
+    - protect the plebeians and stop the Senate
+    - command the army in Asia
+    - choose the next king
+    - lead the priests of Jupiter
+    answer: protect the plebeians and stop the Senate
+    explain: Tribunes were won by the plebeians to protect them.
+  - check: choice
+    ask: Why did Ceres stop making the crops grow?
+    options:
+    - Jupiter told her to rest.
+    - The Titans burned her fields.
+    - The farmers forgot to pray to her.
+    - Her daughter had been taken to the underworld.
+    answer: Her daughter had been taken to the underworld.
+    explain: Pluto kidnapped Proserpina, and Ceres grieved.
