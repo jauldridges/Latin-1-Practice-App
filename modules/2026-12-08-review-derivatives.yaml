@@ -1,0 +1,160 @@
+slug: 2026-12-08-review-derivatives
+title: 'Review 10: Words from Latin'
+date: '2026-12-08'
+week: '2026-12-07'
+group: Unit 2 review
+order: 11
+source: Unit 2 study guide, "Words that came from Latin" and the Related Words column
+teacher: Magister Sullivan
+goal: You will be able to use a Latin word you know to work out an English or Spanish word that comes from it.
+intro: 'Part C on the exam: English and Spanish words that come from Latin.'
+sections:
+- kind: learn
+  title: Remember the rule
+  minutes: 3
+  do: Read the rule and the examples. Tap Next when you can say the rule in your own words.
+  why: Part C of the exam asks where English and Spanish words come from.
+  screens:
+  - page: |
+      ## Words that come from Latin
+      - Many English words grow from a Latin word. Find the Latin hiding in the English word, then use what the Latin means.
+      - The English word often comes from the **stem**, the second form minus its ending: *rēx, rēgis* → **rēg-** → *regal*, “like a king.”
+      - Spanish keeps even more of the Latin: *pater* → *padre*, *liber* → *libro*, *lēx* → *ley*.
+
+      | Latin | English | Spanish |
+      |---|---|---|
+      | *pater, patris*, father | paternal | padre |
+      | *liber, librī*, book | library | libro |
+      | *corpus, corporis*, body | corporation, corpse | cuerpo |
+      | *scrībō*, write | script, scribe | escribir |
+      | *audiō*, hear | audio, audience | oír |
+
+      **Watch out:** a look-alike isn't always related. *pāreō* (obey) is not *parō* (prepare), and *liber* (book) is not *līberī* (children).
+- kind: learn
+  title: Practice
+  minutes: 7
+  do: Answer each question. A miss shows the right answer, then gives you a new one.
+  why: Pulling the answer out of your memory is what makes it stick.
+  screens:
+  - check: choice
+    ask: Which Latin word does **library** come from?
+    focus: library
+    options:
+    - '*liber, librī*, book'
+    - '*līberī*, children'
+    - '*lēx, lēgis*, law'
+    answer: '*liber, librī*, book'
+    explain: '*liber*, book: a library is a place full of books. (Spanish *libro*.)'
+    again:
+      ask: Which Latin word does **paternal** come from?
+      focus: paternal
+      options:
+      - '*pater, patris*, father'
+      - '*pāx, pācis*, peace'
+      - '*pāreō*, obey'
+      answer: '*pater, patris*, father'
+      explain: '*pater*, father: paternal means fatherly. (Spanish *padre*.)'
+  - check: choice
+    ask: A **juvenile** court hears cases about whom?
+    focus: juvenile
+    show: 'Latin you know: *iuvenis*, “young man”'
+    options:
+    - young people
+    - judges
+    - old laws
+    answer: young people
+    explain: '*iuvenis* is a young man: juvenile means having to do with young people.'
+    again:
+      ask: An **invincible** army is one that…
+      focus: invincible
+      show: 'Latin you know: *vincō*, “conquer, win”'
+      options:
+      - can't be conquered
+      - can't be seen
+      - is very large
+      answer: can't be conquered
+      explain: '*vincō* is conquer: in-vinc-ible means it can’t be conquered.'
+  - check: choice
+    ask: Spanish **hombre** (man) comes from which Latin word?
+    focus: hombre
+    options:
+    - '*homō, hominis*, person'
+    - '*omnis*, every'
+    - '*nōmen, nōminis*, name'
+    answer: '*homō, hominis*, person'
+    explain: '*homō, hominis*: Spanish *hombre*, English *homicide*.'
+    again:
+      ask: Spanish **ley** (law) comes from which Latin word?
+      focus: ley
+      options:
+      - '*lēx, lēgis*, law'
+      - '*liber, librī*, book'
+      - '*rēx, rēgis*, king'
+      answer: '*lēx, lēgis*, law'
+      explain: '*lēx*, law: Spanish *ley*, English *legal*.'
+  - check: type
+    ask: Type the Latin verb that **mission** and **transmit** come from.
+    answer:
+    - mittō
+    - mittere
+    - mittō, mittere
+    explain: '*mittō*, send: a mission is a sending, and to transmit is to send across.'
+  - check: match
+    ask: Match each English word to the Latin it comes from.
+    pairs:
+    - - credible
+      - '*crēdō*, believe'
+    - - factory
+      - '*faciō*, make'
+    - - audience
+      - '*audiō*, hear'
+    - - corpse
+      - '*corpus*, body'
+    explain: 'A credible story can be believed; a factory makes things; an audience hears; a corpse is a body.'
+  - check: choice
+    ask: A **nominee** is someone who has been…
+    focus: nominee
+    show: 'Latin you know: *nōmen, nōminis*, “name”'
+    options:
+    - named for a job or a prize
+    - paid for their work
+    - born in a big city
+    answer: named for a job or a prize
+    explain: '*nōmen* is name: a nominee has been named for something.'
+- kind: exit
+  title: Exit ticket
+  minutes: 2
+  do: Three questions, no help.
+  why: This tells you whether you're ready for Part C.
+  screens:
+  - check: choice
+    ask: Which Latin word does **regal** come from?
+    focus: regal
+    options:
+    - '*rēx, rēgis*, king'
+    - '*lēx, lēgis*, law'
+    - '*pāx, pācis*, peace'
+    - '*dux, ducis*, leader'
+    answer: '*rēx, rēgis*, king'
+    explain: 'The stem **rēg-** of *rēx, rēgis*: regal means like a king.'
+  - check: choice
+    ask: Spanish **padre** comes from which Latin word?
+    focus: padre
+    options:
+    - '*pater, patris*, father'
+    - '*pāreō*, obey'
+    - '*pāx, pācis*, peace'
+    - '*parō*, prepare'
+    answer: '*pater, patris*, father'
+    explain: '*pater*, father: Spanish *padre*, English *paternal*.'
+  - check: choice
+    ask: An **omnivore** eats…
+    focus: omnivore
+    show: 'Latin you know: *omnis*, “every; (plural) all”'
+    options:
+    - all kinds of food
+    - only plants
+    - only meat
+    - very little
+    answer: all kinds of food
+    explain: '*omnis* is every, all: an omnivore eats all kinds of food.'

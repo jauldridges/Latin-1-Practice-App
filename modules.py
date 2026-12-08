@@ -328,7 +328,9 @@ def build(raw, words_by_week=None, all_words=(), stories=None):
          "date": str(raw.get("date") or ""), "week": str(raw.get("week") or ""),
          "intro": raw.get("intro") or "", "source": raw.get("source") or "", "sections": [],
          "goal": raw.get("goal") or raw.get("intro") or "", "greeting": raw.get("greeting") or GREETING,
-         "teacher": raw.get("teacher") or "your teacher"}
+         "teacher": raw.get("teacher") or "your teacher",
+         # lessons that belong together (a unit's review) list under one heading, in `order`
+         "group": str(raw.get("group") or ""), "order": int(raw.get("order") or 0)}
     for si, sraw in enumerate(raw.get("sections") or []):
         kind = sraw.get("kind") or "learn"
         if kind not in SECTION_KINDS:
@@ -653,6 +655,21 @@ def exit_review(sec, run):
             row.update(given=given, correct=c["answer"][0] if c["answer"] else "")
         out.append(row)
     return out
+
+
+def exit_score(m, run):
+    """(right first time, answered, questions) on the lesson's exit ticket."""
+    checks = [c for sec in m["sections"] if sec["kind"] == "exit"
+              for c in sec["screens"] if c["kind"] == "check" and c["type"] not in ("written", "translate")]
+    answers = (run or {}).get("answers") or {}
+    got = [answers[c["id"]] for c in checks if c["id"] in answers]
+    return sum(1 for a in got if a.get("first")), len(got), len(checks)
+
+
+def ordered(lessons):
+    """Newest class day first; on one day, a group's own order (Check-up, Review 1, 2, ...)."""
+    out = sorted(lessons, key=lambda m: (m.get("order", 0), m["slug"]))
+    return sorted(out, key=lambda m: m["date"], reverse=True)
 
 
 def _advance(m, run):

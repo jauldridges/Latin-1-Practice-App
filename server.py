@@ -34,6 +34,7 @@ import checks
 import dataio
 import dates
 import drill
+import exams
 import fsrs
 import identity
 import lessons
@@ -143,7 +144,7 @@ def _close_db(exc):
 OPEN_PREFIXES = ("/static", "/login", "/logout", "/signin", "/signout",
                  "/favicon", "/healthz")
 TEACHER_PREFIXES = ("/review", "/teaching", "/teacher", "/quiz")
-STUDENT_PREFIXES = ("/drill", "/practice", "/q/", "/due/", "/homework", "/nle", "/di", "/lessons")
+STUDENT_PREFIXES = ("/drill", "/practice", "/q/", "/due/", "/homework", "/nle", "/di", "/lessons", "/exam/")
 AUDIO_PREFIX = "/audio/"
 # A signed-in student or the teacher: recordings, and Reader passages, which
 # the teacher opens to preview and to project in class.
@@ -637,7 +638,9 @@ def index():
         ctx["spacing"] = goals.spacing_flag(events)
         ctx["idle_days"] = goals.days_since_practice(events)
         ctx["upcoming"] = upcoming_assessments(db)
-        shown = visible_modules(db)
+        ctx["exams"] = upcoming_exams()
+        # An exam coming up is the one thing at the top; its page leads to its lessons.
+        shown = [] if ctx["exams"] else visible_modules(db)
         if shown:
             run = _module_run(db, student, shown[0]["slug"])
             if not (run and run.get("finished")):
@@ -3935,7 +3938,7 @@ def visible_modules(db):
     """Published lessons, newest first; the teacher in student mode sees all."""
     pub = modules_published(db)
     shown = [m for m in _MODULES.values() if m["slug"] in pub or student_mode() or teacher_view()]
-    return sorted(shown, key=lambda m: (m["date"], m["slug"]), reverse=True)
+    return modules.ordered(shown)
 
 
 def lesson_stories(db):
@@ -3967,6 +3970,76 @@ def _module_run(db, student, slug):
     return store.get_setting(db, modules.run_key(student, slug))
 
 
+# ==========================================================================
+# Exam study pages (exams.py, exams/*.yaml): an exam's parts and skills, as
+# the study guide and the students' tracker have them, with each skill's
+# Review lesson and practice questions, and where this student stands.
+# ==========================================================================
+
+_EXAMS, _EXAM_PROBLEMS = exams.load_all()
+
+
+def upcoming_exams():
+    return exams.upcoming(_EXAMS)
+
+
+def _lesson_state(db, student, slug, shown):
+    """A lesson's line on the exam page: its title, whether this student can
+    open it, started / done, and its exit-ticket score."""
+    m = _MODULES.get(slug)
+    if m is None or slug not in shown:
+        return None
+    run = _module_run(db, student, slug)
+    right, answered, total = modules.exit_score(m, run)
+    return {"slug": slug, "title": m["title"], "started": bool(run), "done": bool(run and run.get("finished")),
+            "right": right, "answered": answered, "total": total}
+
+
+@app.route("/exam/<slug>")
+def exam_page(slug):
+    db = get_db()
+    e = _EXAMS.get(slug)
+    if e is None:
+        abort(404)
+    student = current_student()
+    events = store.events_for_student(db, student)
+    shown = {m["slug"] for m in visible_modules(db)}
+    practiceable = _practiceable(db)
+    checkup = _lesson_state(db, student, e["checkup"], shown) if e["checkup"] else None
+    results, checkup_done = {}, False
+    if checkup and checkup["started"]:
+        results, checkup_done = exams.checkup_results(_MODULES[e["checkup"]], _module_run(db, student, e["checkup"]))
+    parts, marks = [], []
+    for p in e["parts"]:
+        part = dict(p, skill_rows=[], words_ready=None, story_rows=[])
+        if p["words"]:
+            ws = [w for w in _DRILL_WORDS if w.get("week") in set(p["words"])]
+            part["words_ready"] = goals.readiness([], ws, events, _SPEC)["word_totals"]
+            part["weeks_param"] = ",".join(p["words"]) + ","
+        if p["stories"]:
+            part["story_rows"] = assessment_stories(db, student, p["stories"])
+        for s in p["skills"]:
+            nodes = [n for n in s["nodes"] if n in practiceable]
+            lessons_ = [x for x in (_lesson_state(db, student, l, shown) for l in s["lessons"]) if x]
+            review = None
+            if lessons_ and all(l["answered"] == l["total"] and l["total"] for l in lessons_):
+                review = (sum(l["right"] for l in lessons_), sum(l["answered"] for l in lessons_),
+                          sum(l["total"] for l in lessons_))
+            cu = results.get(s["n"]) if (s["n"] and checkup_done) else None
+            row = dict(s, lessons_=lessons_, checkup=cu, mark=exams.mark(cu, review), review=review,
+                       ready=goals.readiness(nodes, [], events, _SPEC)["topic_totals"] if nodes else None,
+                       topics_param=",".join(nodes) + "," if nodes else "")
+            part["skill_rows"].append(row)
+            if s["n"]:
+                marks.append(row)
+        parts.append(part)
+    return render_template("exam.html", e=e, parts=parts, marks=marks, checkup=checkup,
+                           checkup_done=checkup_done, when=goals.when_label(e["date"]),
+                           days=goals.days_until(e["date"]),
+                           guide=url_for("static", filename=e["guide"]) if e["guide"] and
+                           os.path.isfile(os.path.join(app.static_folder, e["guide"])) else "")
+
+
 def _module_progress(db, student, m, run=None, events=None):
     run = run if run is not None else _module_run(db, student, m["slug"])
     events = events if events is not None else store.events_for_student(db, student)
@@ -3984,8 +4057,10 @@ def lessons_index():
     for m in visible_modules(db):
         run = _module_run(db, student, m["slug"])
         rows.append({"m": m, "run": run, "published": m["slug"] in modules_published(db),
-                     "state": "done" if run and run.get("finished") else ("started" if run else "new")})
-    return render_template("lessons_index.html", rows=rows)
+                     "state": "done" if run and run.get("finished") else ("started" if run else "new"),
+                     "score": modules.exit_score(m, run)})
+    return render_template("lessons_index.html", rows=rows,
+                           exams=[dict(e, lessons=exams.lesson_slugs(e)) for e in upcoming_exams()])
 
 
 @app.route("/lessons/<slug>")
@@ -4146,7 +4221,7 @@ def teacher_modules():
     roster = [r["student_id"] for r in store.roster(db, active_only=True)]
     rows = []
     versions = _audio_versions()
-    for m in sorted(_MODULES.values(), key=lambda m: (m["date"], m["slug"]), reverse=True):
+    for m in modules.ordered(_MODULES.values()):
         runs = [store.get_setting(db, modules.run_key(sid, m["slug"])) for sid in roster]
         keys = [c["key"] for c in modules.clips(m)]                 # what its Record it page lists
         rows.append({"m": m, "published": m["slug"] in pub, "problems": modules.problems(m, _READINGS),

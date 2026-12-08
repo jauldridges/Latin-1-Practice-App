@@ -384,7 +384,9 @@ class TestChecks(unittest.TestCase):
 
     def test_the_unit_2_review_lessons(self):
         slugs = [s for s in LESSONS if s.startswith("2026-12-08-")]
-        self.assertEqual(len(slugs), 11)
+        self.assertEqual(len(slugs), 12)
+        self.assertEqual([m["title"].split(":")[0] for m in modules.ordered(LESSONS[x] for x in slugs)],
+                         ["Unit 2 Check-up"] + ["Review %s" % n for n in "1 2 3 4 5 6 7 8 9A 9B 10".split()])
         check = LESSONS["2026-12-08-unit-2-check-up"]
         exit_ = next(s for s in check["sections"] if s["kind"] == "exit")
         checks = [c for c in exit_["screens"] if c["kind"] == "check"]
@@ -517,6 +519,7 @@ class TestRoutes(unittest.TestCase):
         sys.modules.pop("server", None)
         import server
         server.app.config["TESTING"] = True
+        server._EXAMS = {}            # no exam coming up: the home screen's lesson card shows (tests/test_exams.py)
         self.server = server
         self.db = store.connect(self.db_path)
         store.add_student(self.db, "403217", "Block 3")

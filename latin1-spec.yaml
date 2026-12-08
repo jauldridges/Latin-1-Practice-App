@@ -919,8 +919,8 @@ nodes:
   - id: MS-091
     label: Ablative of manner
     unit: 3
-    week: 2026-12-07
-    day: 2026-12-09
+    week: 2026-12-14         # not taught before the Unit 2 exam (December 10): a placeholder week
+    day: 2026-12-16
     vehicle: lesson
     prereqs: [MS-089]
     assess: [recognize, translate]
@@ -928,8 +928,8 @@ nodes:
   - id: MS-092
     label: Ablative of time when
     unit: 3
-    week: 2026-12-07
-    day: 2026-12-10
+    week: 2026-12-14         # not taught before the Unit 2 exam (December 10): a placeholder week
+    day: 2026-12-17
     vehicle: lesson
     prereqs: [MS-079]
     assess: [recognize, translate]
@@ -937,8 +937,8 @@ nodes:
   - id: MS-093
     label: Ablative of time within which
     unit: 3
-    week: 2026-12-07
-    day: 2026-12-10
+    week: 2026-12-14         # not taught before the Unit 2 exam (December 10): a placeholder week
+    day: 2026-12-17
     vehicle: lesson
     prereqs: [MS-092]
     assess: [recognize, translate]
@@ -973,8 +973,8 @@ nodes:
   - id: MS-097
     label: Imperfect of sum
     unit: 3
-    week: 2026-12-14
-    day: 2026-12-14
+    week: 2026-12-07         # moved up from Dec 14: taught Monday December 7, on the Unit 2 exam
+    day: 2026-12-07
     vehicle: lesson
     prereqs: [MS-040, MS-094]
     assess: [recall, produce]
@@ -1000,8 +1000,8 @@ nodes:
   - id: MS-100
     label: Future of sum
     unit: 3
-    week: 2026-12-14
-    day: 2026-12-15
+    week: 2026-12-07         # moved up from Dec 14 with MS-097
+    day: 2026-12-07
     vehicle: lesson
     prereqs: [MS-040, MS-098]
     assess: [recall, produce]

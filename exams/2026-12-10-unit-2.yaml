@@ -1,0 +1,61 @@
+# The Unit 2 exam's study page (/exam/unit-2), built like the Unit 2 Study
+# Guide: the exam's four parts, the nine skills on the students' tracker,
+# each with its Review lesson and its practice questions. See exams.py.
+slug: unit-2
+title: Unit 2 Exam
+date: 2026-12-10                 # Thursday December 10
+about: "40 multiple-choice questions · about 45 minutes"
+checkup: 2026-12-08-unit-2-check-up      # its questions' leads say "Skill N: ..."
+guide: exams/unit-2-study-guide.pdf      # static/..., the printed study guide
+
+not_on_exam:
+  - "Writing in Latin. Every question is multiple choice."
+  - "Macrons. You never have to write them."
+  - "Words from Unit 1 lists, or words a story glossed for you."
+  - "The future of 3rd and 4th conjugation verbs."
+  - "The stories word for word. Know what happened and why Romans told it."
+
+parts:
+  - id: A
+    title: Vocabulary
+    questions: 10
+    about: "Words from the Unit 2 lists (October 19 to November 30)."
+    words: [week_of_oct_19, week_of_oct_26, week_of_nov_2, week_of_nov_9, week_of_nov_16, week_of_nov_30]
+
+  - id: B
+    title: Forms and meaning
+    questions: 16
+    about: "Two questions on each of skills 1 to 8."
+    skills:
+      - {n: 1, title: The genitive, lessons: [2026-12-08-review-genitive],
+         nodes: [MS-052, MS-053, MS-054, MS-055, MS-056]}
+      - {n: 2, title: The dative, lessons: [2026-12-08-review-dative],
+         nodes: [MS-057, MS-058, MS-059, MS-060]}
+      - {n: 3, title: Third declension, lessons: [2026-12-08-review-third-declension],
+         nodes: [MS-062, MS-063, MS-064, MS-065, MS-066, MS-070]}
+      - {n: 4, title: Adjectives, lessons: [2026-12-08-review-adjectives],
+         nodes: [MS-042, MS-043, MS-044, MS-045, MS-046, MS-071]}
+      - {n: 5, title: Commands, lessons: [2026-12-08-review-commands],
+         nodes: [MS-049, MS-050, MS-077, MS-078]}
+      - {n: 6, title: Four conjugations, lessons: [2026-12-08-review-conjugations],
+         nodes: [MS-072, MS-073, MS-074, MS-075, MS-158]}
+      - {n: 7, title: The ablative, lessons: [2026-12-08-review-ablative],
+         nodes: [MS-079, MS-080, MS-081, MS-082, MS-083, MS-084, MS-085, MS-086, MS-087, MS-088, MS-089, MS-090]}
+      - {n: 8, title: Past and future, lessons: [2026-12-08-review-past-future],
+         nodes: [MS-094, MS-095, MS-096, MS-097, MS-098, MS-100, MS-101]}     # not MS-099: not on the exam
+
+  - id: C
+    title: The Roman World
+    questions: 8
+    about: "The Unit 2 stories: what happened and why Romans told them. Plus English and Spanish words that come from Latin."
+    skills:
+      - {n: 9, title: The Roman World,
+         lessons: [2026-12-08-review-roman-world-a, 2026-12-08-review-roman-world-b],
+         nodes: [RW-064, RW-065, RW-053, RW-022, RW-023, RW-020, RW-034, RW-036, RW-037]}
+      - {title: Words from Latin, lessons: [2026-12-08-review-derivatives]}
+
+  - id: D
+    title: Reading
+    questions: 6
+    about: "A short new story with help for hard words. The questions are in English. Practice on the Unit 2 stories."
+    stories: [2026-10-19, 2026-10-26, 2026-11-02, 2026-11-09, 2026-11-16, 2026-11-30]   # Reader stories taught these weeks

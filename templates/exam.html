@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}{{ e.title }} — Latin I{% endblock %}
+{% block content %}
+{# An exam's study page (exams.py): built like the study guide, part by part,
+   each skill with its tracker mark, its Review lesson and its practice. #}
+<p class="small muted" style="margin-bottom:0">Exam · {{ e.date | longday }}</p>
+<h1 style="margin-top:2px">{{ e.title }}</h1>
+<p class="due-line"><span class="due-when {{ 'soon' if days is not none and 0 <= days <= 3 }}">{{ when }}</span>
+  {% if e.about %}<span class="small muted">{{ e.about }}</span>{% endif %}</p>
+
+<section class="card exam-how">
+  <h2>How to study</h2>
+  <ol>
+    <li>{% if checkup and checkup.done %}<strong>Check-up: done ✓</strong> Your tracker below shows what it found.
+      {% else %}<strong>Take the Check-up</strong>: two questions on each skill, about 10 minutes. It fills in your tracker.{% endif %}</li>
+    <li><strong>Open the Review lesson</strong> for every skill marked ✗. Its exit ticket updates the mark.</li>
+    <li><strong>Drill the Unit 2 words</strong>, then <strong>practice</strong> any skill that's still shaky.</li>
+  </ol>
+  <div class="lesson-row-btns">
+    {% if checkup %}<a class="bigbtn {{ 'secondary' if checkup.done }}" href="{{ url_for('lesson_screen', slug=checkup.slug) }}">{{ 'See the Check-up again' if checkup.done else ('Keep going: Check-up' if checkup.started else 'Take the Check-up') }}</a>{% endif %}
+    {% if guide %}<a class="bigbtn secondary" href="{{ guide }}" target="_blank" rel="noopener">Study guide (PDF)</a>{% endif %}
+  </div>
+</section>
+
+{% if marks %}
+<h2>Your tracker</h2>
+<p class="small muted" style="margin-top:-4px">✗ means review it. The Check-up sets each mark; a skill's Review lesson
+  exit ticket changes it.</p>
+<div class="exam-tracker">
+  {% for s in marks %}
+  <a class="exam-mark exam-mark-{{ {'✓': 'ok', '✗': 'no'}.get(s.mark, 'none') }}" href="#skill-{{ s.n }}">
+    <span class="exam-mark-sym">{{ s.mark or '–' }}</span>
+    <span class="exam-mark-name"><span class="small">Skill {{ s.n }}</span> {{ s.title }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% for p in parts %}
+<section class="exam-part">
+  <h2><span class="exam-part-id">Part {{ p.id }}</span> {{ p.title }}{% if p.questions %} <span class="small muted">· {{ p.questions }} questions</span>{% endif %}</h2>
+  {% if p.about %}<p class="small muted" style="margin-top:-4px">{{ p.about }}</p>{% endif %}
+
+  {% if p.words_ready %}{% set w = p.words_ready %}
+  <div class="card exam-skill">
+    <div class="exam-skill-head"><strong>Unit 2 words</strong> <span class="small muted">{{ w.total }} words</span></div>
+    <div class="ready-pills">
+      <span class="pill solid">{{ w['solid'] }} solid</span>
+      <span class="pill shaky">{{ w['shaky'] }} shaky</span>
+      <span class="pill notyet">{{ w['not yet'] }} not yet</span>
+    </div>
+    <div class="lesson-row-btns">
+      <a class="bigbtn" href="{{ url_for('drill_session', week=p.weeks_param, direction='both') }}">Drill the Unit 2 words</a>
+    </div>
+  </div>
+  {% endif %}
+
+  {% for s in p.skill_rows %}
+  <div class="card exam-skill" {% if s.n %}id="skill-{{ s.n }}"{% endif %}>
+    <div class="exam-skill-head">
+      {% if s.n %}<span class="exam-mark-sym exam-mark-{{ {'✓': 'ok', '✗': 'no'}.get(s.mark, 'none') }}">{{ s.mark or '–' }}</span>{% endif %}
+      <strong>{% if s.n %}Skill {{ s.n }}: {% endif %}{{ s.title }}</strong>
+    </div>
+    <div class="small exam-skill-facts">
+      {% if s.n %}<span>Check-up: {% if s.checkup %}{{ s.checkup[0] }} of {{ s.checkup[1] }} right{% else %}<span class="muted">not taken yet</span>{% endif %}</span>{% endif %}
+      {% for l in s.lessons_ %}<span>{{ l.title.split(':')[0] }}: {% if l.answered == l.total and l.total %}exit ticket {{ l.right }} of {{ l.total }}{% elif l.started %}started{% else %}<span class="muted">not started</span>{% endif %}</span>{% endfor %}
+    </div>
+    {% if s.ready %}<div class="ready-pills">
+      <span class="pill solid">{{ s.ready['solid'] }} solid</span>
+      <span class="pill shaky">{{ s.ready['shaky'] }} shaky</span>
+      <span class="pill notyet">{{ s.ready['not yet'] }} not yet</span>
+      <span class="small muted">practice topics</span>
+    </div>{% endif %}
+    <div class="lesson-row-btns">
+      {% for l in s.lessons_ %}
+      <a class="bigbtn {{ 'secondary' if l.done or s.mark == '✓' }}" href="{{ url_for('lesson_screen', slug=l.slug) }}">{{ l.title }}{% if l.done %} ✓{% endif %}</a>
+      {% endfor %}
+      {% if s.topics_param %}<a class="bigbtn secondary" href="{{ url_for('practice_session', node=s.topics_param) }}">Practice questions</a>{% endif %}
+    </div>
+  </div>
+  {% endfor %}
+
+  {% if p.story_rows %}
+  <div class="exam-stories">
+  {% for st in p.story_rows %}
+  <a class="exam-story" href="{{ url_for('reader_page', slug=st.slug) }}">
+    <span class="la">{{ st.title }}</span>
+    <span class="small muted">{% if st.n_q %}{{ st.right }} of {{ st.n_q }} questions right{% else %}Read it{% endif %}</span>
+  </a>
+  {% endfor %}
+  </div>
+  {% elif p.stories %}
+  <p class="small muted">The stories will be here once they're in the Reader.</p>
+  {% endif %}
+</section>
+{% endfor %}
+
+{% if e.not_on_exam %}
+<section class="card exam-not">
+  <h2>Not on the exam</h2>
+  <ul>{% for x in e.not_on_exam %}<li>{{ x }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+
+<p style="text-align:center"><a href="{{ url_for('index') }}">Back home</a></p>
+{% endblock %}

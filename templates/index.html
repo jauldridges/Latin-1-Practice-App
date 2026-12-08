@@ -4,6 +4,16 @@
   <h1>Salvē!</h1>
   {% with say=magister_line.text if magister_line else none, lex=magister_line.lex if magister_line else none %}{% include "_magister.html" %}{% endwith %}
 
+  {# An exam coming up: the one thing to do first, above everything else. #}
+  {% for ex in exams or [] %}
+  <section class="card exam-card">
+    <div class="small">{{ ex.date | longday }} · <strong>{{ 'today' if ex.days == 0 else ('tomorrow' if ex.days == 1 else 'in %d days' % ex.days) }}</strong></div>
+    <h2>{{ ex.title }}</h2>
+    {% if ex.about %}<p class="small">{{ ex.about }}</p>{% endif %}
+    <a class="bigbtn" href="{{ url_for('exam_page', slug=ex.slug) }}">Study for it</a>
+  </section>
+  {% endfor %}
+
   {% if lesson_card %}{% set lm = lesson_card.m %}
   <section class="card lesson-card">
     <div class="small muted">Lesson{% if lm.date %} · {{ lm.date | longday }}{% endif %}</div>

@@ -710,6 +710,23 @@ after every five words, a check on each.
   the year-end purge and by Start over in student mode. `tests/test_modules.py`
   loads every lesson file and walks it through.
 
+## Exam study pages
+
+One YAML file per exam in `exams/` (`exams.py`; the first is
+`exams/2026-12-10-unit-2.yaml`): the date, what's not on the exam, and its
+parts, as the printed study guide has them. A part lists its vocabulary weeks
+(a **Drill the Unit 2 words** button), or its skills (each with its Review
+lessons and the grammar topics its **Practice questions** come from), or the
+weeks whose Reader stories to practice on. `/exam/<slug>` shows it, with the
+student's **tracker**: each skill ✓ or ✗ from the Check-up lesson (two
+questions per skill, their `lead` "Skill N: ..."), changed by that skill's
+Review lesson exit ticket once it's finished. From three weeks before the
+exam to its day, the student home screen leads with a card for it ("Study for
+it") instead of the newest lesson; the Lessons tab lists the review lessons
+under their `group` heading in `order`. A study guide PDF in `static/` is
+linked if the file names one (`guide:`). Lessons not published don't show on
+it. `tests/test_exams.py`.
+
 ## DI mode: the first declension, step by step
 
 A second mode that **teaches**, beside practice, which only reviews. It is the

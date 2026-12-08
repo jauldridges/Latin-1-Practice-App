@@ -1273,3 +1273,33 @@ kbd { border: 1px solid #bbb; border-bottom-width: 2px; border-radius: 4px; padd
 .mod-rec { margin: 6px 0 10px; }
 .mod-rec-bar { height: 8px; border-radius: 4px; background: #e8e4dc; overflow: hidden; margin-top: 4px; max-width: 320px; }
 .mod-rec-bar span { display: block; height: 100%; background: var(--solid); }
+
+/* An exam: its card on the home screen, and its study page */
+.exam-card { border-left: 5px solid var(--solid); background: #eef5f0; }
+.exam-card h2 { margin: 4px 0 6px; font-size: 24px; }
+.exam-how ol { margin: 6px 0 12px; padding-left: 22px; }
+.exam-how li { margin: 4px 0; }
+.exam-tracker { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin: 8px 0 18px; }
+.exam-mark { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--card); color: inherit; text-decoration: none; }
+.exam-mark-name { line-height: 1.25; }
+.exam-mark-name .small { display: block; color: var(--muted); }
+.exam-mark-sym { flex: none; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center;
+  justify-content: center; font-weight: 800; background: #ece8e0; color: var(--muted); }
+.exam-mark-ok .exam-mark-sym, .exam-mark-sym.exam-mark-ok { background: var(--solid); color: #fff; }
+.exam-mark-no .exam-mark-sym, .exam-mark-sym.exam-mark-no { background: #b3261e; color: #fff; }
+.exam-part { margin: 22px 0 8px; }
+.exam-part h2 { margin-bottom: 6px; }
+.exam-part-id { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+  color: #fff; background: var(--solid); border-radius: 6px; padding: 2px 8px; vertical-align: 3px; }
+.exam-skill { padding: 12px 14px; }
+.exam-skill-head { display: flex; align-items: center; gap: 10px; font-size: 18px; }
+.exam-skill-facts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 6px 0; }
+.exam-skill .ready-pills { margin: 6px 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.exam-skill .lesson-row-btns { margin-top: 8px; }
+.exam-not ul { margin: 6px 0; padding-left: 20px; }
+.lesson-group { margin: 22px 0 8px; }
+.exam-stories { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.exam-story { display: block; padding: 8px 12px; border: 1px solid var(--line); border-left: 4px solid var(--solid);
+  border-radius: 10px; background: var(--card); text-decoration: none; color: inherit; }
+.exam-story .la { display: block; font-style: italic; font-weight: 600; color: var(--solid); }
