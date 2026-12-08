@@ -10,9 +10,9 @@ goal: You will be able to choose the adjective that agrees with its noun.
 intro: 'Skill 4 on your tracker: same gender, number, and case.'
 sections:
 - kind: learn
-  title: Remember the rule
-  minutes: 3
-  do: Read the rule and the example. Tap Next when you can say the rule in your own words.
+  title: The rule and examples
+  minutes: 5
+  do: "Read the rule. Then three worked examples, one on each screen: read the question, press Show me how, and watch each step come in."
   why: One clear rule makes every question after it easier.
   screens:
   - page: |
@@ -24,6 +24,39 @@ sections:
       **How to choose:** find the noun’s gender in its dictionary entry, then its case and number. Use that ending.
 
       **Watch out:** don’t copy letters. *lēgem novam*, not *lēgem novem* (*novem* means nine).
+  - page: |
+      ## Worked example 1 of 3
+      *Mātrem ______ amāmus.*  (good)
+
+      Which form of *bonus* fits?
+    show_button: Show me how
+    reveal:
+    - text: "**Step 1.** Find the noun's gender in its dictionary entry: *māter, mātris, f.* is feminine."
+    - text: "**Step 2.** *mātrem* is accusative singular, the Direct Object. Feminine accusative singular of *bonus* is **bonam**. The letters don't match (*-em*, *-am*), and that's fine."
+    - la: "Mātrem bonam amāmus."
+      en: "We love the good mother."
+  - page: |
+      ## Worked example 2 of 3
+      *Nōmen ______ rēgī placet.*  (new)
+
+      Which form of *novus* fits?
+    show_button: Show me how
+    reveal:
+    - text: "**Step 1.** *nōmen, nōminis, n.* is neuter."
+    - text: "**Step 2.** *placet* is singular and *nōmen* is its Subject: nominative singular. Neuter nominative singular of *novus* is **novum**."
+    - la: "Nōmen novum rēgī placet."
+      en: "The new name pleases the king."
+  - page: |
+      ## Worked example 3 of 3
+      *Rēx mīlitibus ______ dōna dat.*  (brave)
+
+      Which form of *fortis* fits?
+    show_button: Show me how
+    reveal:
+    - text: "**Step 1.** *mīlitibus* is dative plural: “to the soldiers.”"
+    - text: "**Step 2.** *fortis, forte* uses 3rd declension endings with any noun. Dative plural: **fortibus**."
+    - la: "Rēx mīlitibus fortibus dōna dat."
+      en: "The king gives gifts to the brave soldiers."
 - kind: learn
   title: Practice
   minutes: 7

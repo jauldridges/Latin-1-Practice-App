@@ -113,7 +113,7 @@ class TestTheStudentScreens(_AsAStudent):
     def test_every_student_screen_has_the_tabs(self):
         for url in ("/", "/drill", "/practice", "/drill/progress", "/read", "/homework"):
             body = self.client.get(url).data.decode()
-            for tab in ("Vocabulary", "Grammar", "Reading", "Homework", "Progress"):
+            for tab in ("Home", "Practice", "Reading", "Homework", "Progress"):
                 self.assertIn(">%s</a>" % tab, body, "%s is missing the %s tab" % (url, tab))
 
     def test_the_header_shows_who_is_signed_in_and_a_way_out(self):
@@ -137,12 +137,13 @@ class TestTheStudentScreens(_AsAStudent):
         self.assertNotIn("approved question(s) are waiting", body)
         self.assertNotIn("Open the review tool", body)
 
-    def test_progress_folds_by_week_with_the_current_week_open(self):
+    def test_progress_folds_by_unit_then_week_with_one_unit_open(self):
         body = self.client.get("/drill/progress").data.decode()
         words, grammar = body.split('id="grammar"', 1)
         self.assertGreaterEqual(words.count('<details class="week"'), 6)
-        self.assertEqual(words.count('<details class="week" open'), 1)
-        self.assertLessEqual(grammar.count('<details class="week" open'), 1)
+        self.assertGreaterEqual(words.count('<details class="unit"'), 2)
+        self.assertEqual(words.count('<details class="unit" open'), 1)      # the unit being studied for
+        self.assertLessEqual(grammar.count('<details class="unit" open'), 1)
         self.assertNotIn("<th>Box</th>", body)
 
 

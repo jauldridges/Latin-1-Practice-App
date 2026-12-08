@@ -400,6 +400,22 @@ class TestChecks(unittest.TestCase):
         comics = [s for s in LESSONS["2026-12-08-review-roman-world-a"]["screens"] if s.get("image")]
         self.assertEqual(len(comics), 10)
 
+    def test_review_lessons_start_with_three_worked_examples(self):
+        for slug in ("genitive", "dative", "third-declension", "adjectives", "commands", "conjugations",
+                     "ablative", "past-future", "derivatives"):
+            m = LESSONS["2026-12-08-review-%s" % slug]
+            first = m["sections"][0]["screens"]
+            examples = [s for s in first if s["kind"] == "page" and s["text"].startswith("## Worked example")]
+            self.assertEqual(len(examples), 3, slug)
+            for i, ex in enumerate(examples, 1):
+                self.assertIn("Worked example %d of 3" % i, ex["text"])
+                self.assertEqual(ex["show_button"], "Show me how")
+                self.assertEqual([p["kind"] for p in ex["reveal"]][-1], "pair", slug)     # the answer comes last
+                self.assertGreaterEqual(len(ex["reveal"]), 3)
+            # before any question: the practice section's ids don't move
+            self.assertEqual(m["sections"][1]["title"], "Practice")
+            self.assertTrue(m["sections"][1]["screens"][1]["id"].startswith("s2-"))
+
     def test_bad_files_say_what_is_wrong(self):
         with self.assertRaisesRegex(ValueError, "isn't one of the options"):
             modules.build({"slug": "t", "sections": [{"kind": "learn", "screens": [
@@ -828,9 +844,8 @@ class TestRoutes(unittest.TestCase):
 
     def test_unit_2_words_can_be_drilled_on_their_own(self):
         page = self.student.get("/drill").get_data(as_text=True)
-        self.assertIn("Unit 2 words (weeks of October 19 to November 30)", page)
         weeks = "week_of_oct_19,week_of_oct_26,week_of_nov_2,week_of_nov_9,week_of_nov_16,week_of_nov_30"
-        self.assertIn('value="%s"' % weeks, page)
+        self.assertIn('value="%s,">Unit 2 words (97)' % weeks, page)
         r = self.student.get("/drill/session?week=%s&direction=la_en" % weeks)
         self.assertEqual(r.status_code, 200)
 

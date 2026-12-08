@@ -10,9 +10,9 @@ goal: You will be able to read present-tense verbs in all four conjugations and 
 intro: 'Skill 6 on your tracker: *-unt* or *-iunt*?'
 sections:
 - kind: learn
-  title: Remember the rule
-  minutes: 3
-  do: Read the rule and the example. Tap Next when you can say the rule in your own words.
+  title: The rule and examples
+  minutes: 5
+  do: "Read the rule. Then three worked examples, one on each screen: read the question, press Show me how, and watch each step come in."
   why: One clear rule makes every question after it easier.
   screens:
   - page: |
@@ -27,6 +27,39 @@ sections:
       - *-t* is one person; *-nt* is more than one. Find the Subject that matches.
       - Two Subjects joined by *et* take a plural verb.
       - *faciō* is 3rd, but says *faciunt*. Check the infinitive: *facere*.
+  - page: |
+      ## Worked example 1 of 3
+      *Puellae ad urbem veniunt.*
+
+      Which conjugation is *veniunt*, and who is doing it?
+    show_button: Show me how
+    reveal:
+    - text: "**Step 1.** The infinitive tells the family: *veniō, venīre*. **-īre** is 4th conjugation."
+    - text: "**Step 2.** **-iunt** is “they”: more than one. The plural Subject is *puellae*."
+    - la: "Puellae ad urbem veniunt."
+      en: "The girls come to the city."
+  - page: |
+      ## Worked example 2 of 3
+      *Poēta carmen ______.*  (write)
+
+      The verb is *scrībō, scrībere*.
+    show_button: Show me how
+    reveal:
+    - text: "**Step 1.** *scrībere* has a short **-ere**: 3rd conjugation."
+    - text: "**Step 2.** One Subject, *poēta*: the 3rd conjugation ending for “he, she” is **-it**: **scrībit**."
+    - la: "Poēta carmen scrībit."
+      en: "The poet writes a poem."
+  - page: |
+      ## Worked example 3 of 3
+      *Mārcus et Iūlia epistulam ______.*  (send)
+
+      The verb is *mittō, mittere*.
+    show_button: Show me how
+    reveal:
+    - text: "**Step 1.** Two Subjects joined by *et* take a plural verb."
+    - text: "**Step 2.** *mittere* is 3rd conjugation, and “they” is **-unt**: **mittunt**."
+    - la: "Mārcus et Iūlia epistulam mittunt."
+      en: "Marcus and Julia send a letter."
 - kind: learn
   title: Practice
   minutes: 7

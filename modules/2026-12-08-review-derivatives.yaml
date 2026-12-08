@@ -10,9 +10,9 @@ goal: You will be able to use a Latin word you know to work out an English or Sp
 intro: 'Part C on the exam: English and Spanish words that come from Latin.'
 sections:
 - kind: learn
-  title: Remember the rule
-  minutes: 3
-  do: Read the rule and the examples. Tap Next when you can say the rule in your own words.
+  title: The rule and examples
+  minutes: 5
+  do: "Read the rule. Then three worked examples, one on each screen: read the question, press Show me how, and watch each step come in."
   why: Part C of the exam asks where English and Spanish words come from.
   screens:
   - page: |
@@ -30,6 +30,39 @@ sections:
       | *audiō*, hear | audio, audience | oír |
 
       **Watch out:** a look-alike isn't always related. *pāreō* (obey) is not *parō* (prepare), and *liber* (book) is not *līberī* (children).
+  - page: |
+      ## Worked example 1 of 3
+      **library**
+
+      Which Latin word is hiding in it, and what does it mean?
+    show_button: Show me how
+    reveal:
+    - text: "**Step 1.** Look for Latin inside the English word: **libr-**."
+    - text: "**Step 2.** *liber, librī* is a book. A library is a place full of books."
+    - la: "liber, librī"
+      en: "book → library · Spanish libro"
+  - page: |
+      ## Worked example 2 of 3
+      **regal**
+
+      Which Latin word is hiding in it, and what does it mean?
+    show_button: Show me how
+    reveal:
+    - text: "**Step 1.** Look for a stem: **rēg-**, from *rēx, rēgis*. (The stem is the second form minus *-is*.)"
+    - text: "**Step 2.** *rēx* is a king, so regal means **like a king**."
+    - la: "rēx, rēgis"
+      en: "king → regal · Spanish rey"
+  - page: |
+      ## Worked example 3 of 3
+      Spanish **hijo**
+
+      Which Latin word does it come from?
+    show_button: Show me how
+    reveal:
+    - text: "**Step 1.** Spanish often turns a Latin **f** into **h**: *facere* → *hacer*."
+    - text: "**Step 2.** So *hijo* comes from *fīlius*, son, and means **son**."
+    - la: "fīlius, fīliī"
+      en: "son → filial · Spanish hijo"
 - kind: learn
   title: Practice
   minutes: 7

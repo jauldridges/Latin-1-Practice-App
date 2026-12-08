@@ -1303,3 +1303,14 @@ kbd { border: 1px solid #bbb; border-bottom-width: 2px; border-radius: 4px; padd
 .exam-story { display: block; padding: 8px 12px; border: 1px solid var(--line); border-left: 4px solid var(--solid);
   border-radius: 10px; background: var(--card); text-decoration: none; color: inherit; }
 .exam-story .la { display: block; font-style: italic; font-weight: 600; color: var(--solid); }
+
+/* The Practice tab */
+.study-start { border-left: 5px solid var(--solid); }
+.study-start h2, .study-done h2 { margin: 2px 0 6px; }
+.exam-choice { border-left-color: var(--solid); background: #eef5f0; }
+details.unit { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 4px 10px; margin: 0 0 10px; }
+details.unit > summary { display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+  padding: 8px 2px; font-weight: 700; font-size: 17px; }
+details.unit[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+details.unit .unit-go { display: inline-block; margin: 2px 0 8px; }
+details.unit details.week { margin-left: 0; }

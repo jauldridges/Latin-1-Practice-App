@@ -1,0 +1,12 @@
+# The course's units, by the Monday each one starts. Progress, the Practice
+# menus and the vocabulary drill group words and grammar topics by these.
+# A unit with an exam (exams/*.yaml, its slug) lists its grammar by the
+# exam's skills, and the skills' topics count as that unit's.
+units:
+  - name: Unit 1
+    from: 2026-08-17
+  - name: Unit 2
+    from: 2026-10-19
+    exam: unit-2
+  - name: Unit 3
+    from: 2026-12-07

@@ -40,14 +40,12 @@
   {% if signed_in_student and not is_teacher %}
   {% set path = request.path %}
   <nav class="tabs">
-    <a href="{{ url_for('drill_home') }}"
-       class="{{ 'on' if path.startswith('/drill') and not path.startswith('/drill/progress') }}">Vocabulary</a>
-    <a href="{{ url_for('practice_home') }}"
-       class="{{ 'on' if path.startswith('/practice') or path.startswith('/badges') }}">Grammar</a>
+    <a href="{{ url_for('index') }}" class="{{ 'on' if path == '/' or path.startswith('/exam/') }}">Home</a>
+    <a href="{{ url_for('study_page') }}"
+       class="{{ 'on' if path.startswith('/study') or (path.startswith('/drill') and not path.startswith('/drill/progress'))
+                 or path.startswith('/practice') or path.startswith('/badges') or path.startswith('/nle') }}">Practice</a>
     <a href="{{ url_for('reader_index') }}"
        class="{{ 'on' if path.startswith('/read') }}">Reading</a>
-    <a href="{{ url_for('nle_home') }}"
-       class="{{ 'on' if path.startswith('/nle') }}">NLE</a>
     {% if lessons_visible %}<a href="{{ url_for('lessons_index') }}"
        class="{{ 'on' if path.startswith('/lessons') }}">Lessons</a>{% endif %}
     {% if di_visible %}<a href="{{ url_for('di_home') }}"

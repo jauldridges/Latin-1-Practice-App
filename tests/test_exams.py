@@ -155,6 +155,60 @@ class TestRoutes(unittest.TestCase):
         titles = re.findall(r"<h2>((?:Unit 2 Check-up|Review [^<:]+))", page)
         self.assertEqual(titles, ["Unit 2 Check-up"] + ["Review %s" % n for n in "1 2 3 4 5 6 7 8 9A 9B 10".split()])
 
+    def test_the_tabs(self):
+        home = self.student.get("/").get_data(as_text=True)
+        nav = home.split('<nav class="tabs">')[1].split("</nav>")[0]
+        self.assertEqual(re.findall(r">(\w+)</a>", nav), ["Home", "Practice", "Reading", "Lessons", "Homework", "Progress"])
+        self.assertNotIn(">Vocabulary</a>", nav)
+        self.assertNotIn(">NLE</a>", nav)
+        self.assertNotIn("Teacher sign-in", home)               # the teacher's door isn't on a student's home
+        study = self.student.get("/study").get_data(as_text=True)
+        for text in ("Practice NLE", 'href="/drill"', 'href="/practice"', "Unit 2 Exam"):
+            self.assertIn(text, study)
+        self.assertIn('class="on">Practice', self.student.get("/nle").get_data(as_text=True).replace("\n       ", ""))
+
+    def test_start_mixes_what_is_due(self):
+        import drill
+        # nothing due: Start says so
+        r = self.student.get("/study/next")
+        self.assertIn("/study?done=1", r.headers["Location"])
+        self.assertIn("All caught up", self.student.get("/study?done=1").get_data(as_text=True))
+        # a word last seen a month ago: due
+        server = self.server
+        word = server._DRILL_WORDS[0]
+        month = time.time() - 30 * 86400
+        store.record_event(self.db, "403217", drill.item_id_for(word, "la_en"), None, "x", "right",
+                           timestamp=month, rating=3)
+        due = server.due_today(self.db, "403217")
+        self.assertGreaterEqual(due["vocab"], 1)
+        seen = set()
+        for _ in range(2):
+            loc = self.student.get("/study/next").headers["Location"]
+            seen.add("drill" if "/drill/session" in loc else ("practice" if "/practice/session" in loc else loc))
+            self.assertIn("go=1", loc)
+            page = self.student.get(loc)
+            self.assertEqual(page.status_code, 200)
+            if "/drill/session" in loc:
+                self.assertIn('name="week" value="mix"', page.get_data(as_text=True))
+        self.assertIn("drill", seen)
+        # grading a mixed card goes back to the mix, not to more of the same
+        r = self.student.post("/drill/grade", data={"week": "mix", "direction": "both", "latin": word["latin"],
+                                                    "ask": "la_en", "response": word["en"][0], "rating": 3})
+        self.assertIn("/drill/session", r.headers["Location"])
+        self.assertIn("/study/next", self.student.get(r.headers["Location"]).headers["Location"])
+        self.assertIn("/study/next", self.student.get("/practice/session?node=mix").headers["Location"])
+
+    def test_progress_and_menus_by_unit(self):
+        page = self.student.get("/drill/progress").get_data(as_text=True)
+        self.assertIn("Words by unit", page)
+        self.assertIn("Grammar by unit", page)
+        self.assertIn("Unit 2 <span", page)
+        self.assertIn("Drill the Unit 2 words", page)
+        drill_page = self.student.get("/drill").get_data(as_text=True)
+        weeks = "week_of_oct_19,week_of_oct_26,week_of_nov_2,week_of_nov_9,week_of_nov_16,week_of_nov_30,"
+        self.assertIn('value="%s">Unit 2 words (97)' % weeks, drill_page)
+        self.assertIn('<optgroup label="Unit 1, one week">', drill_page)
+
     def test_students_only(self):
         anon = self.server.app.test_client()
         self.assertIn("/signin", anon.get("/exam/unit-2").headers.get("Location", ""))

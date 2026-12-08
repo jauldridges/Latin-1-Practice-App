@@ -727,6 +727,22 @@ under their `group` heading in `order`. A study guide PDF in `static/` is
 linked if the file names one (`guide:`). Lessons not published don't show on
 it. `tests/test_exams.py`.
 
+## The student tabs, and units
+
+Students see **Home · Practice · Reading · Lessons · Progress** (plus Steps when
+DI mode is on, and Homework in weekly-homework grading). **Practice**
+(`/study`) has one **Start** for what's due today, words and grammar mixed
+(`/study/next` picks the kind with more due, taking turns when both are; a
+drill or grammar session with `week=mix` / `node=mix` comes back to it after
+each card), then Vocabulary, Grammar and Practice NLE on their own. The home
+screen has the same Start in one card.
+
+**Units** (`exams/units.yaml`: each unit's first Monday, and its exam if it has
+one) group the Progress page (words by unit, then week; grammar by unit, a
+unit with an exam by its tracker skills), the vocabulary menu (a unit's words,
+or one week) and the grammar menu (a unit's skills, then its other topics).
+The unit with an exam coming up opens first.
+
 ## DI mode: the first declension, step by step
 
 A second mode that **teaches**, beside practice, which only reviews. It is the

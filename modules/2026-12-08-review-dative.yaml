@@ -10,9 +10,9 @@ goal: 'You will be able to read the dative: “to” or “for,” and the speci
 intro: 'Skill 2 on your tracker: who receives it?'
 sections:
 - kind: learn
-  title: Remember the rule
-  minutes: 3
-  do: Read the rule and the example. Tap Next when you can say the rule in your own words.
+  title: The rule and examples
+  minutes: 5
+  do: "Read the rule. Then three worked examples, one on each screen: read the question, press Show me how, and watch each step come in."
   why: One clear rule makes every question after it easier.
   screens:
   - page: |
@@ -26,6 +26,39 @@ sections:
       | 1st | *puellae* | *puellīs* |
       | 2nd | *dominō* | *dominīs* |
       | 3rd | *rēgī* | *rēgibus* |
+  - page: |
+      ## Worked example 1 of 3
+      *Poēta puellīs fābulam nārrat.*
+
+      What does *puellīs* mean?
+    show_button: Show me how
+    reveal:
+    - text: "**Step 1.** *nārrat* is a telling verb: someone hears the story."
+    - text: "**Step 2.** *puellīs* ends in **-īs**, with no preposition, and the girls are the ones who receive the story: dative, **to the girls**."
+    - la: "Poēta puellīs fābulam nārrat."
+      en: "The poet tells a story to the girls."
+  - page: |
+      ## Worked example 2 of 3
+      *Mīlitēs rēgī nōn pārent.*
+
+      Who obeys whom?
+    show_button: Show me how
+    reveal:
+    - text: "**Step 1.** *pārent* is from *pāreō*, obey: one of the seven verbs that take the dative."
+    - text: "**Step 2.** *rēgī* is dative (3rd declension **-ī**). With *pāreō* it's a plain object: no “to.” *pārent* is plural, so *mīlitēs* is the Subject."
+    - la: "Mīlitēs rēgī nōn pārent."
+      en: "The soldiers do not obey the king."
+  - page: |
+      ## Worked example 3 of 3
+      *Fīlia mātrī cāra est.*
+
+      What does *mātrī* mean?
+    show_button: Show me how
+    reveal:
+    - text: "**Step 1.** *cārus, cāra*, dear: you're dear **to** someone."
+    - text: "**Step 2.** *mātrī* is dative (3rd declension **-ī**): **to her mother**."
+    - la: "Fīlia mātrī cāra est."
+      en: "The daughter is dear to her mother."
 - kind: learn
   title: Practice
   minutes: 7

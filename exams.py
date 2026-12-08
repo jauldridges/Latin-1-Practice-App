@@ -35,7 +35,7 @@ def load_all(folder=FOLDER):
     if not os.path.isdir(folder):
         return out, problems
     for name in sorted(os.listdir(folder)):
-        if not name.endswith(".yaml"):
+        if not name.endswith(".yaml") or name == "units.yaml":
             continue
         try:
             with open(os.path.join(folder, name), encoding="utf-8") as f:
@@ -124,3 +124,48 @@ def upcoming(exams, today=None):
         if 0 <= days <= SHOW_DAYS_BEFORE:
             out.append((days, e))
     return [dict(e, days=days) for days, e in sorted(out, key=lambda x: x[0])]
+
+
+# --------------------------------------------------------------------------
+# Units: words and grammar topics grouped as the course groups them
+# --------------------------------------------------------------------------
+
+def load_units(path=os.path.join(FOLDER, "units.yaml")):
+    """[{name, from, exam}] in order."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            raw = yaml.safe_load(f) or {}
+    except FileNotFoundError:
+        return []
+    out = [{"name": str(u["name"]), "from": str(u["from"]), "exam": str(u.get("exam") or "")}
+           for u in raw.get("units") or []]
+    return sorted(out, key=lambda u: u["from"])
+
+
+def unit_of(date, units):
+    """The unit a date (YYYY-MM-DD) falls in, or None before the first."""
+    hit = None
+    for u in units:
+        if str(date) >= u["from"]:
+            hit = u
+    return hit
+
+
+def skills_of(unit, exams_):
+    """A unit's skills [{n, title, nodes, lessons}] from its exam, or []."""
+    e = exams_.get(unit.get("exam") or "")
+    if not e:
+        return []
+    return [s for p in e["parts"] for s in p["skills"] if s["nodes"]]
+
+
+def node_units(spec, units):
+    """{node id: unit name}, by the week each topic was taught. (A unit's exam
+    skills can also take in earlier topics: the genitive, say, under Unit 2's
+    skill 1. Those stay listed in their own unit too.)"""
+    out = {}
+    for nid, n in spec.items():
+        u = unit_of(str(n.get("week") or n.get("day") or ""), units)
+        if u:
+            out[nid] = u["name"]
+    return out

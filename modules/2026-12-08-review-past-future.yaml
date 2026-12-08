@@ -10,9 +10,9 @@ goal: You will be able to tell the imperfect, present, and future apart, includi
 intro: 'Skill 8 on your tracker: was, is, will be.'
 sections:
 - kind: learn
-  title: Remember the rule
-  minutes: 3
-  do: Read the rule and the example. Tap Next when you can say the rule in your own words.
+  title: The rule and examples
+  minutes: 5
+  do: "Read the rule. Then three worked examples, one on each screen: read the question, press Show me how, and watch each step come in."
   why: One clear rule makes every question after it easier.
   screens:
   - page: |
@@ -28,6 +28,39 @@ sections:
 
       - **-ba-** = past. **-bi-, -bō, -bu-** = future (1st and 2nd conjugation).
       - *sum*: **era-** is past, **erō, eri-, eru-** is future.
+  - page: |
+      ## Worked example 1 of 3
+      *Ōlim Rōmānī rēgem habēbant.*
+
+      What does *habēbant* mean?
+    show_button: Show me how
+    reveal:
+    - text: "**Step 1.** Find the sign just before the ending: *habēbant* is *habē* + **ba** + *nt*. **-ba-** is the past."
+    - text: "**Step 2.** **-nt** is “they”: **they had, they used to have**."
+    - la: "Ōlim Rōmānī rēgem habēbant."
+      en: "Long ago the Romans had a king."
+  - page: |
+      ## Worked example 2 of 3
+      *Mox nautae nāvigābunt.*
+
+      What does *nāvigābunt* mean?
+    show_button: Show me how
+    reveal:
+    - text: "**Step 1.** The sign before the ending: *nāvigābunt* is *nāvigā* + **bu** + *nt*. **-bu-** is the future."
+    - text: "**Step 2.** **-nt** is “they”: **they will sail**."
+    - la: "Mox nautae nāvigābunt."
+      en: "Soon the sailors will sail."
+  - page: |
+      ## Worked example 3 of 3
+      *Rōma parva erat; mox magna erit.*
+
+      What do *erat* and *erit* mean?
+    show_button: Show me how
+    reveal:
+    - text: "**Step 1.** *sum* has its own forms. **era-** is the past: *erat*, **was**."
+    - text: "**Step 2.** **eri-** is the future: *erit*, **will be**. One vowel apart, so look closely."
+    - la: "Rōma parva erat; mox magna erit."
+      en: "Rome was small; soon it will be great."
 - kind: learn
   title: Practice
   minutes: 7

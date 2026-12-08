@@ -13,7 +13,7 @@
 
 <h2 id="words" class="section-head">Vocabulary</h2>
 
-<h3>Words this week — {{ summary.current_week_label }}</h3>
+<h3>Words this week: {{ summary.current_week_label }}</h3>
 <div class="summary-tiles">
   <div class="tile"><div class="n state solid">{{ summary.current_week['solid'] }}</div><div class="l">solid</div></div>
   <div class="tile"><div class="n state shaky">{{ summary.current_week['shaky'] }}</div><div class="l">shaky</div></div>
@@ -27,23 +27,29 @@
   <div class="tile"><div class="n state notyet">{{ summary.cumulative['not yet'] }}</div><div class="l">not yet</div></div>
 </div>
 
-<h3 style="margin-top:20px">Words week by week</h3>
-<p class="small muted" style="margin-top:-2px">Every word you've been given, under the
-  week you met it. Tap a week to see its words. The bar is how long you'd still remember
-  a word — it grows each time you get it on a later day.
+<h3 style="margin-top:20px">Words by unit</h3>
+<p class="small muted" style="margin-top:-2px">Every word you've been given, by unit, then by the week you met it.
+  Tap a unit to open it. The bar is how long you'd still remember a word: it grows each time you get it on a
+  later day.
   <span class="pill solid">solid</span> holds 3 weeks or more ·
   <span class="pill shaky">shaky</span> not that long yet ·
   <span class="pill notyet">not yet</span> not got it yet</p>
 
-{# Grouped by the week each word was introduced. A flat list of eighty words
-   tells a student they have work to do; the same list grouped tells them
-   WHERE, and "shaky on the week of Sep 14" is something they can act on
-   tonight. Weeks run in teaching order. #}
-{% for g in summary.by_week %}
-  {# Each week folds to one line of counts. Six open tables made this page
-     5,000 pixels tall on a phone, which is a page nobody scrolls. The week in
-     progress opens by itself, because that is the one to work on tonight. #}
-  <details class="week" {{ 'open' if g.label == summary.current_week_label }}>
+{# By unit, the way the course and its exams are organized; inside, the weeks.
+   The unit being studied for opens by itself. #}
+{% for u in word_units %}
+<details class="unit" {{ 'open' if u.name == focus }}>
+  <summary>
+    <span class="week-name">{{ u.name }} <span class="small muted">· {{ u.total }} word{{ "s" if u.total != 1 }}</span></span>
+    <span class="week-counts">
+      <span class="pill solid">{{ u.counts['solid'] }}</span>
+      <span class="pill shaky">{{ u.counts['shaky'] }}</span>
+      <span class="pill notyet">{{ u.counts['not yet'] }}</span>
+    </span>
+  </summary>
+  <a class="minibtn unit-go" href="{{ url_for('drill_session', week=u.param, direction='both') }}">Drill the {{ u.name }} words</a>
+  {% for g in u.weeks %}
+  <details class="week">
     <summary>
       <span class="week-name">{{ g.label }}</span>
       <span class="week-counts">
@@ -70,6 +76,8 @@
       </tbody>
     </table>
   </details>
+  {% endfor %}
+</details>
 {% endfor %}
 
 <a class="bigbtn" href="{{ url_for('drill_home') }}" style="margin-top:16px">Practice vocabulary</a>
@@ -83,25 +91,11 @@
   <div class="tile"><div class="n state notyet">{{ gtotals['not yet'] }}</div><div class="l">not yet</div></div>
 </div>
 
-<h3 style="margin-top:20px">Topics week by week</h3>
-<p class="small muted" style="margin-top:-2px">Every topic from class so far, under the
-  week it was taught. Tap <strong>Practice</strong> to work on just that one.</p>
+<h3 style="margin-top:20px">Grammar by unit</h3>
+<p class="small muted" style="margin-top:-2px">Every topic from class so far, by unit. A unit with an exam lists
+  the skills on your tracker. Tap <strong>Practice</strong> to work on just that one.</p>
 
-{# The current teaching week opens by itself, like the words. The Practice link
-   goes straight to questions on that one topic: a shaky topic the night before
-   a quiz should be one tap from targeted work, not a hunt through a list. #}
-{% for g in grammar %}
-  <details class="week" {{ 'open' if (g.week | weeklabel) == summary.current_week_label }}>
-    <summary>
-      <span class="week-name">{{ g.week | weeklabel }}</span>
-      <span class="week-counts">
-        <span class="pill solid">{{ g.counts['solid'] }}</span>
-        <span class="pill shaky">{{ g.counts['shaky'] }}</span>
-        <span class="pill notyet">{{ g.counts['not yet'] }}</span>
-      </span>
-    </summary>
-    <ul class="topics">
-      {% for r in g.rows %}
+{% macro topic_row(r) %}
       <li>
         <span class="topic-label">{{ r.label }}</span>
         <span class="topic-side">
@@ -112,9 +106,42 @@
           <a class="minibtn" href="{{ url_for('practice_session', node=r.node) }}">Practice</a>
         </span>
       </li>
-      {% endfor %}
-    </ul>
+{% endmacro %}
+{% for u in grammar_units %}
+<details class="unit" {{ 'open' if u.name == focus }}>
+  <summary>
+    <span class="week-name">{{ u.name }} <span class="small muted">· {{ u.total }} topic{{ "s" if u.total != 1 }}</span></span>
+    <span class="week-counts">
+      <span class="pill solid">{{ u.counts['solid'] }}</span>
+      <span class="pill shaky">{{ u.counts['shaky'] }}</span>
+      <span class="pill notyet">{{ u.counts['not yet'] }}</span>
+    </span>
+  </summary>
+  {% if u.skills %}
+  <ul class="topics">
+    {% for sk in u.skills %}
+    <li>
+      <span class="topic-label"><strong>{{ sk.label }}</strong> <span class="small muted">· {{ sk.total }} topic{{ 's' if sk.total != 1 }}</span></span>
+      <span class="topic-side">
+        <span class="pill solid">{{ sk.counts['solid'] }}</span>
+        <span class="pill shaky">{{ sk.counts['shaky'] }}</span>
+        <span class="pill notyet">{{ sk.counts['not yet'] }}</span>
+        <a class="minibtn" href="{{ url_for('practice_session', node=sk.param) }}">Practice</a>
+      </span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% if u.topics %}
+  <details class="week">
+    <summary><span class="week-name">Other {{ u.name }} topics</span>
+      <span class="week-counts"><span class="small muted">{{ u.topics | length }}</span></span></summary>
+    <ul class="topics">{% for r in u.topics %}{{ topic_row(r) }}{% endfor %}</ul>
   </details>
+  {% endif %}
+  {% else %}
+  <ul class="topics">{% for r in u.topics %}{{ topic_row(r) }}{% endfor %}</ul>
+  {% endif %}
+</details>
 {% endfor %}
 
 <a class="bigbtn" href="{{ url_for('practice_home') }}" style="margin-top:16px">Practice grammar</a>

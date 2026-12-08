@@ -10,9 +10,9 @@ goal: You will be able to read third declension nouns, including neuters like *n
 intro: 'Skill 3 on your tracker: *rēx, rēgis*.'
 sections:
 - kind: learn
-  title: Remember the rule
-  minutes: 3
-  do: Read the rule and the example. Tap Next when you can say the rule in your own words.
+  title: The rule and examples
+  minutes: 5
+  do: "Read the rule. Then three worked examples, one on each screen: read the question, press Show me how, and watch each step come in."
   why: One clear rule makes every question after it easier.
   screens:
   - page: |
@@ -29,6 +29,39 @@ sections:
       | Ablative | *rēge* | *rēgibus* | *nōmine* | *nōminibus* |
 
       **Watch out:** *-um* here is “of” (*rēgum*), not a Direct Object. *-is* is “of” (*rēgis*), not *-īs*.
+  - page: |
+      ## Worked example 1 of 3
+      *mīles, mīlitis*
+
+      How do you say “the soldiers” as a Subject?
+    show_button: Show me how
+    reveal:
+    - text: "**Step 1.** Find the stem: take *-is* off the second form. *mīlitis* → **mīlit-**."
+    - text: "**Step 2.** A plural Subject takes **-ēs**: *mīlit-* + *-ēs* = **mīlitēs**."
+    - la: "Mīlitēs pugnant."
+      en: "The soldiers fight."
+  - page: |
+      ## Worked example 2 of 3
+      *Nōmina rēgum clāra sunt.*
+
+      What does *rēgum* mean?
+    show_button: Show me how
+    reveal:
+    - text: "**Step 1.** *rēgum* is the stem *rēg-* + **-um**. On a 3rd declension noun, *-um* is genitive plural: “of the kings.” It is not a Direct Object."
+    - text: "**Step 2.** *sunt* is plural. *nōmina*, a neuter plural in **-a**, is the Subject."
+    - la: "Nōmina rēgum clāra sunt."
+      en: "The names of the kings are famous."
+  - page: |
+      ## Worked example 3 of 3
+      *Carmen poētae audīmus.*
+
+      What is *carmen* doing in this sentence?
+    show_button: Show me how
+    reveal:
+    - text: "**Step 1.** *audīmus* is “we hear”: the Subject is “we,” and it needs something heard."
+    - text: "**Step 2.** *carmen, carminis, n.* is neuter: its nominative and accusative look the same. The Subject is already “we,” so *carmen* is the Direct Object. *poētae* tells whose."
+    - la: "Carmen poētae audīmus."
+      en: "We hear the poet's song."
 - kind: learn
   title: Practice
   minutes: 7

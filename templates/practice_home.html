@@ -29,8 +29,11 @@ This is practice — nothing here affects a grade.</p>
   <label class="small muted" for="node" style="display:block;margin-top:12px">What to practice</label>
   <select name="node" id="node" style="width:100%;padding:14px;font-size:17px;border:1px solid var(--line);border-radius:10px;background:#fff">
     <option value="">Everything taught so far ({{ n_ready }})</option>
-    {% for n in nodes %}
-      <option value="{{ n.node }}">{{ n.label }} ({{ n.count }})</option>
+    {% for g in groups %}
+    <optgroup label="{{ g.name }}">
+      {% for s in g.skills %}<option value="{{ s.value }}">{{ s.label }} ({{ s.count }})</option>{% endfor %}
+      {% for n in g.topics %}<option value="{{ n.node }}">{{ n.label }} ({{ n.count }})</option>{% endfor %}
+    </optgroup>
     {% endfor %}
   </select>
 

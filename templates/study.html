@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Practice — Latin I{% endblock %}
+{% block subtitle %}practice{% endblock %}
+{% block content %}
+{# The Practice tab: one Start for what's due (words and grammar mixed), then
+   each kind on its own. Practice counts toward nothing but what you know. #}
+<h1>Practice</h1>
+{% set total = (due.vocab or 0) + (due.grammar or 0) if due else 0 %}
+{% if done %}
+<div class="card study-done">
+  <h2>All caught up ✓</h2>
+  <p>Nothing else is due today. Come back tomorrow: a little on several days sticks far better than one long go.
+    Want more now? New words and extra practice still count. Pick one below.</p>
+</div>
+{% else %}
+<section class="card study-start">
+  <h2>{% if total %}{{ total }} due today{% else %}Nothing due today{% endif %}</h2>
+  {% if total %}<p class="small">{{ due.vocab }} word{{ 's' if due.vocab != 1 }} and {{ due.grammar }} grammar question{{ 's' if due.grammar != 1 }},
+    mixed together. Each comes back just before you'd forget it.</p>
+  <a class="bigbtn" href="{{ url_for('study_next') }}">Start</a>
+  {% else %}<p class="small">You're caught up. New words and extra practice still count: pick one below.</p>{% endif %}
+</section>
+{% endif %}
+
+{% for ex in exams or [] %}
+<a class="choice exam-choice" href="{{ url_for('exam_page', slug=ex.slug) }}">
+  <span class="choice-title">{{ ex.title }} · {{ 'today' if ex.days == 0 else ('tomorrow' if ex.days == 1 else 'in %d days' % ex.days) }}</span>
+  <span class="choice-body">Your tracker, the Review lessons, and practice on exactly what's on it.</span>
+</a>
+{% endfor %}
+
+<h2>Or choose</h2>
+<a class="choice" href="{{ url_for('drill_home') }}">
+  <span class="choice-title">Vocabulary{% if due %} <span class="due-chip {{ 'zero' if not due.vocab }}">{{ due.vocab }} due today</span>{% endif %}</span>
+  <span class="choice-body">Type what the words mean: this week's, a unit's, or everything so far.</span>
+</a>
+<a class="choice" href="{{ url_for('practice_home') }}">
+  <span class="choice-title">Grammar{% if due %} <span class="due-chip {{ 'zero' if not due.grammar }}">{{ due.grammar }} due today</span>{% endif %}</span>
+  <span class="choice-body">{% if badges_on %}Earn each badge with a short check, and refresh the ones that are fading.{% else %}Questions on one skill, or on everything taught so far.{% endif %}</span>
+</a>
+<a class="choice" href="{{ url_for('nle_home') }}">
+  <span class="choice-title">Practice NLE</span>
+  <span class="choice-body">Real questions from past National Latin Exams: a whole exam, or a mash-up of a few.</span>
+</a>
+{% endblock %}

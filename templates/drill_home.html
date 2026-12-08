@@ -15,8 +15,12 @@
   <select name="week" id="week" style="width:100%;padding:14px;font-size:17px;border:1px solid var(--line);border-radius:10px;background:#fff">
     <option value="current">This week (and everything before it)</option>
     <option value="all">Everything so far</option>
-    {% for label, wks in units or [] %}<option value="{{ wks | join(',') }}">{{ label }}</option>{% endfor %}
-    {% for wk in weeks %}<option value="{{ wk }}">{{ week_labels[wk] }} only</option>{% endfor %}
+    {% for u in units %}<option value="{{ u.weeks | join(',') }},">{{ u.name }} words ({{ u.n }})</option>{% endfor %}
+    {% for u in units %}
+    <optgroup label="{{ u.name }}, one week">
+      {% for wk in u.weeks %}<option value="{{ wk }}">{{ week_labels[wk] }} only</option>{% endfor %}
+    </optgroup>
+    {% endfor %}
   </select>
 
   <label class="small muted" for="direction" style="display:block;margin-top:12px">Direction</label>

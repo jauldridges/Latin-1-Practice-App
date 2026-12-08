@@ -201,7 +201,7 @@ class TestPracticeNLE(unittest.TestCase):
         self.assertIn("Practice NLE", page)
         self.assertIn("Quick mash-up", page)
         self.assertIn("2026 Beginning Latin", page)
-        self.assertIn(">NLE</a>", self.c.get("/").data.decode())             # the tab
+        self.assertIn(">Practice NLE<", self.c.get("/study").data.decode())   # on the Practice tab
 
     def test_sit_an_exam_and_see_the_score(self):
         sid = self.start_exam()

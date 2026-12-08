@@ -144,7 +144,7 @@ def _close_db(exc):
 OPEN_PREFIXES = ("/static", "/login", "/logout", "/signin", "/signout",
                  "/favicon", "/healthz")
 TEACHER_PREFIXES = ("/review", "/teaching", "/teacher", "/quiz")
-STUDENT_PREFIXES = ("/drill", "/practice", "/q/", "/due/", "/homework", "/nle", "/di", "/lessons", "/exam/")
+STUDENT_PREFIXES = ("/drill", "/practice", "/q/", "/due/", "/homework", "/nle", "/di", "/lessons", "/exam/", "/study")
 AUDIO_PREFIX = "/audio/"
 # A signed-in student or the teacher: recordings, and Reader passages, which
 # the teacher opens to preview and to project in class.
@@ -1059,7 +1059,12 @@ def due_today(db, student, events=None):
 
 @app.route("/drill")
 def drill_home():
-    return render_template("drill_home.html", weeks=drill.WEEK_ORDER, units=drill.UNITS,
+    counts = {}
+    for w in _DRILL_WORDS:
+        counts[w.get("week")] = counts.get(w.get("week"), 0) + 1
+    units = [{"name": u["name"], "weeks": wks, "n": sum(counts.get(wk, 0) for wk in wks)}
+             for u, wks in unit_word_weeks()]
+    return render_template("drill_home.html", weeks=drill.WEEK_ORDER, units=units,
                            week_labels=drill.WEEK_LABELS,
                            due=due_today(get_db(), current_student()))
 
@@ -1077,9 +1082,13 @@ def drill_session():
     student = current_student()
     week = request.args.get("week", "current")
     direction = request.args.get("direction", "both")
+    if week == MIX and not request.args.get("go"):
+        return redirect(url_for("study_next"))          # Practice → Start: the mix picks what's next
     events = store.events_for_student(db, student)
-    card = drill.next_card(_DRILL_WORDS, events, week=week, direction=direction)
+    card = drill.next_card(_DRILL_WORDS, events, week="current" if week == MIX else week, direction=direction)
     if card is None:
+        if week == MIX:
+            return redirect(url_for("study_page", done=1))
         return render_template("drill_none.html", student=student, week=week)
     return render_template("drill_card.html", student=student, week=week,
                            direction=direction, card=card,
@@ -2649,7 +2658,29 @@ def practice_home():
         by_node[it["node"]] += 1
     nodes = [{"node": n, "label": _NODE_LABEL.get(n, ""), "count": c}
              for n, c in sorted(by_node.items())]
-    return render_template("practice_home.html", nodes=nodes,
+    # By unit, as the course groups them: a unit with an exam lists its skills
+    # (each a set of topics), then any of its topics no skill takes in.
+    where = exams.node_units(_SPEC, _UNITS)
+    skilled = {n for u in _UNITS for s in exams.skills_of(u, _EXAMS) for n in s["nodes"]}
+    groups = []
+    for u in _UNITS:
+        skills, in_skill = [], set()
+        for s in exams.skills_of(u, _EXAMS):
+            ns = [n for n in s["nodes"] if n in by_node]
+            in_skill |= set(ns)
+            if ns:
+                skills.append({"value": ",".join(ns) + ",", "label": "Skill %s: %s" % (s["n"], s["title"]),
+                               "count": sum(by_node[n] for n in ns)})
+        # a topic a skill takes in is listed under that skill only
+        topics = [n for n in nodes if where.get(n["node"]) == u["name"] and n["node"] not in skilled]
+        if skills or topics:
+            groups.append({"name": u["name"], "skills": skills, "topics": topics})
+    placed = {n["node"] for g in groups for n in g["topics"]} | {
+        n for g in groups for s in g["skills"] for n in s["value"].split(",") if n}
+    rest = [n for n in nodes if n["node"] not in placed]
+    if rest:
+        groups.append({"name": "Other topics", "skills": [], "topics": rest})
+    return render_template("practice_home.html", nodes=nodes, groups=groups,
                            due=due_today(db, current_student()),
                            n_ready=len(ready), n_approved=len(approved),
                            n_locked=len(approved) - len(ready))
@@ -2670,6 +2701,10 @@ def practice_session():
     ctx = request.args.get("context", "practice")
     if ctx not in VALID_CONTEXTS:
         ctx = "practice"
+    if node == MIX:
+        if not request.args.get("go"):
+            return redirect(url_for("study_next"))      # Practice → Start: the mix picks what's next
+        return _mixed_question(db, student, ctx)
     if node and node.startswith(badges.PREFIX):
         return _badge_next(db, student, node[len(badges.PREFIX):])
     approved = store.approved_items(db)
@@ -2698,6 +2733,60 @@ def practice_session():
                            introduced=nodeweek(item.get("node")),
                            nudge=slowdown_nudge(db, student, events),
                            **_practice_stats(db, events))
+
+
+def _mixed_question(db, student, ctx):
+    """A grammar question for the mix: anything taught, due first (as an
+    unscoped session picks), shown with node "mix" so Next comes back here."""
+    approved = store.approved_items(db)
+    events = store.events_for_student(db, student)
+    item = practice.select_question(approved, events, allowed_nodes=_taught_now())
+    if item is None:
+        return redirect(url_for("study_page", done=1))
+    return render_template("practice_question.html", student=student, item=item,
+                           node=MIX, context=ctx, notice=None,
+                           extra=teacher.counted_today(events, item["id"]),
+                           label=_NODE_LABEL.get(item["node"], ""),
+                           hint=approved_teaching_for(db, item.get("node")),
+                           introduced=nodeweek(item.get("node")),
+                           nudge=slowdown_nudge(db, student, events),
+                           **_practice_stats(db, events))
+
+
+# ==========================================================================
+# Practice: one page for every kind, and one Start that mixes what's due
+# ==========================================================================
+
+MIX = "mix"
+
+
+@app.route("/study")
+def study_page():
+    """The Practice tab: Start (what's due, words and grammar mixed), or pick
+    one kind: vocabulary, grammar, a past National Latin Exam."""
+    db = get_db()
+    student = current_student()
+    return render_template("study.html", due=due_today(db, student), exams=upcoming_exams(),
+                           done=bool(request.args.get("done")),
+                           badges_on=bool(badges_from(db)))
+
+
+@app.route("/study/next")
+def study_next():
+    """The next card of the mix: whichever kind has more due, taking turns
+    when both do; with nothing due, the page says so and offers more."""
+    db = get_db()
+    student = current_student()
+    due = due_today(db, student)
+    v, g = due.get("vocab", 0), due.get("grammar", 0)
+    if not v and not g:
+        return redirect(url_for("study_page", done=1))
+    turn = session.get("mix_turn", 0)
+    session["mix_turn"] = turn + 1
+    vocab_next = g == 0 or (v > 0 and (v > 2 * g or (g <= 2 * v and turn % 2 == 0)))
+    if vocab_next:
+        return redirect(url_for("drill_session", week=MIX, direction="both", go=1))
+    return redirect(url_for("practice_session", node=MIX, go=1))
 
 
 @app.route("/practice/answer", methods=["POST"])
@@ -3413,7 +3502,53 @@ def drill_progress():
     return render_template("drill_progress.html", student=student, rows=rows,
                            summary=summary, week_labels=drill.WEEK_LABELS,
                            grammar=grammar, gtotals=gtotals,
-                           gtotal=sum(gtotals.values()))
+                           gtotal=sum(gtotals.values()), focus=unit_in_focus(),
+                           word_units=_word_units(summary), grammar_units=_grammar_units(grammar))
+
+
+def _tally(rows):
+    out = {"solid": 0, "shaky": 0, "not yet": 0}
+    for r in rows:
+        out[r["state"] if isinstance(r, dict) else r.state] += 1
+    return out
+
+
+def _word_units(summary):
+    """The progress page's words by unit: each unit's weeks, and its counts."""
+    out = []
+    for u, wks in unit_word_weeks():
+        groups = [g for g in summary["by_week"] if g["week"] in wks]
+        if not groups:
+            continue
+        counts = {k: sum(g["counts"][k] for g in groups) for k in ("solid", "shaky", "not yet")}
+        out.append({"name": u["name"], "weeks": groups, "counts": counts,
+                    "total": sum(g["total"] for g in groups), "param": ",".join(wks) + ","})
+    return out
+
+
+def _grammar_units(grammar):
+    """The progress page's grammar by unit: a unit with an exam by its skills
+    (each with its counts and one Practice), then its other topics."""
+    rows = {r["node"]: r for g in grammar for r in g["rows"]}
+    where = exams.node_units(_SPEC, _UNITS)
+    skilled = {n for u in _UNITS for s in exams.skills_of(u, _EXAMS) for n in s["nodes"]}
+    out = []
+    for u in _UNITS:
+        skills, in_skill = [], set()
+        for s in exams.skills_of(u, _EXAMS):
+            rs = [rows[n] for n in s["nodes"] if n in rows]
+            in_skill |= {r["node"] for r in rs}
+            if rs:
+                skills.append({"label": "Skill %s: %s" % (s["n"], s["title"]), "counts": _tally(rs),
+                               "total": len(rs), "param": ",".join(r["node"] for r in rs) + ","})
+        topics = sorted((r for n, r in rows.items() if where.get(n) == u["name"] and n not in skilled),
+                        key=lambda r: (r["day"], r["node"]))
+        if not skills and not topics:
+            continue
+        everything = [rows[n] for n in in_skill] + topics
+        out.append({"name": u["name"], "skills": skills, "topics": topics, "counts": _tally(everything),
+                    "total": len(everything)})
+    return out
 
 
 @app.route("/homework")
@@ -3977,6 +4112,28 @@ def _module_run(db, student, slug):
 # ==========================================================================
 
 _EXAMS, _EXAM_PROBLEMS = exams.load_all()
+_UNITS = exams.load_units()
+
+
+def unit_word_weeks():
+    """[(unit, [vocabulary week keys])] for each unit that has words."""
+    out = []
+    for u in _UNITS:
+        wks = [wk for wk in drill.WEEK_ORDER
+               if (exams.unit_of(drill._WEEK_MONDAY.get(wk, ""), _UNITS) or {}).get("name") == u["name"]]
+        if wks:
+            out.append((u, wks))
+    return out
+
+
+def unit_in_focus():
+    """The unit to open first: the one whose exam is coming up, else today's."""
+    soon = {e["slug"] for e in upcoming_exams()}
+    for u in _UNITS:
+        if u["exam"] and u["exam"] in soon:
+            return u["name"]
+    u = exams.unit_of(time.strftime("%Y-%m-%d"), _UNITS)
+    return u["name"] if u else ""
 
 
 def upcoming_exams():

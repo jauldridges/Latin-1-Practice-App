@@ -178,5 +178,9 @@ lesson's **Record it** page lists every page and every Latin sentence in a
 check; students get a 🔊 Listen button on what's recorded. Editing a page's
 text asks for a new recording.
 
+A worked example is a page with a `reveal:`: the question in the page text,
+then each step as a `text:` piece, then the answer as a `la:`/`en:` pair, with
+`show_button: Show me how` (the Unit 2 Review lessons open with three).
+
 Every lesson needs an exit ticket. `tests/test_modules.py` loads every file
 here and walks it through.

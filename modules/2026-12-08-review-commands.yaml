@@ -10,9 +10,9 @@ goal: You will be able to read commands, including *dīc, dūc, fac, fer* and *n
 intro: 'Skill 5 on your tracker: do it! don’t do it!'
 sections:
 - kind: learn
-  title: Remember the rule
-  minutes: 3
-  do: Read the rule and the example. Tap Next when you can say the rule in your own words.
+  title: The rule and examples
+  minutes: 5
+  do: "Read the rule. Then three worked examples, one on each screen: read the question, press Show me how, and watch each step come in."
   why: One clear rule makes every question after it easier.
   screens:
   - page: |
@@ -22,6 +22,39 @@ sections:
       - Four short ones: **dīc! dūc! fac! fer!** (plural *dīcite, dūcite, facite, ferte*).
       - **Don’t!** *nōlī* (one person) or *nōlīte* (more than one) + infinitive: *Nōlī pugnāre!* “Don’t fight!”
       - The person spoken to is in the vocative: *Mārce, puerī, fīlī*.
+  - page: |
+      ## Worked example 1 of 3
+      Tell one friend: “Carry the water!”
+
+      The verb is *portō, portāre*.
+    show_button: Show me how
+    reveal:
+    - text: "**Step 1.** To one person: the infinitive minus *-re*. *portāre* → **portā**."
+    - text: "**Step 2.** The friend is the person spoken to, so *amīcus* goes in the vocative: **amīce**."
+    - la: "Portā aquam, amīce!"
+      en: "Carry the water, friend!"
+  - page: |
+      ## Worked example 2 of 3
+      Tell the whole class: “Listen!”
+
+      The verb is *audiō, audīre*.
+    show_button: Show me how
+    reveal:
+    - text: "**Step 1.** The infinitive minus *-re*: *audī*."
+    - text: "**Step 2.** More than one person: add **-te**: **audīte**. The class is spoken to: *discipulī*."
+    - la: "Audīte, discipulī!"
+      en: "Listen, students!"
+  - page: |
+      ## Worked example 3 of 3
+      Tell Marcus: “Don't leave the city!”
+
+      The verb is *relinquō, relinquere*.
+    show_button: Show me how
+    reveal:
+    - text: "**Step 1.** “Don't!” to one person is **nōlī** + the infinitive."
+    - text: "**Step 2.** The infinitive *relinquere* stays as it is. Marcus is spoken to: *Mārce*."
+    - la: "Nōlī urbem relinquere, Mārce!"
+      en: "Don't leave the city, Marcus!"
 - kind: learn
   title: Practice
   minutes: 7

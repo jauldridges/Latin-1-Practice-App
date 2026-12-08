@@ -154,6 +154,17 @@
   {% endif %}
 {% endif %}
 
+{% if signed_in_student and not is_teacher %}
+{# One Start for what's due, words and grammar mixed; every other way to
+   practice is on the Practice tab. #}
+{% set total = (due.vocab or 0) + (due.grammar or 0) if due else 0 %}
+<a class="choice" href="{{ url_for('study_next') if total else url_for('study_page') }}">
+  <span class="choice-title">{% if total %}Start: {{ total }} due today{% else %}Nothing due today{% endif %}</span>
+  <span class="choice-body">{% if total %}{{ due.vocab }} word{{ 's' if due.vocab != 1 }} and {{ due.grammar }} grammar
+    question{{ 's' if due.grammar != 1 }}, mixed together.{% else %}You're caught up. New words and extra practice still count.{% endif %}</span>
+</a>
+<p class="small" style="text-align:center"><a href="{{ url_for('study_page') }}">More ways to practice: vocabulary, grammar, the NLE</a></p>
+{% else %}
 {# Two equal choices. The old page made vocabulary green and grammar grey,
    which told a student one of them mattered less. #}
 <a class="choice" href="{{ url_for('drill_home') }}">
@@ -170,15 +181,8 @@
   <span class="choice-body">Questions on what you've covered in class so far.</span>
   {% endif %}
 </a>
+{% endif %}
 {% if signed_in_student and not is_teacher %}
-<a class="choice" href="{{ url_for('reader_index') }}">
-  <span class="choice-title">Reading</span>
-  <span class="choice-body">The stories from class. Tap any word to see what it means.</span>
-</a>
-<a class="choice" href="{{ url_for('nle_home') }}">
-  <span class="choice-title">Practice NLE</span>
-  <span class="choice-body">Real questions from past National Latin Exams: a whole exam, or a mash-up of a few.</span>
-</a>
 
 {# Games: the teacher's own games, hosted elsewhere and listed in games.yaml.
    They open in a new tab so the app is still there when the game ends. #}
@@ -255,7 +259,8 @@
 <p class="small muted" style="margin-top:-4px">Read and approve the explanations students see after a miss.</p>
 
 {% if teacher_gate %}<p class="small"><a href="{{ url_for('logout') }}">Sign out</a></p>{% endif %}
-{% elif teacher_gate %}
+{% elif teacher_gate and not signed_in_student %}
+{# Not on a signed-in student's home screen: it's the teacher's door. #}
 <p class="small muted" style="margin-top:24px"><a href="{{ url_for('login') }}">Teacher sign-in</a></p>
 {% endif %}
 {% endblock %}
