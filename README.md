@@ -1011,6 +1011,17 @@ Small games can live inside the app instead, in `static/games/` (one self-contai
 HTML file each, open to anyone like the rest of `/static`); Verbum, the daily
 Latin word game, is `static/games/verbum.html`; Serpens Grammaticus, the grammar
 snake game, is `static/games/serpens.html`.
+
+**Coniunctiones** (`static/games/coniunctiones.html`) is the daily Connections-style
+puzzle. Its puzzles are `static/games/coniunctiones-puzzles.json`, one per school
+day: a `date` (YYYY-MM-DD), `approved` (true or false) and four `groups`, easiest
+first, each with a Latin name `la`, an English name `en` and four `words`.
+Students see only approved puzzles dated today or earlier: the newest is today's,
+and the six before it stay playable. A scheduled task drafts each puzzle three
+school days ahead with `approved: false` and puts a review task on the teacher's
+To-Do Board; when the teacher checks that task off, the next run sets
+`approved: true`. If a day's puzzle isn't approved in time, students keep the
+last approved one. `tests/test_games.py` checks every puzzle's shape.
 `tests/test_games.py`.
 
 ## Reader

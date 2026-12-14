@@ -20,3 +20,6 @@ games:
   - title: "Serpens Grammaticus: Eat the Right Words"
     url: "https://magisters-practice-app.onrender.com/static/games/serpens.html"
     about: "A snake game. Follow the rule and eat only the words that fit it."
+  - title: "Coniunctiones: Find the Four Groups"
+    url: "https://magisters-practice-app.onrender.com/static/games/coniunctiones.html"
+    about: "Sixteen Latin words, four hidden groups. A new puzzle every school day."

@@ -1,0 +1,234 @@
+{
+ "puzzles": [
+  {
+   "date": "2026-12-14",
+   "approved": true,
+   "groups": [
+    {
+     "la": "Nātūra",
+     "en": "Nature",
+     "words": [
+      "silva",
+      "aqua",
+      "lūna",
+      "stēlla"
+     ]
+    },
+    {
+     "la": "Familia",
+     "en": "Family",
+     "words": [
+      "pater",
+      "māter",
+      "frāter",
+      "fīlia"
+     ]
+    },
+    {
+     "la": "Accūsātīvī plūrālēs",
+     "en": "Accusative plurals",
+     "words": [
+      "puellās",
+      "servōs",
+      "agrōs",
+      "viās"
+     ]
+    },
+    {
+     "la": "Verba quārtae coniugātiōnis",
+     "en": "4th conjugation verbs",
+     "words": [
+      "audiō",
+      "veniō",
+      "inveniō",
+      "sentiō"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "approved": true,
+   "groups": [
+    {
+     "la": "Ablātīvī singulārēs",
+     "en": "Can be ablative singular",
+     "words": [
+      "puellā",
+      "dominō",
+      "rēge",
+      "bellō"
+     ]
+    },
+    {
+     "la": "Tempus imperfectum",
+     "en": "Imperfect tense",
+     "words": [
+      "portābat",
+      "vidēbant",
+      "dūcēbam",
+      "audiēbātis"
+     ]
+    },
+    {
+     "la": "Tempus futūrum",
+     "en": "Future tense",
+     "words": [
+      "amābit",
+      "habēbunt",
+      "erit",
+      "monēbō"
+     ]
+    },
+    {
+     "la": "Tempus praesēns, tertia persōna plūrālis",
+     "en": "Present tense, “they”",
+     "words": [
+      "vincunt",
+      "capiunt",
+      "veniunt",
+      "sunt"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "approved": true,
+   "groups": [
+    {
+     "la": "Adiectīva",
+     "en": "Adjectives",
+     "words": [
+      "magnus",
+      "bonus",
+      "novus",
+      "altus"
+     ]
+    },
+    {
+     "la": "Nōmina ūnīus syllabae in -x",
+     "en": "One-syllable nouns ending in -x",
+     "words": [
+      "rēx",
+      "dux",
+      "lēx",
+      "pāx"
+     ]
+    },
+    {
+     "la": "Nōmina secundae dēclīnātiōnis in -us",
+     "en": "2nd declension -us nouns",
+     "words": [
+      "dominus",
+      "servus",
+      "populus",
+      "equus"
+     ]
+    },
+    {
+     "la": "Nōmina neutra tertiae dēclīnātiōnis",
+     "en": "3rd declension neuter nouns",
+     "words": [
+      "corpus",
+      "tempus",
+      "caput",
+      "carmen"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "approved": true,
+   "groups": [
+    {
+     "la": "Pronōmina possessīva",
+     "en": "“my, your, our”",
+     "words": [
+      "meus",
+      "tuus",
+      "noster",
+      "vester"
+     ]
+    },
+    {
+     "la": "Praepositiōnēs cum ablātīvō",
+     "en": "Prepositions with the ablative",
+     "words": [
+      "cum",
+      "sine",
+      "dē",
+      "prō"
+     ]
+    },
+    {
+     "la": "Praepositiōnēs cum accūsātīvō",
+     "en": "Prepositions with the accusative",
+     "words": [
+      "ad",
+      "per",
+      "trāns",
+      "post"
+     ]
+    },
+    {
+     "la": "Verba quae datīvum regunt",
+     "en": "Verbs that take the dative",
+     "words": [
+      "crēdō",
+      "noceō",
+      "pāreō",
+      "placeō"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "approved": true,
+   "groups": [
+    {
+     "la": "Prīma persōna singulāris",
+     "en": "“I”",
+     "words": [
+      "portō",
+      "eram",
+      "audiēbam",
+      "vidēbō"
+     ]
+    },
+    {
+     "la": "Prīma persōna plūrālis",
+     "en": "“we”",
+     "words": [
+      "sumus",
+      "amāmus",
+      "dūcimus",
+      "capiēbāmus"
+     ]
+    },
+    {
+     "la": "Tertia persōna plūrālis",
+     "en": "“they”",
+     "words": [
+      "sunt",
+      "habent",
+      "vincunt",
+      "erant"
+     ]
+    },
+    {
+     "la": "Secunda persōna plūrālis",
+     "en": "“you all”",
+     "words": [
+      "estis",
+      "laudātis",
+      "mittitis",
+      "vidēbitis"
+     ]
+    }
+   ]
+  }
+ ]
+}
