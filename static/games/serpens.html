@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serpens Grammaticus</title>
+<meta name="claude:search" content="Serpens Grammaticus is a Latin grammar snake game. A rule at the top, shown in Latin and English, says which words to eat: a case, singular or plural, nouns or verbs, or a tense. Steer the snake with arrow keys or on-screen buttons; right words make it grow, wrong ones shrink it and show what the word really is. Green snake on a parchment board in Roman red and gold.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#1a1210);--ink:light-dark(#2a1a14,#f3e9dc);--red:light-dark(#8b1e1e,#a8322c);--gold:#c99a1e;--green:#3f7d3a;--board:light-dark(#efe4cf,#241a16);--gridc:light-dark(#e4d6bd,#2e231e);--tile:light-dark(#fffaf0,#3a2d28);--key:light-dark(#e6dccb,#3a2d28);--bad:#b3261e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--red);color:#fff8ea;text-align:center;padding:12px 16px;border-bottom:4px solid var(--gold)}
+header h1{font:700 clamp(24px,6vw,36px)/1.05 Cinzel,serif;margin:0;letter-spacing:.05em}
+</style>
+<header><h1>SERPENS GRAMMATICUS</h1></header>
+
+<style>
+main{max-width:680px;margin:0 auto;padding:12px 12px 20px;display:flex;flex-direction:column;gap:10px}
+#rule{text-align:center;background:var(--tile);border:2px solid var(--gold);border-radius:8px;padding:8px 10px}
+#ruleLa{font:700 clamp(20px,5vw,26px)/1.15 Cinzel,serif;color:var(--red)}
+#ruleEn{font:700 clamp(20px,5vw,26px)/1.15 Inter,system-ui,sans-serif}
+#big{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:color-mix(in srgb,var(--tile) 88%,transparent);border-radius:8px;text-align:center;padding:12px}
+#big.hide{display:none}
+#bigNew{font-size:15px;font-weight:700;text-transform:none;opacity:.75}
+#bigLa{font:700 clamp(30px,8.5vw,48px)/1.1 Cinzel,serif;color:var(--red)}
+#bigEn{font:700 clamp(30px,8.5vw,48px)/1.1 Inter,system-ui,sans-serif}
+#timer{height:6px;background:var(--key);border-radius:3px;margin-top:6px;overflow:hidden}
+#timerBar{height:100%;width:100%;background:var(--gold)}
+#rule.flash{animation:flash .6s}@keyframes flash{0%{transform:scale(1.06);background:var(--gold)}100%{transform:none}}
+#hud{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+#wrap{position:relative}
+#wrap.hurt{animation:hurt .45s}@keyframes hurt{10%,50%,90%{transform:translateX(-8px)}30%,70%{transform:translateX(8px)}}
+canvas{display:block;width:100%;border-radius:8px;border:3px solid var(--red);background:var(--board);touch-action:none}
+#overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(20,10,8,.55);border-radius:8px;padding:12px}
+#overlay.hide{display:none}
+#card{background:var(--tile);color:var(--ink);border:2px solid var(--gold);border-radius:10px;padding:16px 18px;max-width:420px;width:100%;text-align:center;max-height:100%;overflow:auto}
+#card h2{font:700 26px/1.1 Cinzel,serif;color:var(--red);margin:0 0 8px}
+#card p{margin:6px 0;font-size:15px}
+#card ul{text-align:left;font-size:14px;margin:8px 0;padding-left:20px}
+#card button{min-height:46px;padding:0 24px;border:0;border-radius:6px;background:var(--red);color:#fff8ea;font-weight:700;font-size:17px;margin-top:8px}
+#fb{min-height:48px;text-align:center;font-weight:600;font-size:15px;padding:4px 6px;border-radius:6px}
+#fb.ok{background:color-mix(in srgb,var(--green) 18%,transparent)}
+#fb.no{background:color-mix(in srgb,var(--bad) 16%,transparent)}
+</style>
+<main>
+<div id="rule"><div id="ruleLa">Serpens Grammaticus</div><div id="ruleEn">Eat the words that fit the rule.</div><div id="timer"><div id="timerBar"></div></div></div>
+<div id="hud"><span>Score: <span id="score">0</span></span><span>Length: <span id="len">4</span></span><span>Best: <span id="best">0</span></span></div>
+<div id="wrap">
+<canvas id="cv" aria-label="Snake game board"></canvas>
+<div id="big" class="hide"><div id="bigNew">New rule</div><div id="bigLa"></div><div id="bigEn"></div></div>
+<div id="overlay"><div id="card"></div></div>
+</div>
+<div id="fb" role="status" aria-live="polite"></div>
+
+<style>
+#pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,56px);gap:6px;justify-content:center}
+#pad button{border:0;border-radius:8px;background:var(--key);color:var(--ink);font-size:24px;font-weight:700}
+#pad .u{grid-column:2}#pad .l{grid-column:1;grid-row:2}#pad .d{grid-column:2;grid-row:2}#pad .r{grid-column:3;grid-row:2}
+#keys{text-align:center;font-size:13px;opacity:.75}
+</style>
+<div id="pad">
+<button class="u" data-d="up" aria-label="Up">▲</button>
+<button class="l" data-d="left" aria-label="Left">◀</button>
+<button class="d" data-d="down" aria-label="Down">▼</button>
+<button class="r" data-d="right" aria-label="Right">▶</button>
+</div>
+<div id="keys">Arrow keys or W A S D to steer. Space to pause.</div>
+</main>
+
+<script>
+{
+const WORDS=[["aqua",[["n","nom","sg","aqua","water"]]],["aquae",[["n","gen","sg","aqua","water"],["n","dat","sg","aqua","water"],["n","nom","pl","aqua","water"]]],["aquam",[["n","acc","sg","aqua","water"]]],["aquā",[["n","abl","sg","aqua","water"]]],["aquārum",[["n","gen","pl","aqua","water"]]],["aquīs",[["n","dat","pl","aqua","water"],["n","abl","pl","aqua","water"]]],["aquās",[["n","acc","pl","aqua","water"]]],["terra",[["n","nom","sg","terra","land"]]],["terrae",[["n","gen","sg","terra","land"],["n","dat","sg","terra","land"],["n","nom","pl","terra","land"]]],["terram",[["n","acc","sg","terra","land"]]],["terrā",[["n","abl","sg","terra","land"]]],["terrārum",[["n","gen","pl","terra","land"]]],["terrīs",[["n","dat","pl","terra","land"],["n","abl","pl","terra","land"]]],["terrās",[["n","acc","pl","terra","land"]]],["via",[["n","nom","sg","via","road"]]],["viae",[["n","gen","sg","via","road"],["n","dat","sg","via","road"],["n","nom","pl","via","road"]]],["viam",[["n","acc","sg","via","road"]]],["viā",[["n","abl","sg","via","road"]]],["viārum",[["n","gen","pl","via","road"]]],["viīs",[["n","dat","pl","via","road"],["n","abl","pl","via","road"]]],["viās",[["n","acc","pl","via","road"]]],["porta",[["n","nom","sg","porta","gate"]]],["portae",[["n","gen","sg","porta","gate"],["n","dat","sg","porta","gate"],["n","nom","pl","porta","gate"]]],["portam",[["n","acc","sg","porta","gate"]]],["portā",[["n","abl","sg","porta","gate"]]],["portārum",[["n","gen","pl","porta","gate"]]],["portīs",[["n","dat","pl","porta","gate"],["n","abl","pl","porta","gate"]]],["portās",[["n","acc","pl","porta","gate"],["v","pres","2","sg","portō","carry"]]],["puella",[["n","nom","sg","puella","girl"]]],["puellae",[["n","gen","sg","puella","girl"],["n","dat","sg","puella","girl"],["n","nom","pl","puella","girl"]]],["puellam",[["n","acc","sg","puella","girl"]]],["puellā",[["n","abl","sg","puella","girl"]]],["puellārum",[["n","gen","pl","puella","girl"]]],["puellīs",[["n","dat","pl","puella","girl"],["n","abl","pl","puella","girl"]]],["puellās",[["n","acc","pl","puella","girl"]]],["fēmina",[["n","nom","sg","fēmina","woman"]]],["fēminae",[["n","gen","sg","fēmina","woman"],["n","dat","sg","fēmina","woman"],["n","nom","pl","fēmina","woman"]]],["fēminam",[["n","acc","sg","fēmina","woman"]]],["fēminā",[["n","abl","sg","fēmina","woman"]]],["fēminārum",[["n","gen","pl","fēmina","woman"]]],["fēminīs",[["n","dat","pl","fēmina","woman"],["n","abl","pl","fēmina","woman"]]],["fēminās",[["n","acc","pl","fēmina","woman"]]],["nauta",[["n","nom","sg","nauta","sailor"]]],["nautae",[["n","gen","sg","nauta","sailor"],["n","dat","sg","nauta","sailor"],["n","nom","pl","nauta","sailor"]]],["nautam",[["n","acc","sg","nauta","sailor"]]],["nautā",[["n","abl","sg","nauta","sailor"]]],["nautārum",[["n","gen","pl","nauta","sailor"]]],["nautīs",[["n","dat","pl","nauta","sailor"],["n","abl","pl","nauta","sailor"]]],["nautās",[["n","acc","pl","nauta","sailor"]]],["agricola",[["n","nom","sg","agricola","farmer"]]],["agricolae",[["n","gen","sg","agricola","farmer"],["n","dat","sg","agricola","farmer"],["n","nom","pl","agricola","farmer"]]],["agricolam",[["n","acc","sg","agricola","farmer"]]],["agricolā",[["n","abl","sg","agricola","farmer"]]],["agricolārum",[["n","gen","pl","agricola","farmer"]]],["agricolīs",[["n","dat","pl","agricola","farmer"],["n","abl","pl","agricola","farmer"]]],["agricolās",[["n","acc","pl","agricola","farmer"]]],["patria",[["n","nom","sg","patria","homeland"]]],["patriae",[["n","gen","sg","patria","homeland"],["n","dat","sg","patria","homeland"],["n","nom","pl","patria","homeland"]]],["patriam",[["n","acc","sg","patria","homeland"]]],["patriā",[["n","abl","sg","patria","homeland"]]],["patriārum",[["n","gen","pl","patria","homeland"]]],["patriīs",[["n","dat","pl","patria","homeland"],["n","abl","pl","patria","homeland"]]],["patriās",[["n","acc","pl","patria","homeland"]]],["rēgīna",[["n","nom","sg","rēgīna","queen"]]],["rēgīnae",[["n","gen","sg","rēgīna","queen"],["n","dat","sg","rēgīna","queen"],["n","nom","pl","rēgīna","queen"]]],["rēgīnam",[["n","acc","sg","rēgīna","queen"]]],["rēgīnā",[["n","abl","sg","rēgīna","queen"]]],["rēgīnārum",[["n","gen","pl","rēgīna","queen"]]],["rēgīnīs",[["n","dat","pl","rēgīna","queen"],["n","abl","pl","rēgīna","queen"]]],["rēgīnās",[["n","acc","pl","rēgīna","queen"]]],["poēta",[["n","nom","sg","poēta","poet"]]],["poētae",[["n","gen","sg","poēta","poet"],["n","dat","sg","poēta","poet"],["n","nom","pl","poēta","poet"]]],["poētam",[["n","acc","sg","poēta","poet"]]],["poētā",[["n","abl","sg","poēta","poet"]]],["poētārum",[["n","gen","pl","poēta","poet"]]],["poētīs",[["n","dat","pl","poēta","poet"],["n","abl","pl","poēta","poet"]]],["poētās",[["n","acc","pl","poēta","poet"]]],["fīlia",[["n","nom","sg","fīlia","daughter"]]],["fīliae",[["n","gen","sg","fīlia","daughter"],["n","dat","sg","fīlia","daughter"],["n","nom","pl","fīlia","daughter"]]],["fīliam",[["n","acc","sg","fīlia","daughter"]]],["fīliā",[["n","abl","sg","fīlia","daughter"]]],["fīliārum",[["n","gen","pl","fīlia","daughter"]]],["fīliīs",[["n","dat","pl","fīlia","daughter"],["n","abl","pl","fīlia","daughter"]]],["fīliās",[["n","acc","pl","fīlia","daughter"]]],["pecūnia",[["n","nom","sg","pecūnia","money"]]],["pecūniae",[["n","gen","sg","pecūnia","money"],["n","dat","sg","pecūnia","money"],["n","nom","pl","pecūnia","money"]]],["pecūniam",[["n","acc","sg","pecūnia","money"]]],["pecūniā",[["n","abl","sg","pecūnia","money"]]],["pecūniārum",[["n","gen","pl","pecūnia","money"]]],["pecūniīs",[["n","dat","pl","pecūnia","money"],["n","abl","pl","pecūnia","money"]]],["pecūniās",[["n","acc","pl","pecūnia","money"]]],["silva",[["n","nom","sg","silva","forest"]]],["silvae",[["n","gen","sg","silva","forest"],["n","dat","sg","silva","forest"],["n","nom","pl","silva","forest"]]],["silvam",[["n","acc","sg","silva","forest"]]],["silvā",[["n","abl","sg","silva","forest"]]],["silvārum",[["n","gen","pl","silva","forest"]]],["silvīs",[["n","dat","pl","silva","forest"],["n","abl","pl","silva","forest"]]],["silvās",[["n","acc","pl","silva","forest"]]],["dominus",[["n","nom","sg","dominus","master"]]],["dominī",[["n","gen","sg","dominus","master"],["n","nom","pl","dominus","master"]]],["dominō",[["n","dat","sg","dominus","master"],["n","abl","sg","dominus","master"]]],["dominum",[["n","acc","sg","dominus","master"]]],["dominōrum",[["n","gen","pl","dominus","master"]]],["dominīs",[["n","dat","pl","dominus","master"],["n","abl","pl","dominus","master"]]],["dominōs",[["n","acc","pl","dominus","master"]]],["servus",[["n","nom","sg","servus","slave"]]],["servī",[["n","gen","sg","servus","slave"],["n","nom","pl","servus","slave"]]],["servō",[["n","dat","sg","servus","slave"],["n","abl","sg","servus","slave"]]],["servum",[["n","acc","sg","servus","slave"]]],["servōrum",[["n","gen","pl","servus","slave"]]],["servīs",[["n","dat","pl","servus","slave"],["n","abl","pl","servus","slave"]]],["servōs",[["n","acc","pl","servus","slave"]]],["amīcus",[["n","nom","sg","amīcus","friend"]]],["amīcī",[["n","gen","sg","amīcus","friend"],["n","nom","pl","amīcus","friend"]]],["amīcō",[["n","dat","sg","amīcus","friend"],["n","abl","sg","amīcus","friend"]]],["amīcum",[["n","acc","sg","amīcus","friend"]]],["amīcōrum",[["n","gen","pl","amīcus","friend"]]],["amīcīs",[["n","dat","pl","amīcus","friend"],["n","abl","pl","amīcus","friend"]]],["amīcōs",[["n","acc","pl","amīcus","friend"]]],["equus",[["n","nom","sg","equus","horse"]]],["equī",[["n","gen","sg","equus","horse"],["n","nom","pl","equus","horse"]]],["equō",[["n","dat","sg","equus","horse"],["n","abl","sg","equus","horse"]]],["equum",[["n","acc","sg","equus","horse"]]],["equōrum",[["n","gen","pl","equus","horse"]]],["equīs",[["n","dat","pl","equus","horse"],["n","abl","pl","equus","horse"]]],["equōs",[["n","acc","pl","equus","horse"]]],["populus",[["n","nom","sg","populus","people"]]],["populī",[["n","gen","sg","populus","people"],["n","nom","pl","populus","people"]]],["populō",[["n","dat","sg","populus","people"],["n","abl","sg","populus","people"]]],["populum",[["n","acc","sg","populus","people"]]],["populōrum",[["n","gen","pl","populus","people"]]],["populīs",[["n","dat","pl","populus","people"],["n","abl","pl","populus","people"]]],["populōs",[["n","acc","pl","populus","people"]]],["oculus",[["n","nom","sg","oculus","eye"]]],["oculī",[["n","gen","sg","oculus","eye"],["n","nom","pl","oculus","eye"]]],["oculō",[["n","dat","sg","oculus","eye"],["n","abl","sg","oculus","eye"]]],["oculum",[["n","acc","sg","oculus","eye"]]],["oculōrum",[["n","gen","pl","oculus","eye"]]],["oculīs",[["n","dat","pl","oculus","eye"],["n","abl","pl","oculus","eye"]]],["oculōs",[["n","acc","pl","oculus","eye"]]],["puer",[["n","nom","sg","puer","boy"]]],["puerī",[["n","gen","sg","puer","boy"],["n","nom","pl","puer","boy"]]],["puerō",[["n","dat","sg","puer","boy"],["n","abl","sg","puer","boy"]]],["puerum",[["n","acc","sg","puer","boy"]]],["puerōrum",[["n","gen","pl","puer","boy"]]],["puerīs",[["n","dat","pl","puer","boy"],["n","abl","pl","puer","boy"]]],["puerōs",[["n","acc","pl","puer","boy"]]],["ager",[["n","nom","sg","ager","field"]]],["agrī",[["n","gen","sg","ager","field"],["n","nom","pl","ager","field"]]],["agrō",[["n","dat","sg","ager","field"],["n","abl","sg","ager","field"]]],["agrum",[["n","acc","sg","ager","field"]]],["agrōrum",[["n","gen","pl","ager","field"]]],["agrīs",[["n","dat","pl","ager","field"],["n","abl","pl","ager","field"]]],["agrōs",[["n","acc","pl","ager","field"]]],["vir",[["n","nom","sg","vir","man"]]],["virī",[["n","gen","sg","vir","man"],["n","nom","pl","vir","man"]]],["virō",[["n","dat","sg","vir","man"],["n","abl","sg","vir","man"]]],["virum",[["n","acc","sg","vir","man"]]],["virōrum",[["n","gen","pl","vir","man"]]],["virīs",[["n","dat","pl","vir","man"],["n","abl","pl","vir","man"]]],["virōs",[["n","acc","pl","vir","man"]]],["bellum",[["n","nom","sg","bellum","war"],["n","acc","sg","bellum","war"]]],["bellī",[["n","gen","sg","bellum","war"]]],["bellō",[["n","dat","sg","bellum","war"],["n","abl","sg","bellum","war"]]],["bella",[["n","nom","pl","bellum","war"],["n","acc","pl","bellum","war"]]],["bellōrum",[["n","gen","pl","bellum","war"]]],["bellīs",[["n","dat","pl","bellum","war"],["n","abl","pl","bellum","war"]]],["oppidum",[["n","nom","sg","oppidum","town"],["n","acc","sg","oppidum","town"]]],["oppidī",[["n","gen","sg","oppidum","town"]]],["oppidō",[["n","dat","sg","oppidum","town"],["n","abl","sg","oppidum","town"]]],["oppida",[["n","nom","pl","oppidum","town"],["n","acc","pl","oppidum","town"]]],["oppidōrum",[["n","gen","pl","oppidum","town"]]],["oppidīs",[["n","dat","pl","oppidum","town"],["n","abl","pl","oppidum","town"]]],["dōnum",[["n","nom","sg","dōnum","gift"],["n","acc","sg","dōnum","gift"]]],["dōnī",[["n","gen","sg","dōnum","gift"]]],["dōnō",[["n","dat","sg","dōnum","gift"],["n","abl","sg","dōnum","gift"]]],["dōna",[["n","nom","pl","dōnum","gift"],["n","acc","pl","dōnum","gift"]]],["dōnōrum",[["n","gen","pl","dōnum","gift"]]],["dōnīs",[["n","dat","pl","dōnum","gift"],["n","abl","pl","dōnum","gift"]]],["verbum",[["n","nom","sg","verbum","word"],["n","acc","sg","verbum","word"]]],["verbī",[["n","gen","sg","verbum","word"]]],["verbō",[["n","dat","sg","verbum","word"],["n","abl","sg","verbum","word"]]],["verba",[["n","nom","pl","verbum","word"],["n","acc","pl","verbum","word"]]],["verbōrum",[["n","gen","pl","verbum","word"]]],["verbīs",[["n","dat","pl","verbum","word"],["n","abl","pl","verbum","word"]]],["auxilium",[["n","nom","sg","auxilium","help"],["n","acc","sg","auxilium","help"]]],["auxiliī",[["n","gen","sg","auxilium","help"]]],["auxiliō",[["n","dat","sg","auxilium","help"],["n","abl","sg","auxilium","help"]]],["auxilia",[["n","nom","pl","auxilium","help"],["n","acc","pl","auxilium","help"]]],["auxiliōrum",[["n","gen","pl","auxilium","help"]]],["auxiliīs",[["n","dat","pl","auxilium","help"],["n","abl","pl","auxilium","help"]]],["cōnsilium",[["n","nom","sg","cōnsilium","plan"],["n","acc","sg","cōnsilium","plan"]]],["cōnsiliī",[["n","gen","sg","cōnsilium","plan"]]],["cōnsiliō",[["n","dat","sg","cōnsilium","plan"],["n","abl","sg","cōnsilium","plan"]]],["cōnsilia",[["n","nom","pl","cōnsilium","plan"],["n","acc","pl","cōnsilium","plan"]]],["cōnsiliōrum",[["n","gen","pl","cōnsilium","plan"]]],["cōnsiliīs",[["n","dat","pl","cōnsilium","plan"],["n","abl","pl","cōnsilium","plan"]]],["rēx",[["n","nom","sg","rēx","king"]]],["rēgis",[["n","gen","sg","rēx","king"]]],["rēgī",[["n","dat","sg","rēx","king"]]],["rēgem",[["n","acc","sg","rēx","king"]]],["rēge",[["n","abl","sg","rēx","king"]]],["rēgēs",[["n","nom","pl","rēx","king"],["n","acc","pl","rēx","king"]]],["rēgum",[["n","gen","pl","rēx","king"]]],["rēgibus",[["n","dat","pl","rēx","king"],["n","abl","pl","rēx","king"]]],["dux",[["n","nom","sg","dux","leader"]]],["ducis",[["n","gen","sg","dux","leader"]]],["ducī",[["n","dat","sg","dux","leader"]]],["ducem",[["n","acc","sg","dux","leader"]]],["duce",[["n","abl","sg","dux","leader"]]],["ducēs",[["n","nom","pl","dux","leader"],["n","acc","pl","dux","leader"]]],["ducum",[["n","gen","pl","dux","leader"]]],["ducibus",[["n","dat","pl","dux","leader"],["n","abl","pl","dux","leader"]]],["mīles",[["n","nom","sg","mīles","soldier"]]],["mīlitis",[["n","gen","sg","mīles","soldier"]]],["mīlitī",[["n","dat","sg","mīles","soldier"]]],["mīlitem",[["n","acc","sg","mīles","soldier"]]],["mīlite",[["n","abl","sg","mīles","soldier"]]],["mīlitēs",[["n","nom","pl","mīles","soldier"],["n","acc","pl","mīles","soldier"]]],["mīlitum",[["n","gen","pl","mīles","soldier"]]],["mīlitibus",[["n","dat","pl","mīles","soldier"],["n","abl","pl","mīles","soldier"]]],["homō",[["n","nom","sg","homō","human being"]]],["hominis",[["n","gen","sg","homō","human being"]]],["hominī",[["n","dat","sg","homō","human being"]]],["hominem",[["n","acc","sg","homō","human being"]]],["homine",[["n","abl","sg","homō","human being"]]],["hominēs",[["n","nom","pl","homō","human being"],["n","acc","pl","homō","human being"]]],["hominum",[["n","gen","pl","homō","human being"]]],["hominibus",[["n","dat","pl","homō","human being"],["n","abl","pl","homō","human being"]]],["pater",[["n","nom","sg","pater","father"]]],["patris",[["n","gen","sg","pater","father"]]],["patrī",[["n","dat","sg","pater","father"]]],["patrem",[["n","acc","sg","pater","father"]]],["patre",[["n","abl","sg","pater","father"]]],["patrēs",[["n","nom","pl","pater","father"],["n","acc","pl","pater","father"]]],["patrum",[["n","gen","pl","pater","father"]]],["patribus",[["n","dat","pl","pater","father"],["n","abl","pl","pater","father"]]],["māter",[["n","nom","sg","māter","mother"]]],["mātris",[["n","gen","sg","māter","mother"]]],["mātrī",[["n","dat","sg","māter","mother"]]],["mātrem",[["n","acc","sg","māter","mother"]]],["mātre",[["n","abl","sg","māter","mother"]]],["mātrēs",[["n","nom","pl","māter","mother"],["n","acc","pl","māter","mother"]]],["mātrum",[["n","gen","pl","māter","mother"]]],["mātribus",[["n","dat","pl","māter","mother"],["n","abl","pl","māter","mother"]]],["lēx",[["n","nom","sg","lēx","law"]]],["lēgis",[["n","gen","sg","lēx","law"]]],["lēgī",[["n","dat","sg","lēx","law"]]],["lēgem",[["n","acc","sg","lēx","law"]]],["lēge",[["n","abl","sg","lēx","law"]]],["lēgēs",[["n","nom","pl","lēx","law"],["n","acc","pl","lēx","law"]]],["lēgum",[["n","gen","pl","lēx","law"]]],["lēgibus",[["n","dat","pl","lēx","law"],["n","abl","pl","lēx","law"]]],["urbs",[["n","nom","sg","urbs","city"]]],["urbis",[["n","gen","sg","urbs","city"]]],["urbī",[["n","dat","sg","urbs","city"]]],["urbem",[["n","acc","sg","urbs","city"]]],["urbe",[["n","abl","sg","urbs","city"]]],["urbēs",[["n","nom","pl","urbs","city"],["n","acc","pl","urbs","city"]]],["urbium",[["n","gen","pl","urbs","city"]]],["urbibus",[["n","dat","pl","urbs","city"],["n","abl","pl","urbs","city"]]],["nōmen",[["n","nom","sg","nōmen","name"],["n","acc","sg","nōmen","name"]]],["nōminis",[["n","gen","sg","nōmen","name"]]],["nōminī",[["n","dat","sg","nōmen","name"]]],["nōmine",[["n","abl","sg","nōmen","name"]]],["nōmina",[["n","nom","pl","nōmen","name"],["n","acc","pl","nōmen","name"]]],["nōminum",[["n","gen","pl","nōmen","name"]]],["nōminibus",[["n","dat","pl","nōmen","name"],["n","abl","pl","nōmen","name"]]],["corpus",[["n","nom","sg","corpus","body"],["n","acc","sg","corpus","body"]]],["corporis",[["n","gen","sg","corpus","body"]]],["corporī",[["n","dat","sg","corpus","body"]]],["corpore",[["n","abl","sg","corpus","body"]]],["corpora",[["n","nom","pl","corpus","body"],["n","acc","pl","corpus","body"]]],["corporum",[["n","gen","pl","corpus","body"]]],["corporibus",[["n","dat","pl","corpus","body"],["n","abl","pl","corpus","body"]]],["caput",[["n","nom","sg","caput","head"],["n","acc","sg","caput","head"]]],["capitis",[["n","gen","sg","caput","head"],["v","pres","2","pl","capiō","take"]]],["capitī",[["n","dat","sg","caput","head"]]],["capite",[["n","abl","sg","caput","head"]]],["capita",[["n","nom","pl","caput","head"],["n","acc","pl","caput","head"]]],["capitum",[["n","gen","pl","caput","head"]]],["capitibus",[["n","dat","pl","caput","head"],["n","abl","pl","caput","head"]]],["tempus",[["n","nom","sg","tempus","time"],["n","acc","sg","tempus","time"]]],["temporis",[["n","gen","sg","tempus","time"]]],["temporī",[["n","dat","sg","tempus","time"]]],["tempore",[["n","abl","sg","tempus","time"]]],["tempora",[["n","nom","pl","tempus","time"],["n","acc","pl","tempus","time"]]],["temporum",[["n","gen","pl","tempus","time"]]],["temporibus",[["n","dat","pl","tempus","time"],["n","abl","pl","tempus","time"]]],["carmen",[["n","nom","sg","carmen","song"],["n","acc","sg","carmen","song"]]],["carminis",[["n","gen","sg","carmen","song"]]],["carminī",[["n","dat","sg","carmen","song"]]],["carmine",[["n","abl","sg","carmen","song"]]],["carmina",[["n","nom","pl","carmen","song"],["n","acc","pl","carmen","song"]]],["carminum",[["n","gen","pl","carmen","song"]]],["carminibus",[["n","dat","pl","carmen","song"],["n","abl","pl","carmen","song"]]],["amō",[["v","pres","1","sg","amō","love"]]],["amās",[["v","pres","2","sg","amō","love"]]],["amat",[["v","pres","3","sg","amō","love"]]],["amāmus",[["v","pres","1","pl","amō","love"]]],["amātis",[["v","pres","2","pl","amō","love"]]],["amant",[["v","pres","3","pl","amō","love"]]],["amābam",[["v","impf","1","sg","amō","love"]]],["amābās",[["v","impf","2","sg","amō","love"]]],["amābat",[["v","impf","3","sg","amō","love"]]],["amābāmus",[["v","impf","1","pl","amō","love"]]],["amābātis",[["v","impf","2","pl","amō","love"]]],["amābant",[["v","impf","3","pl","amō","love"]]],["amābō",[["v","fut","1","sg","amō","love"]]],["amābis",[["v","fut","2","sg","amō","love"]]],["amābit",[["v","fut","3","sg","amō","love"]]],["amābimus",[["v","fut","1","pl","amō","love"]]],["amābitis",[["v","fut","2","pl","amō","love"]]],["amābunt",[["v","fut","3","pl","amō","love"]]],["laudō",[["v","pres","1","sg","laudō","praise"]]],["laudās",[["v","pres","2","sg","laudō","praise"]]],["laudat",[["v","pres","3","sg","laudō","praise"]]],["laudāmus",[["v","pres","1","pl","laudō","praise"]]],["laudātis",[["v","pres","2","pl","laudō","praise"]]],["laudant",[["v","pres","3","pl","laudō","praise"]]],["laudābam",[["v","impf","1","sg","laudō","praise"]]],["laudābās",[["v","impf","2","sg","laudō","praise"]]],["laudābat",[["v","impf","3","sg","laudō","praise"]]],["laudābāmus",[["v","impf","1","pl","laudō","praise"]]],["laudābātis",[["v","impf","2","pl","laudō","praise"]]],["laudābant",[["v","impf","3","pl","laudō","praise"]]],["laudābō",[["v","fut","1","sg","laudō","praise"]]],["laudābis",[["v","fut","2","sg","laudō","praise"]]],["laudābit",[["v","fut","3","sg","laudō","praise"]]],["laudābimus",[["v","fut","1","pl","laudō","praise"]]],["laudābitis",[["v","fut","2","pl","laudō","praise"]]],["laudābunt",[["v","fut","3","pl","laudō","praise"]]],["portō",[["v","pres","1","sg","portō","carry"]]],["portat",[["v","pres","3","sg","portō","carry"]]],["portāmus",[["v","pres","1","pl","portō","carry"]]],["portātis",[["v","pres","2","pl","portō","carry"]]],["portant",[["v","pres","3","pl","portō","carry"]]],["portābam",[["v","impf","1","sg","portō","carry"]]],["portābās",[["v","impf","2","sg","portō","carry"]]],["portābat",[["v","impf","3","sg","portō","carry"]]],["portābāmus",[["v","impf","1","pl","portō","carry"]]],["portābātis",[["v","impf","2","pl","portō","carry"]]],["portābant",[["v","impf","3","pl","portō","carry"]]],["portābō",[["v","fut","1","sg","portō","carry"]]],["portābis",[["v","fut","2","sg","portō","carry"]]],["portābit",[["v","fut","3","sg","portō","carry"]]],["portābimus",[["v","fut","1","pl","portō","carry"]]],["portābitis",[["v","fut","2","pl","portō","carry"]]],["portābunt",[["v","fut","3","pl","portō","carry"]]],["vocō",[["v","pres","1","sg","vocō","call"]]],["vocās",[["v","pres","2","sg","vocō","call"]]],["vocat",[["v","pres","3","sg","vocō","call"]]],["vocāmus",[["v","pres","1","pl","vocō","call"]]],["vocātis",[["v","pres","2","pl","vocō","call"]]],["vocant",[["v","pres","3","pl","vocō","call"]]],["vocābam",[["v","impf","1","sg","vocō","call"]]],["vocābās",[["v","impf","2","sg","vocō","call"]]],["vocābat",[["v","impf","3","sg","vocō","call"]]],["vocābāmus",[["v","impf","1","pl","vocō","call"]]],["vocābātis",[["v","impf","2","pl","vocō","call"]]],["vocābant",[["v","impf","3","pl","vocō","call"]]],["vocābō",[["v","fut","1","sg","vocō","call"]]],["vocābis",[["v","fut","2","sg","vocō","call"]]],["vocābit",[["v","fut","3","sg","vocō","call"]]],["vocābimus",[["v","fut","1","pl","vocō","call"]]],["vocābitis",[["v","fut","2","pl","vocō","call"]]],["vocābunt",[["v","fut","3","pl","vocō","call"]]],["spectō",[["v","pres","1","sg","spectō","watch"]]],["spectās",[["v","pres","2","sg","spectō","watch"]]],["spectat",[["v","pres","3","sg","spectō","watch"]]],["spectāmus",[["v","pres","1","pl","spectō","watch"]]],["spectātis",[["v","pres","2","pl","spectō","watch"]]],["spectant",[["v","pres","3","pl","spectō","watch"]]],["spectābam",[["v","impf","1","sg","spectō","watch"]]],["spectābās",[["v","impf","2","sg","spectō","watch"]]],["spectābat",[["v","impf","3","sg","spectō","watch"]]],["spectābāmus",[["v","impf","1","pl","spectō","watch"]]],["spectābātis",[["v","impf","2","pl","spectō","watch"]]],["spectābant",[["v","impf","3","pl","spectō","watch"]]],["spectābō",[["v","fut","1","sg","spectō","watch"]]],["spectābis",[["v","fut","2","sg","spectō","watch"]]],["spectābit",[["v","fut","3","sg","spectō","watch"]]],["spectābimus",[["v","fut","1","pl","spectō","watch"]]],["spectābitis",[["v","fut","2","pl","spectō","watch"]]],["spectābunt",[["v","fut","3","pl","spectō","watch"]]],["nārrō",[["v","pres","1","sg","nārrō","tell"]]],["nārrās",[["v","pres","2","sg","nārrō","tell"]]],["nārrat",[["v","pres","3","sg","nārrō","tell"]]],["nārrāmus",[["v","pres","1","pl","nārrō","tell"]]],["nārrātis",[["v","pres","2","pl","nārrō","tell"]]],["nārrant",[["v","pres","3","pl","nārrō","tell"]]],["nārrābam",[["v","impf","1","sg","nārrō","tell"]]],["nārrābās",[["v","impf","2","sg","nārrō","tell"]]],["nārrābat",[["v","impf","3","sg","nārrō","tell"]]],["nārrābāmus",[["v","impf","1","pl","nārrō","tell"]]],["nārrābātis",[["v","impf","2","pl","nārrō","tell"]]],["nārrābant",[["v","impf","3","pl","nārrō","tell"]]],["nārrābō",[["v","fut","1","sg","nārrō","tell"]]],["nārrābis",[["v","fut","2","sg","nārrō","tell"]]],["nārrābit",[["v","fut","3","sg","nārrō","tell"]]],["nārrābimus",[["v","fut","1","pl","nārrō","tell"]]],["nārrābitis",[["v","fut","2","pl","nārrō","tell"]]],["nārrābunt",[["v","fut","3","pl","nārrō","tell"]]],["parō",[["v","pres","1","sg","parō","prepare"]]],["parās",[["v","pres","2","sg","parō","prepare"]]],["parat",[["v","pres","3","sg","parō","prepare"]]],["parāmus",[["v","pres","1","pl","parō","prepare"]]],["parātis",[["v","pres","2","pl","parō","prepare"]]],["parant",[["v","pres","3","pl","parō","prepare"]]],["parābam",[["v","impf","1","sg","parō","prepare"]]],["parābās",[["v","impf","2","sg","parō","prepare"]]],["parābat",[["v","impf","3","sg","parō","prepare"]]],["parābāmus",[["v","impf","1","pl","parō","prepare"]]],["parābātis",[["v","impf","2","pl","parō","prepare"]]],["parābant",[["v","impf","3","pl","parō","prepare"]]],["parābō",[["v","fut","1","sg","parō","prepare"]]],["parābis",[["v","fut","2","sg","parō","prepare"]]],["parābit",[["v","fut","3","sg","parō","prepare"]]],["parābimus",[["v","fut","1","pl","parō","prepare"]]],["parābitis",[["v","fut","2","pl","parō","prepare"]]],["parābunt",[["v","fut","3","pl","parō","prepare"]]],["pugnō",[["v","pres","1","sg","pugnō","fight"]]],["pugnās",[["v","pres","2","sg","pugnō","fight"]]],["pugnat",[["v","pres","3","sg","pugnō","fight"]]],["pugnāmus",[["v","pres","1","pl","pugnō","fight"]]],["pugnātis",[["v","pres","2","pl","pugnō","fight"]]],["pugnant",[["v","pres","3","pl","pugnō","fight"]]],["pugnābam",[["v","impf","1","sg","pugnō","fight"]]],["pugnābās",[["v","impf","2","sg","pugnō","fight"]]],["pugnābat",[["v","impf","3","sg","pugnō","fight"]]],["pugnābāmus",[["v","impf","1","pl","pugnō","fight"]]],["pugnābātis",[["v","impf","2","pl","pugnō","fight"]]],["pugnābant",[["v","impf","3","pl","pugnō","fight"]]],["pugnābō",[["v","fut","1","sg","pugnō","fight"]]],["pugnābis",[["v","fut","2","sg","pugnō","fight"]]],["pugnābit",[["v","fut","3","sg","pugnō","fight"]]],["pugnābimus",[["v","fut","1","pl","pugnō","fight"]]],["pugnābitis",[["v","fut","2","pl","pugnō","fight"]]],["pugnābunt",[["v","fut","3","pl","pugnō","fight"]]],["videō",[["v","pres","1","sg","videō","see"]]],["vidēs",[["v","pres","2","sg","videō","see"]]],["videt",[["v","pres","3","sg","videō","see"]]],["vidēmus",[["v","pres","1","pl","videō","see"]]],["vidētis",[["v","pres","2","pl","videō","see"]]],["vident",[["v","pres","3","pl","videō","see"]]],["vidēbam",[["v","impf","1","sg","videō","see"]]],["vidēbās",[["v","impf","2","sg","videō","see"]]],["vidēbat",[["v","impf","3","sg","videō","see"]]],["vidēbāmus",[["v","impf","1","pl","videō","see"]]],["vidēbātis",[["v","impf","2","pl","videō","see"]]],["vidēbant",[["v","impf","3","pl","videō","see"]]],["vidēbō",[["v","fut","1","sg","videō","see"]]],["vidēbis",[["v","fut","2","sg","videō","see"]]],["vidēbit",[["v","fut","3","sg","videō","see"]]],["vidēbimus",[["v","fut","1","pl","videō","see"]]],["vidēbitis",[["v","fut","2","pl","videō","see"]]],["vidēbunt",[["v","fut","3","pl","videō","see"]]],["habeō",[["v","pres","1","sg","habeō","have"]]],["habēs",[["v","pres","2","sg","habeō","have"]]],["habet",[["v","pres","3","sg","habeō","have"]]],["habēmus",[["v","pres","1","pl","habeō","have"]]],["habētis",[["v","pres","2","pl","habeō","have"]]],["habent",[["v","pres","3","pl","habeō","have"]]],["habēbam",[["v","impf","1","sg","habeō","have"]]],["habēbās",[["v","impf","2","sg","habeō","have"]]],["habēbat",[["v","impf","3","sg","habeō","have"]]],["habēbāmus",[["v","impf","1","pl","habeō","have"]]],["habēbātis",[["v","impf","2","pl","habeō","have"]]],["habēbant",[["v","impf","3","pl","habeō","have"]]],["habēbō",[["v","fut","1","sg","habeō","have"]]],["habēbis",[["v","fut","2","sg","habeō","have"]]],["habēbit",[["v","fut","3","sg","habeō","have"]]],["habēbimus",[["v","fut","1","pl","habeō","have"]]],["habēbitis",[["v","fut","2","pl","habeō","have"]]],["habēbunt",[["v","fut","3","pl","habeō","have"]]],["teneō",[["v","pres","1","sg","teneō","hold"]]],["tenēs",[["v","pres","2","sg","teneō","hold"]]],["tenet",[["v","pres","3","sg","teneō","hold"]]],["tenēmus",[["v","pres","1","pl","teneō","hold"]]],["tenētis",[["v","pres","2","pl","teneō","hold"]]],["tenent",[["v","pres","3","pl","teneō","hold"]]],["tenēbam",[["v","impf","1","sg","teneō","hold"]]],["tenēbās",[["v","impf","2","sg","teneō","hold"]]],["tenēbat",[["v","impf","3","sg","teneō","hold"]]],["tenēbāmus",[["v","impf","1","pl","teneō","hold"]]],["tenēbātis",[["v","impf","2","pl","teneō","hold"]]],["tenēbant",[["v","impf","3","pl","teneō","hold"]]],["tenēbō",[["v","fut","1","sg","teneō","hold"]]],["tenēbis",[["v","fut","2","sg","teneō","hold"]]],["tenēbit",[["v","fut","3","sg","teneō","hold"]]],["tenēbimus",[["v","fut","1","pl","teneō","hold"]]],["tenēbitis",[["v","fut","2","pl","teneō","hold"]]],["tenēbunt",[["v","fut","3","pl","teneō","hold"]]],["moneō",[["v","pres","1","sg","moneō","warn"]]],["monēs",[["v","pres","2","sg","moneō","warn"]]],["monet",[["v","pres","3","sg","moneō","warn"]]],["monēmus",[["v","pres","1","pl","moneō","warn"]]],["monētis",[["v","pres","2","pl","moneō","warn"]]],["monent",[["v","pres","3","pl","moneō","warn"]]],["monēbam",[["v","impf","1","sg","moneō","warn"]]],["monēbās",[["v","impf","2","sg","moneō","warn"]]],["monēbat",[["v","impf","3","sg","moneō","warn"]]],["monēbāmus",[["v","impf","1","pl","moneō","warn"]]],["monēbātis",[["v","impf","2","pl","moneō","warn"]]],["monēbant",[["v","impf","3","pl","moneō","warn"]]],["monēbō",[["v","fut","1","sg","moneō","warn"]]],["monēbis",[["v","fut","2","sg","moneō","warn"]]],["monēbit",[["v","fut","3","sg","moneō","warn"]]],["monēbimus",[["v","fut","1","pl","moneō","warn"]]],["monēbitis",[["v","fut","2","pl","moneō","warn"]]],["monēbunt",[["v","fut","3","pl","moneō","warn"]]],["dēbeō",[["v","pres","1","sg","dēbeō","owe, ought"]]],["dēbēs",[["v","pres","2","sg","dēbeō","owe, ought"]]],["dēbet",[["v","pres","3","sg","dēbeō","owe, ought"]]],["dēbēmus",[["v","pres","1","pl","dēbeō","owe, ought"]]],["dēbētis",[["v","pres","2","pl","dēbeō","owe, ought"]]],["dēbent",[["v","pres","3","pl","dēbeō","owe, ought"]]],["dēbēbam",[["v","impf","1","sg","dēbeō","owe, ought"]]],["dēbēbās",[["v","impf","2","sg","dēbeō","owe, ought"]]],["dēbēbat",[["v","impf","3","sg","dēbeō","owe, ought"]]],["dēbēbāmus",[["v","impf","1","pl","dēbeō","owe, ought"]]],["dēbēbātis",[["v","impf","2","pl","dēbeō","owe, ought"]]],["dēbēbant",[["v","impf","3","pl","dēbeō","owe, ought"]]],["dēbēbō",[["v","fut","1","sg","dēbeō","owe, ought"]]],["dēbēbis",[["v","fut","2","sg","dēbeō","owe, ought"]]],["dēbēbit",[["v","fut","3","sg","dēbeō","owe, ought"]]],["dēbēbimus",[["v","fut","1","pl","dēbeō","owe, ought"]]],["dēbēbitis",[["v","fut","2","pl","dēbeō","owe, ought"]]],["dēbēbunt",[["v","fut","3","pl","dēbeō","owe, ought"]]],["dūcō",[["v","pres","1","sg","dūcō","lead"]]],["dūcis",[["v","pres","2","sg","dūcō","lead"]]],["dūcit",[["v","pres","3","sg","dūcō","lead"]]],["dūcimus",[["v","pres","1","pl","dūcō","lead"]]],["dūcitis",[["v","pres","2","pl","dūcō","lead"]]],["dūcunt",[["v","pres","3","pl","dūcō","lead"]]],["dūcēbam",[["v","impf","1","sg","dūcō","lead"]]],["dūcēbās",[["v","impf","2","sg","dūcō","lead"]]],["dūcēbat",[["v","impf","3","sg","dūcō","lead"]]],["dūcēbāmus",[["v","impf","1","pl","dūcō","lead"]]],["dūcēbātis",[["v","impf","2","pl","dūcō","lead"]]],["dūcēbant",[["v","impf","3","pl","dūcō","lead"]]],["mittō",[["v","pres","1","sg","mittō","send"]]],["mittis",[["v","pres","2","sg","mittō","send"]]],["mittit",[["v","pres","3","sg","mittō","send"]]],["mittimus",[["v","pres","1","pl","mittō","send"]]],["mittitis",[["v","pres","2","pl","mittō","send"]]],["mittunt",[["v","pres","3","pl","mittō","send"]]],["mittēbam",[["v","impf","1","sg","mittō","send"]]],["mittēbās",[["v","impf","2","sg","mittō","send"]]],["mittēbat",[["v","impf","3","sg","mittō","send"]]],["mittēbāmus",[["v","impf","1","pl","mittō","send"]]],["mittēbātis",[["v","impf","2","pl","mittō","send"]]],["mittēbant",[["v","impf","3","pl","mittō","send"]]],["scrībō",[["v","pres","1","sg","scrībō","write"]]],["scrībis",[["v","pres","2","sg","scrībō","write"]]],["scrībit",[["v","pres","3","sg","scrībō","write"]]],["scrībimus",[["v","pres","1","pl","scrībō","write"]]],["scrībitis",[["v","pres","2","pl","scrībō","write"]]],["scrībunt",[["v","pres","3","pl","scrībō","write"]]],["scrībēbam",[["v","impf","1","sg","scrībō","write"]]],["scrībēbās",[["v","impf","2","sg","scrībō","write"]]],["scrībēbat",[["v","impf","3","sg","scrībō","write"]]],["scrībēbāmus",[["v","impf","1","pl","scrībō","write"]]],["scrībēbātis",[["v","impf","2","pl","scrībō","write"]]],["scrībēbant",[["v","impf","3","pl","scrībō","write"]]],["regō",[["v","pres","1","sg","regō","rule"]]],["regis",[["v","pres","2","sg","regō","rule"]]],["regit",[["v","pres","3","sg","regō","rule"]]],["regimus",[["v","pres","1","pl","regō","rule"]]],["regitis",[["v","pres","2","pl","regō","rule"]]],["regunt",[["v","pres","3","pl","regō","rule"]]],["regēbam",[["v","impf","1","sg","regō","rule"]]],["regēbās",[["v","impf","2","sg","regō","rule"]]],["regēbat",[["v","impf","3","sg","regō","rule"]]],["regēbāmus",[["v","impf","1","pl","regō","rule"]]],["regēbātis",[["v","impf","2","pl","regō","rule"]]],["regēbant",[["v","impf","3","pl","regō","rule"]]],["dīcō",[["v","pres","1","sg","dīcō","say"]]],["dīcis",[["v","pres","2","sg","dīcō","say"]]],["dīcit",[["v","pres","3","sg","dīcō","say"]]],["dīcimus",[["v","pres","1","pl","dīcō","say"]]],["dīcitis",[["v","pres","2","pl","dīcō","say"]]],["dīcunt",[["v","pres","3","pl","dīcō","say"]]],["dīcēbam",[["v","impf","1","sg","dīcō","say"]]],["dīcēbās",[["v","impf","2","sg","dīcō","say"]]],["dīcēbat",[["v","impf","3","sg","dīcō","say"]]],["dīcēbāmus",[["v","impf","1","pl","dīcō","say"]]],["dīcēbātis",[["v","impf","2","pl","dīcō","say"]]],["dīcēbant",[["v","impf","3","pl","dīcō","say"]]],["agō",[["v","pres","1","sg","agō","do, drive"]]],["agis",[["v","pres","2","sg","agō","do, drive"]]],["agit",[["v","pres","3","sg","agō","do, drive"]]],["agimus",[["v","pres","1","pl","agō","do, drive"]]],["agitis",[["v","pres","2","pl","agō","do, drive"]]],["agunt",[["v","pres","3","pl","agō","do, drive"]]],["agēbam",[["v","impf","1","sg","agō","do, drive"]]],["agēbās",[["v","impf","2","sg","agō","do, drive"]]],["agēbat",[["v","impf","3","sg","agō","do, drive"]]],["agēbāmus",[["v","impf","1","pl","agō","do, drive"]]],["agēbātis",[["v","impf","2","pl","agō","do, drive"]]],["agēbant",[["v","impf","3","pl","agō","do, drive"]]],["vincō",[["v","pres","1","sg","vincō","conquer"]]],["vincis",[["v","pres","2","sg","vincō","conquer"]]],["vincit",[["v","pres","3","sg","vincō","conquer"]]],["vincimus",[["v","pres","1","pl","vincō","conquer"]]],["vincitis",[["v","pres","2","pl","vincō","conquer"]]],["vincunt",[["v","pres","3","pl","vincō","conquer"]]],["vincēbam",[["v","impf","1","sg","vincō","conquer"]]],["vincēbās",[["v","impf","2","sg","vincō","conquer"]]],["vincēbat",[["v","impf","3","sg","vincō","conquer"]]],["vincēbāmus",[["v","impf","1","pl","vincō","conquer"]]],["vincēbātis",[["v","impf","2","pl","vincō","conquer"]]],["vincēbant",[["v","impf","3","pl","vincō","conquer"]]],["capiō",[["v","pres","1","sg","capiō","take"]]],["capis",[["v","pres","2","sg","capiō","take"]]],["capit",[["v","pres","3","sg","capiō","take"]]],["capimus",[["v","pres","1","pl","capiō","take"]]],["capiunt",[["v","pres","3","pl","capiō","take"]]],["capiēbam",[["v","impf","1","sg","capiō","take"]]],["capiēbās",[["v","impf","2","sg","capiō","take"]]],["capiēbat",[["v","impf","3","sg","capiō","take"]]],["capiēbāmus",[["v","impf","1","pl","capiō","take"]]],["capiēbātis",[["v","impf","2","pl","capiō","take"]]],["capiēbant",[["v","impf","3","pl","capiō","take"]]],["faciō",[["v","pres","1","sg","faciō","make, do"]]],["facis",[["v","pres","2","sg","faciō","make, do"]]],["facit",[["v","pres","3","sg","faciō","make, do"]]],["facimus",[["v","pres","1","pl","faciō","make, do"]]],["facitis",[["v","pres","2","pl","faciō","make, do"]]],["faciunt",[["v","pres","3","pl","faciō","make, do"]]],["faciēbam",[["v","impf","1","sg","faciō","make, do"]]],["faciēbās",[["v","impf","2","sg","faciō","make, do"]]],["faciēbat",[["v","impf","3","sg","faciō","make, do"]]],["faciēbāmus",[["v","impf","1","pl","faciō","make, do"]]],["faciēbātis",[["v","impf","2","pl","faciō","make, do"]]],["faciēbant",[["v","impf","3","pl","faciō","make, do"]]],["audiō",[["v","pres","1","sg","audiō","hear"]]],["audīs",[["v","pres","2","sg","audiō","hear"]]],["audit",[["v","pres","3","sg","audiō","hear"]]],["audīmus",[["v","pres","1","pl","audiō","hear"]]],["audītis",[["v","pres","2","pl","audiō","hear"]]],["audiunt",[["v","pres","3","pl","audiō","hear"]]],["audiēbam",[["v","impf","1","sg","audiō","hear"]]],["audiēbās",[["v","impf","2","sg","audiō","hear"]]],["audiēbat",[["v","impf","3","sg","audiō","hear"]]],["audiēbāmus",[["v","impf","1","pl","audiō","hear"]]],["audiēbātis",[["v","impf","2","pl","audiō","hear"]]],["audiēbant",[["v","impf","3","pl","audiō","hear"]]],["veniō",[["v","pres","1","sg","veniō","come"]]],["venīs",[["v","pres","2","sg","veniō","come"]]],["venit",[["v","pres","3","sg","veniō","come"]]],["venīmus",[["v","pres","1","pl","veniō","come"]]],["venītis",[["v","pres","2","pl","veniō","come"]]],["veniunt",[["v","pres","3","pl","veniō","come"]]],["veniēbam",[["v","impf","1","sg","veniō","come"]]],["veniēbās",[["v","impf","2","sg","veniō","come"]]],["veniēbat",[["v","impf","3","sg","veniō","come"]]],["veniēbāmus",[["v","impf","1","pl","veniō","come"]]],["veniēbātis",[["v","impf","2","pl","veniō","come"]]],["veniēbant",[["v","impf","3","pl","veniō","come"]]],["inveniō",[["v","pres","1","sg","inveniō","find"]]],["invenīs",[["v","pres","2","sg","inveniō","find"]]],["invenit",[["v","pres","3","sg","inveniō","find"]]],["invenīmus",[["v","pres","1","pl","inveniō","find"]]],["invenītis",[["v","pres","2","pl","inveniō","find"]]],["inveniunt",[["v","pres","3","pl","inveniō","find"]]],["inveniēbam",[["v","impf","1","sg","inveniō","find"]]],["inveniēbās",[["v","impf","2","sg","inveniō","find"]]],["inveniēbat",[["v","impf","3","sg","inveniō","find"]]],["inveniēbāmus",[["v","impf","1","pl","inveniō","find"]]],["inveniēbātis",[["v","impf","2","pl","inveniō","find"]]],["inveniēbant",[["v","impf","3","pl","inveniō","find"]]],["sentiō",[["v","pres","1","sg","sentiō","feel"]]],["sentīs",[["v","pres","2","sg","sentiō","feel"]]],["sentit",[["v","pres","3","sg","sentiō","feel"]]],["sentīmus",[["v","pres","1","pl","sentiō","feel"]]],["sentītis",[["v","pres","2","pl","sentiō","feel"]]],["sentiunt",[["v","pres","3","pl","sentiō","feel"]]],["sentiēbam",[["v","impf","1","sg","sentiō","feel"]]],["sentiēbās",[["v","impf","2","sg","sentiō","feel"]]],["sentiēbat",[["v","impf","3","sg","sentiō","feel"]]],["sentiēbāmus",[["v","impf","1","pl","sentiō","feel"]]],["sentiēbātis",[["v","impf","2","pl","sentiō","feel"]]],["sentiēbant",[["v","impf","3","pl","sentiō","feel"]]],["sum",[["v","pres","1","sg","sum","be"]]],["es",[["v","pres","2","sg","sum","be"]]],["est",[["v","pres","3","sg","sum","be"]]],["sumus",[["v","pres","1","pl","sum","be"]]],["estis",[["v","pres","2","pl","sum","be"]]],["sunt",[["v","pres","3","pl","sum","be"]]],["eram",[["v","impf","1","sg","sum","be"]]],["erās",[["v","impf","2","sg","sum","be"]]],["erat",[["v","impf","3","sg","sum","be"]]],["erāmus",[["v","impf","1","pl","sum","be"]]],["erātis",[["v","impf","2","pl","sum","be"]]],["erant",[["v","impf","3","pl","sum","be"]]],["erō",[["v","fut","1","sg","sum","be"]]],["eris",[["v","fut","2","sg","sum","be"]]],["erit",[["v","fut","3","sg","sum","be"]]],["erimus",[["v","fut","1","pl","sum","be"]]],["eritis",[["v","fut","2","pl","sum","be"]]],["erunt",[["v","fut","3","pl","sum","be"]]]];
+const CASE={nom:"nominative",gen:"genitive",dat:"dative",acc:"accusative",abl:"ablative"};
+const TENSE={pres:"present",impf:"imperfect",fut:"future"};
+const NUM={sg:"singular",pl:"plural"};
+const PERS={"1":"1st","2":"2nd","3":"3rd"};
+const num=r=>r[0]==="n"?r[2]:r[3];
+const RULES=[
+ {la:"Ēde nōminātīvōs!",en:"Eat the nominatives!",k:"n",t:r=>r[0]==="n"&&r[1]==="nom"},
+ {la:"Ēde genetīvōs!",en:"Eat the genitives!",k:"n",t:r=>r[0]==="n"&&r[1]==="gen"},
+ {la:"Ēde datīvōs!",en:"Eat the datives!",k:"n",t:r=>r[0]==="n"&&r[1]==="dat"},
+ {la:"Ēde accūsātīvōs!",en:"Eat the accusatives!",k:"n",t:r=>r[0]==="n"&&r[1]==="acc"},
+ {la:"Ēde ablātīvōs!",en:"Eat the ablatives!",k:"n",t:r=>r[0]==="n"&&r[1]==="abl"},
+ {la:"Ēde singulāria!",en:"Eat the singular words!",k:"",t:r=>num(r)==="sg"},
+ {la:"Ēde plūrālia!",en:"Eat the plural words!",k:"",t:r=>num(r)==="pl"},
+ {la:"Ēde nōmina!",en:"Eat the nouns!",k:"",t:r=>r[0]==="n"},
+ {la:"Ēde verba!",en:"Eat the verbs!",k:"",t:r=>r[0]==="v"},
+ {la:"Ēde verba praesentia!",en:"Eat the present-tense verbs!",k:"v",t:r=>r[0]==="v"&&r[1]==="pres"},
+ {la:"Ēde verba imperfecta!",en:"Eat the imperfect-tense verbs!",k:"v",t:r=>r[0]==="v"&&r[1]==="impf"},
+ {la:"Ēde verba futūra!",en:"Eat the future-tense verbs!",k:"v",t:r=>r[0]==="v"&&r[1]==="fut"}
+];
+function desc(r){
+  return r[0]==="n"?CASE[r[1]]+" "+NUM[r[2]]+" of "+r[3]+" ("+r[4]+")"
+                   :TENSE[r[1]]+", "+PERS[r[2]]+" person "+NUM[r[3]]+" of "+r[4]+" ("+r[5]+")";
+}
+function joinOr(a){return a.length<2?a[0]:a.slice(0,-1).join(", ")+" or "+a[a.length-1]}
+
+const COLS=20,ROWS=14,RULE_MS=17500,INTRO_MS=2200,START_LEN=4;
+const $=id=>document.getElementById(id);
+const cv=$("cv"),ctx=cv.getContext("2d");
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let cell=24,dpr=1;
+let hurtUntil=0,intro=false,introUntil=0,prev=[],snake,dir,queue,foods,rule,ruleIdx=-1,ruleStart,score,running=false,paused=false,acc=0,last=0,stepMs,missed,over=true,best=store.get("serpens-best")||0;
+$("best").textContent=best;
+
+function size(){
+  const w=$("wrap").clientWidth;cell=Math.floor(w/COLS);dpr=window.devicePixelRatio||1;
+  cv.style.height=(cell*ROWS)+"px";cv.width=Math.round(cell*COLS*dpr);cv.height=Math.round(cell*ROWS*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(foods)foods.forEach(f=>f.span=spanOf(f.form));
+  draw();
+}
+const ro=new ResizeObserver(size);ro.observe($("wrap"));
+
+function font(){return "600 "+Math.max(12,Math.round(cell*.62))+"px Inter, system-ui, sans-serif"}
+function spanOf(form){ctx.font=font();return Math.max(2,Math.ceil((ctx.measureText(form).width+cell*.6)/cell))}
+
+function pickRule(){
+  let i;do{i=Math.floor(Math.random()*RULES.length)}while(i===ruleIdx);
+  ruleIdx=i;rule=RULES[i];
+  $("ruleLa").textContent=rule.la;$("ruleEn").textContent=rule.en;
+  $("bigLa").textContent=rule.la;$("bigEn").textContent=rule.en;$("big").classList.remove("hide");$("timerBar").style.width="100%";
+  intro=true;introUntil=performance.now()+INTRO_MS;ruleStart=introUntil;queue=[];
+  const r=$("rule");r.classList.remove("flash");void r.offsetWidth;r.classList.add("flash");
+  foods=[];for(let k=0;k<4;k++)spawn();
+}
+const fits=w=>w[1].some(rule.t);
+function spawn(){
+  const good=!foods.some(f=>fits(f.w))||Math.random()<.45;
+  let pool=WORDS.filter(w=>fits(w)===good);
+  if(!good&&rule.k&&Math.random()<.8){const p2=pool.filter(w=>w[1].some(r=>r[0]===rule.k));if(p2.length)pool=p2}
+  pool=pool.filter(w=>!foods.some(f=>f.form===w[0]));
+  if(!pool.length)return;
+  const w=pool[Math.floor(Math.random()*pool.length)],span=spanOf(w[0]);
+  const head=snake[0];
+  for(let tries=0;tries<200;tries++){
+    const x=Math.floor(Math.random()*(COLS-span)),y=Math.floor(Math.random()*ROWS);
+    let ok=true;
+    for(let c=x-1;c<=x+span&&ok;c++){
+      if(snake.some(s=>s.x===c&&s.y===y))ok=false;
+      if(foods.some(f=>f.y===y&&c>=f.x&&c<f.x+f.span))ok=false;
+    }
+    if(Math.abs(head.y-y)<=1&&Math.abs(head.x-x)<=4)ok=false;
+    if(ok){foods.push({w,form:w[0],x,y,span});return}
+  }
+}
+
+function start(){
+  const y=Math.floor(ROWS/2);
+  snake=[];for(let i=0;i<START_LEN;i++)snake.push({x:5-i,y});
+  prev=snake.map(p=>({...p}));dir="right";queue=[];score=0;stepMs=150;missed=[];acc=0;over=false;paused=false;
+  $("score").textContent=0;$("len").textContent=snake.length;fb("","");
+  pickRule();$("overlay").classList.add("hide");running=true;last=performance.now();
+  requestAnimationFrame(loop);
+}
+
+const DV={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]},OPP={up:"down",down:"up",left:"right",right:"left"};
+function turn(d){
+  if(over||paused)return;
+  const lastD=queue.length?queue[queue.length-1]:dir;
+  if(d!==lastD&&d!==OPP[lastD]&&queue.length<3)queue.push(d);
+}
+
+function step(){
+  if(queue.length)dir=queue.shift();
+  prev=snake.map(p=>({...p}));
+  const h={x:(snake[0].x+DV[dir][0]+COLS)%COLS,y:(snake[0].y+DV[dir][1]+ROWS)%ROWS};
+  if(snake.some(s=>s.x===h.x&&s.y===h.y))return end("You bit your own tail!");
+  snake.unshift(h);
+  const fi=foods.findIndex(f=>f.y===h.y&&h.x>=f.x&&h.x<f.x+f.span);
+  if(fi<0){snake.pop();return}
+  const f=foods[fi];foods.splice(fi,1);
+  const hits=f.w[1].filter(rule.t);
+  if(hits.length){
+    score+=10;stepMs=Math.max(90,stepMs-1.5);
+    fb("ok","✓ "+f.form+": "+joinOr(hits.map(desc)));
+  }else{
+    snake.pop();for(let k=0;k<2;k++)snake.pop();
+    hurtUntil=performance.now()+500;const wr=$("wrap");wr.classList.remove("hurt");void wr.offsetWidth;wr.classList.add("hurt");
+    missed.push({form:f.form,why:joinOr(f.w[1].map(desc)),rule:rule.en});
+    fb("no","✗ "+f.form+" is "+joinOr(f.w[1].map(desc))+".");
+    if(snake.length<2)return end("Your snake shrank away!");
+  }
+  $("score").textContent=score;$("len").textContent=snake.length;
+  spawn();
+}
+
+function fb(cls,t){const e=$("fb");e.className=cls;e.textContent=t}
+
+function loop(now){
+  if(!running)return;
+  if(!paused&&intro&&now>=introUntil){intro=false;$("big").classList.add("hide");acc=0;last=now}
+  if(!paused&&!intro){
+    acc+=now-last;
+    while(acc>=stepMs&&!over){acc-=stepMs;step()}
+    const el=now-ruleStart;
+    if(!over&&el>=RULE_MS)pickRule();
+    $("timerBar").style.width=Math.max(0,100-100*(now-ruleStart)/RULE_MS)+"%";
+  }
+  last=now;draw();
+  if(!over)requestAnimationFrame(loop);
+}
+
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
+const probe=document.createElement("i");probe.style.display="none";document.body.appendChild(probe);
+function css(v){probe.style.color="var("+v+")";return getComputedStyle(probe).color}
+function draw(){
+  const W=cell*COLS,H=cell*ROWS;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle=css("--gridc");
+  for(let x=0;x<COLS;x++)for(let y=0;y<ROWS;y++)if((x+y)%2)ctx.fillRect(x*cell,y*cell,cell,cell);
+  if(!snake)return;
+  const tile=css("--tile"),ink=css("--ink"),gold=css("--gold");
+  ctx.font=font();ctx.textBaseline="middle";ctx.textAlign="center";
+  for(const f of foods){
+    rr(f.x*cell+1,f.y*cell+2,f.span*cell-2,cell-4,cell*.35);
+    ctx.fillStyle=tile;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=gold;ctx.stroke();
+    ctx.fillStyle=ink;ctx.fillText(f.form,(f.x+f.span/2)*cell,f.y*cell+cell/2+1);
+  }
+  const fr=over||paused||intro?1:Math.min(1,acc/stepMs);
+  const pos=snake.map((s,i)=>{
+    const q=prev[i]||s;
+    let dx=s.x-q.x,dy=s.y-q.y;
+    if(dx>1)dx=-1;if(dx<-1)dx=1;if(dy>1)dy=-1;if(dy<-1)dy=1;
+    return {x:s.x-dx*(1-fr),y:s.y-dy*(1-fr)};
+  });
+  for(let i=pos.length-1;i>=0;i--){
+    const p=pos[i];
+    ctx.fillStyle=performance.now()<hurtUntil?(i%2?"#b3261e":"#d0453c"):(i===0?"#2f6a2b":(i%2?"#3f7d3a":"#4b8f45"));
+    for(const ox of[0,-COLS,COLS])for(const oy of[0,-ROWS,ROWS]){
+      const x=p.x+ox,y=p.y+oy;if(x<=-1||y<=-1||x>=COLS||y>=ROWS)continue;
+      rr(x*cell+1,y*cell+1,cell-2,cell-2,cell*.35);ctx.fill();
+    }
+  }
+  const h=pos[0],[dx,dy]=DV[dir],cx=h.x*cell+cell/2,cy=h.y*cell+cell/2,o=cell*.2;
+  const px=-dy,py=dx;
+  ctx.fillStyle="#fff";
+  for(const sgn of[1,-1]){ctx.beginPath();ctx.arc(cx+dx*o+px*o*sgn,cy+dy*o+py*o*sgn,cell*.13,0,7);ctx.fill()}
+  ctx.fillStyle="#111";
+  for(const sgn of[1,-1]){ctx.beginPath();ctx.arc(cx+dx*o*1.3+px*o*sgn,cy+dy*o*1.3+py*o*sgn,cell*.06,0,7);ctx.fill()}
+}
+
+function end(why){
+  over=true;running=false;intro=false;$("big").classList.add("hide");
+  if(score>best){best=score;store.set("serpens-best",best);$("best").textContent=best}
+  const list=missed.slice(-5).map(m=>"<li><b>"+m.form+"</b> is "+m.why+".</li>").join("");
+  showCard("<h2>Fīnis!</h2><p>"+why+"</p><p style='font-size:20px;font-weight:700'>Score: "+score+"</p>"+(list?"<p>Words to look at again:</p><ul>"+list+"</ul>":"")+"<button id='go'>Play again</button>");
+}
+function showCard(html){$("card").innerHTML=html;$("overlay").classList.remove("hide");const b=$("go");if(b){b.addEventListener("click",start);b.focus()}}
+function pause(){
+  if(over)return;paused=!paused;
+  if(paused)showCard("<h2>Pausa</h2><p>Take a breath.</p><button id='go2'>Keep playing</button>"),$("go2").addEventListener("click",pause),$("go2").focus();
+  else{$("overlay").classList.add("hide");last=performance.now();ruleStart+=0}
+}
+let pausedAt=0;
+const _pause=pause;pause=function(){ if(!paused)pausedAt=performance.now(); else{const d=performance.now()-pausedAt;ruleStart+=d;introUntil+=d} _pause() };
+
+document.addEventListener("keydown",e=>{
+  const m={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",w:"up",s:"down",a:"left",d:"right",W:"up",S:"down",A:"left",D:"right"};
+  if(m[e.key]){e.preventDefault();if(over&&$("overlay").classList.contains("hide")===false)return;turn(m[e.key])}
+  else if(e.key===" "||e.key==="p"||e.key==="P"){e.preventDefault();if(over)start();else pause()}
+});
+$("pad").addEventListener("pointerdown",e=>{const b=e.target.closest("[data-d]");if(b){e.preventDefault();turn(b.dataset.d)}});
+let t0=null;
+cv.addEventListener("pointerdown",e=>{t0={x:e.clientX,y:e.clientY}});
+cv.addEventListener("pointerup",e=>{if(!t0)return;const dx=e.clientX-t0.x,dy=e.clientY-t0.y;t0=null;
+  if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;turn(Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up"))});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&running&&!paused&&!over)pause()});
+
+showCard("<h2>Serpens Grammaticus</h2><p>The rule at the top tells you which words to eat.</p><p>Right word: your snake grows. Wrong word: it shrinks, and you see what the word really is.</p><p>A new rule comes every few seconds. Watch for it! You can go through the walls. Just don't bite your own tail!</p><button id='go'>Start</button>");
+size();
+}
+</script>
+</body>
+</html>

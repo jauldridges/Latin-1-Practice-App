@@ -1009,7 +1009,8 @@ game without a title or with a non-https address is left out rather than shown.
 Links open in a new tab so the practice app is still open when the game ends.
 Small games can live inside the app instead, in `static/games/` (one self-contained
 HTML file each, open to anyone like the rest of `/static`); Verbum, the daily
-Latin word game, is `static/games/verbum.html`.
+Latin word game, is `static/games/verbum.html`; Serpens Grammaticus, the grammar
+snake game, is `static/games/serpens.html`.
 `tests/test_games.py`.
 
 ## Reader
