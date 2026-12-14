@@ -14,3 +14,6 @@ games:
   - title: "Rēgnum Iovis: Help Jupiter Rise"
     url: "https://jauldridges.github.io/regnum_iovis_game/"
     about: "Free Jupiter from Saturn's belly and win the war of the gods, with Latin along the way."
+  - title: "Verbum: Guess the Latin Word"
+    url: "https://magisters-practice-app.onrender.com/static/games/verbum.html"
+    about: "A new five-letter Latin word every day. Six tries to guess it."

@@ -49,6 +49,14 @@ class TestGames(unittest.TestCase):
                     '  - {url: "https://example.org/untitled.html"}\n')
         self.assertEqual([g["title"] for g in self.server.load_games(path)], ["Good"])
 
+    def test_verbum_is_served_by_the_app_and_listed(self):
+        resp = self.server.app.test_client().get("/static/games/verbum.html")
+        self.assertEqual(resp.status_code, 200)
+        self.assertIn("<title>Verbum</title>", resp.data.decode())
+        resp.close()
+        urls = [g["url"] for g in self.server.load_games()]
+        self.assertIn("https://magisters-practice-app.onrender.com/static/games/verbum.html", urls)
+
     def test_no_file_means_no_section(self):
         self.assertEqual(self.server.load_games(os.path.join(self.dir, "missing.yaml")), [])
 
