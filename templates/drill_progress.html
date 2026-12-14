@@ -108,7 +108,7 @@
       </li>
 {% endmacro %}
 {% for u in grammar_units %}
-<details class="unit" {{ 'open' if u.name == focus }}>
+<details class="unit" {{ 'open' if u.name == grammar_focus }}>
   <summary>
     <span class="week-name">{{ u.name }} <span class="small muted">· {{ u.total }} topic{{ "s" if u.total != 1 }}</span></span>
     <span class="week-counts">

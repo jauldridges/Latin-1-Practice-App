@@ -146,6 +146,13 @@ class TestTheStudentScreens(_AsAStudent):
         self.assertLessEqual(grammar.count('<details class="unit" open'), 1)
         self.assertNotIn("<th>Box</th>", body)
 
+    def test_a_new_unit_with_nothing_yet_opens_the_latest_one_that_has_something(self):
+        import server
+        units = [{"name": "Unit 1"}, {"name": "Unit 2"}]
+        self.assertEqual(server._open_unit("Unit 2", units), "Unit 2")
+        self.assertEqual(server._open_unit("Unit 3", units), "Unit 2")
+        self.assertEqual(server._open_unit("Unit 3", []), "")
+
 
 class TestGrammarOnTheProgressPage(_AsAStudent):
     """Grammar sits on the same page as the words, counted over the same topics

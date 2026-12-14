@@ -3499,11 +3499,26 @@ def drill_progress():
     for g in grammar:
         for k in gtotals:
             gtotals[k] += g["counts"][k]
+    word_units, grammar_units = _word_units(summary), _grammar_units(grammar)
+    focus = unit_in_focus()
     return render_template("drill_progress.html", student=student, rows=rows,
                            summary=summary, week_labels=drill.WEEK_LABELS,
                            grammar=grammar, gtotals=gtotals,
-                           gtotal=sum(gtotals.values()), focus=unit_in_focus(),
-                           word_units=_word_units(summary), grammar_units=_grammar_units(grammar))
+                           gtotal=sum(gtotals.values()),
+                           focus=_open_unit(focus, word_units),
+                           grammar_focus=_open_unit(focus, grammar_units),
+                           word_units=word_units, grammar_units=grammar_units)
+
+
+def _open_unit(focus, units):
+    """The unit to open on the progress page: the one in focus if it has a
+    section there, else the latest unit that does. A new unit has no words or
+    topics of its own for its first days, and the page should still open the
+    one students are working on rather than nothing."""
+    names = [u["name"] for u in units]
+    if focus in names:
+        return focus
+    return names[-1] if names else ""
 
 
 def _tally(rows):
