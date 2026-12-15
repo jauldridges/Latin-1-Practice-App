@@ -58,7 +58,7 @@ svg#map text{font:600 11px Inter,sans-serif;fill:var(--ink);pointer-events:none;
 <svg id="map" role="img" aria-label="Map of the Roman Empire in AD 117"></svg>
 <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Show whole map" style="font-size:14px">⤢</button></div>
 <div id="maptip" hidden></div>
-<div id="intro" hidden><p id="cap" aria-live="polite"></p><div class="ib"><button id="speak" class="btn alt">🔊 Read aloud</button><button id="next" class="btn">Next ›</button></div></div>
+<div id="intro" hidden><p id="cap" aria-live="polite"></p><div class="ib"><button id="speak" class="btn alt">🔊 Read aloud</button><button id="inext" class="btn">Next ›</button></div></div>
 </div>
 <div class="legend"><span><i style="background:var(--land)"></i>Province</span><span><i style="background:var(--ital)"></i>Italia (Rome's homeland, not a province)</span><span><i style="background:#e8a33d"></i>Wrong guess (darker = closer)</span><span>★ Rome</span><span><i style="background:var(--out)"></i>Outside the empire</span><button id="replay" class="linkish" style="font-size:13px;padding:0">Watch the intro again</button></div>
 </section>
@@ -321,14 +321,14 @@ function cap(i){$("cap").textContent=CAPS[i];say(CAPS[i])}
 let capI=0;
 function showStep(i){
   capI=i;cap(i);
-  $("next").textContent=i===CAPS.length-1?"Start ›":"Next ›";
+  $("inext").textContent=i===CAPS.length-1?"Start ›":"Next ›";
   if(i===1)zoomAnim(vb.w>full.w*1.01?{...vb}:worldVB,full,6000);
 }
 function runIntro(){
   introOn=true;$("intro").hidden=false;cancelAnimationFrame(raf);
-  vb={...worldVB};setVB();showStep(0);$("next").focus();
+  vb={...worldVB};setVB();showStep(0);$("inext").focus();
 }
-$("next").onclick=()=>{if(capI>=CAPS.length-1)endIntro();else showStep(capI+1)};
+$("inext").onclick=()=>{if(capI>=CAPS.length-1)endIntro();else showStep(capI+1)};
 function endIntro(){introOn=false;introTimers.forEach(clearTimeout);cancelAnimationFrame(raf);try{speechSynthesis.cancel()}catch(e){}$("intro").hidden=true;vb={...full};setVB();$("gin").focus()}
 $("speak").onclick=()=>{speakOn=!speakOn;$("speak").textContent=speakOn?"🔇 Stop reading":"🔊 Read aloud";if(speakOn)say($("cap").textContent);else try{speechSynthesis.cancel()}catch(e){}};
 if(!("speechSynthesis" in window))$("speak").hidden=true;

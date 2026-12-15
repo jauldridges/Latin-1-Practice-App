@@ -71,6 +71,10 @@ class TestGames(unittest.TestCase):
         page = resp.data.decode()
         self.assertIn("<title>", page)
         self.assertIn("Mauret", page)
+        # Each button id appears once (a repeated id broke "Next province").
+        import re
+        ids = re.findall(r'id="([^"]+)"', page)
+        self.assertEqual(len(ids), len(set(ids)), "an id is used twice")
         resp.close()
         urls = [g["url"] for g in self.server.load_games()]
         self.assertIn("https://magisters-practice-app.onrender.com/static/games/provinciae.html", urls)
