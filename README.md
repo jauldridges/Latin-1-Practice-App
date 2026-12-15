@@ -1010,7 +1010,9 @@ Links open in a new tab so the practice app is still open when the game ends.
 Small games can live inside the app instead, in `static/games/` (one self-contained
 HTML file each, open to anyone like the rest of `/static`); Verbum, the daily
 Latin word game, is `static/games/verbum.html`; Serpens Grammaticus, the grammar
-snake game, is `static/games/serpens.html`.
+snake game, is `static/games/serpens.html`; Prōvinciae, the Roman provinces map game,
+is `static/games/provinciae.html` (its map and clue data are built into the file;
+the source table is the teacher's "Roman provinces and their goods" Sheet).
 
 **Coniunctiones** (`static/games/coniunctiones.html`) is the daily Connections-style
 puzzle. Its puzzles are `static/games/coniunctiones-puzzles.json`, one per school

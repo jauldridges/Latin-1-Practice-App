@@ -23,3 +23,6 @@ games:
   - title: "Coniunctiones: Find the Four Groups"
     url: "https://magisters-practice-app.onrender.com/static/games/coniunctiones.html"
     about: "Sixteen Latin words, four hidden groups. A new puzzle every school day."
+  - title: "Prōvinciae: Find the Roman Province"
+    url: "https://magisters-practice-app.onrender.com/static/games/provinciae.html"
+    about: "Use clues about goods, places and people to find each province on a map of the empire in AD 117."

@@ -65,6 +65,16 @@ class TestGames(unittest.TestCase):
         urls = [g["url"] for g in self.server.load_games()]
         self.assertIn("https://magisters-practice-app.onrender.com/static/games/serpens.html", urls)
 
+    def test_provinciae_is_served_by_the_app_and_listed(self):
+        resp = self.server.app.test_client().get("/static/games/provinciae.html")
+        self.assertEqual(resp.status_code, 200)
+        page = resp.data.decode()
+        self.assertIn("<title>", page)
+        self.assertIn("Mauret", page)
+        resp.close()
+        urls = [g["url"] for g in self.server.load_games()]
+        self.assertIn("https://magisters-practice-app.onrender.com/static/games/provinciae.html", urls)
+
     def test_coniunctiones_is_served_and_listed(self):
         client = self.server.app.test_client()
         for path in ("/static/games/coniunctiones.html", "/static/games/coniunctiones-puzzles.json"):
