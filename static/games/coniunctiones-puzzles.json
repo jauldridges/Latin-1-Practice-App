@@ -229,6 +229,52 @@
      ]
     }
    ]
+  },
+  {
+   "date": "2026-12-21",
+   "approved": false,
+   "groups": [
+    {
+     "la": "Rēs mīlitāris",
+     "en": "War",
+     "words": [
+      "mīles",
+      "bellum",
+      "pugnō",
+      "dux"
+     ]
+    },
+    {
+     "la": "Orīginēs verbōrum Anglicōrum",
+     "en": "Gave English words: urban, lunar, aquarium, script",
+     "words": [
+      "urbs",
+      "lūna",
+      "aqua",
+      "scrībō"
+     ]
+    },
+    {
+     "la": "Genitīvī plūrālēs",
+     "en": "Genitive plurals (“of the …”)",
+     "words": [
+      "fēminārum",
+      "amīcōrum",
+      "rēgum",
+      "corporum"
+     ]
+    },
+    {
+     "la": "Modus imperātīvus",
+     "en": "Commands",
+     "words": [
+      "dīc",
+      "fer",
+      "audī",
+      "mitte"
+     ]
+    }
+   ]
   }
  ]
 }
