@@ -275,6 +275,52 @@
      ]
     }
    ]
+  },
+  {
+   "date": "2026-12-22",
+   "approved": false,
+   "groups": [
+    {
+     "la": "Adverbia temporis",
+     "en": "Words that say when",
+     "words": [
+      "nunc",
+      "saepe",
+      "semper",
+      "mox"
+     ]
+    },
+    {
+     "la": "Loca",
+     "en": "Places",
+     "words": [
+      "īnsula",
+      "prōvincia",
+      "oppidum",
+      "urbs"
+     ]
+    },
+    {
+     "la": "Neutra plūrālia",
+     "en": "Neuter plurals",
+     "words": [
+      "bella",
+      "dōna",
+      "verba",
+      "nōmina"
+     ]
+    },
+    {
+     "la": "Ablātīvī singulārēs",
+     "en": "Can be ablative singular",
+     "words": [
+      "fēminā",
+      "servō",
+      "mīlite",
+      "corpore"
+     ]
+    }
+   ]
   }
  ]
 }
