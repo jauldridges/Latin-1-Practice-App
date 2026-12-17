@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ab Urbe Condita</title>
+<meta name="claude:search" content="A Latin typing game: students type real passages from Livy's history of early Rome while pictures of Roman coins, mosaics, reliefs and etchings show each scene. Each picture is hidden under tiles that flip away as the student types, and words from the class vocabulary list light up and collect in a running list with their meaning. Four stories with stars, words per minute and accuracy, like a typing tutor for Latin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:wght@500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4efe4,#1d1916);--card:light-dark(#fffaf0,#29231f);--ink:light-dark(#2a1f19,#efe6d8);--mute:light-dark(#6f6256,#b3a596);
+--red:light-dark(#8b1d1d,#d9605a);--gold:light-dark(#c9961a,#e2b54a);--line:light-dark(#e3d8c4,#3d342d);
+--todo:light-dark(#a99a88,#7d7064);--err:light-dark(#fbd3cf,#6a2622)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif}
+[hidden]{display:none!important}
+header{background:var(--red);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;border-bottom:4px solid var(--gold)}
+header h1{font:700 26px/1 Cinzel,serif;margin:0;letter-spacing:.06em}
+header p{margin:2px 0 0;font-size:14px;opacity:.9}
+header .sp{flex:1}
+.btn{font:600 16px Inter,sans-serif;border:0;border-radius:10px;padding:11px 18px;background:var(--red);color:#fff;cursor:pointer}
+.btn.alt{background:light-dark(#e7dcc8,#3a312a);color:var(--ink)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header .btn{background:#fff2;color:#fff}
+main{max-width:1100px;margin:0 auto;padding:18px}
+/* menu */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.ep{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;display:flex;flex-direction:column;gap:6px}
+.ep:hover,.ep:focus-visible{border-color:var(--gold);outline:none}
+.ep .n{font:700 13px Inter;color:var(--red);text-transform:uppercase;letter-spacing:.08em}
+.ep h2{font:700 21px/1.15 Cinzel,serif;margin:0}
+.ep .en{color:var(--mute)}
+.ep .stars{font-size:20px;color:var(--gold);letter-spacing:2px;min-height:1.4em}
+.lead{font-size:17px;max-width:760px}
+/* intro */
+.intro{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:26px;max-width:760px;margin:10px auto;text-align:center}
+.intro h2{font:700 32px/1.1 Cinzel,serif;margin:4px 0}
+.intro .en{color:var(--mute);margin:0 0 14px}
+.intro .story{font-size:21px;line-height:1.5;margin:14px 0 20px}
+.intro .how{font-size:14px;color:var(--mute);margin-top:14px}
+/* play */
+.play{display:grid;grid-template-columns:minmax(0,1fr) 280px;grid-template-areas:"pic pic" "type words";gap:14px;align-items:start}
+.play>.pic{grid-area:pic}.typecol{grid-area:type;display:flex;flex-direction:column;gap:14px;min-width:0}
+.words{grid-area:words;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;max-height:400px;overflow-y:auto}
+@media(max-width:800px){.play{grid-template-columns:minmax(0,1fr);grid-template-areas:"pic" "type" "words"}.words{max-height:none}}
+.words h3{font:700 17px Inter,sans-serif;margin:0 0 2px}
+.words .sub{font-size:13px;color:var(--mute);margin:0 0 10px}
+.wl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.wl li{background:light-dark(#fbf1d3,#3a2f1c);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.35}
+.wl li b{font:600 18px "EB Garamond",Georgia,serif}
+.wl li .f{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.fm{display:block;font-size:13px;color:var(--ink);padding-left:10px}.fm i{font:italic 600 15px "EB Garamond",Georgia,serif}
+.typebox .pause{position:absolute;inset:0;border-radius:12px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center;z-index:4}
+.pause p{margin:0;font-size:18px;font-weight:600}
+.pause .tm{width:min(320px,80%);height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.pause .tm i{display:block;height:100%;width:0;background:var(--gold);transition:width 5s linear}
+.pause small{color:var(--mute);font-size:13px}
+.wl li.new{animation:pop .9s}
+@keyframes pop{0%{background:var(--gold)}}
+.wl li.empty{background:none;padding:0;color:var(--mute)}
+.tiles{position:absolute;inset:0;animation:kb 18s ease-in-out infinite alternate;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(5,1fr);z-index:1;pointer-events:none}
+.tiles i{background:#3b2e24;border:1px solid #ffffff1a;transition:opacity .5s,transform .5s}
+.tiles i.off{opacity:0;transform:scale(.8)}
+@media (prefers-reduced-motion:reduce){.tiles{animation:none}.tiles i{transition:none}}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0 18px}
+.gal figure{margin:0;background:#000;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.gal img{width:100%;height:280px;object-fit:contain;display:block;background:#000}
+.gal .ph{height:200px;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 40%,#5a4636,#231a14);color:#f3e6cf;text-align:center;font:600 18px/1.4 "EB Garamond",Georgia,serif}
+.gal figcaption{color:#fff;font-size:13.5px;padding:8px 12px 10px}
+.gal figcaption small{display:block;opacity:.75;font-size:11.5px;margin-top:2px}
+.known span .f{display:block;font-size:12.5px;color:var(--mute)}.known .fm{padding-left:0;font-size:12.5px}
+.pic{position:relative;background:#000;border-radius:14px;overflow:hidden;height:min(46vh,420px)}
+.pic .layer{position:absolute;inset:0;opacity:0;transition:opacity .9s}
+.pic .layer.on{opacity:1}
+.pic img{width:100%;height:100%;object-fit:contain;animation:kb 18s ease-in-out infinite alternate;transform-origin:50% 50%}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.pic img{animation:none}}
+.pic .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:30px;background:radial-gradient(circle at 50% 40%,#5a4636,#231a14);color:#f3e6cf;text-align:center;font:600 22px/1.4 "EB Garamond",Georgia,serif}
+.pic figcaption{z-index:2;position:absolute;left:0;right:0;bottom:0;padding:10px 14px 8px;background:linear-gradient(transparent,#000c 40%);color:#fff;font-size:14px}
+.pic figcaption small{display:block;opacity:.75;font-size:11.5px;margin-top:2px}
+.tag{z-index:2;position:absolute;top:10px;left:10px;background:#000a;color:#fff;font:700 11px Inter;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:6px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:6px}
+.typebox{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:22px 22px 34px;min-height:150px;cursor:text;position:relative}
+.typebox.focus{border-color:var(--gold)}
+.line{font:500 clamp(24px,3.4vw,34px)/1.9 "EB Garamond",Georgia,serif;word-wrap:break-word}
+.w{display:inline;position:relative;border-radius:6px;transition:background .3s,box-shadow .3s}
+.c{color:var(--todo)}
+.c.ok{color:var(--ink)}
+.c.cur{border-bottom:3px solid var(--red);color:var(--ink)}
+.c.bad{background:var(--err);border-radius:3px}
+.w.lit{background:light-dark(#f6df9a,#6b5216);box-shadow:0 0 0 3px light-dark(#f6df9a,#6b5216),0 0 18px var(--gold)}
+.gl{position:absolute;left:50%;top:100%;transform:translateX(-50%);white-space:nowrap;font:600 13px/1.2 Inter,sans-serif;background:var(--ink);color:var(--bg);padding:4px 8px;border-radius:6px;pointer-events:none;animation:gl 2.2s forwards;z-index:3}
+@keyframes gl{0%{opacity:0;transform:translate(-50%,-4px)}12%{opacity:1;transform:translate(-50%,2px)}75%{opacity:1}100%{opacity:0}}
+.shake{animation:sh .25s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.hint{font-size:13px;color:var(--mute);margin-top:8px;text-align:center}
+.found{font-size:14px;color:var(--mute)}
+.found b{color:var(--ink)}
+/* end */
+.end{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:24px;max-width:960px;margin:10px auto}
+.end h2{font:700 28px Cinzel,serif;margin:0 0 4px;text-align:center}
+.end .stars{text-align:center;font-size:40px;color:var(--gold);letter-spacing:6px}
+.nums{display:flex;justify-content:center;gap:28px;margin:10px 0 16px;flex-wrap:wrap}
+.nums div{text-align:center}.nums b{display:block;font:700 30px Inter}.nums span{font-size:13px;color:var(--mute)}
+.known{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.known span{background:light-dark(#f6df9a,#6b5216);border-radius:8px;padding:5px 10px;font-size:14px}
+.known span b{font:600 16px "EB Garamond",Georgia,serif}
+.row{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+footer{max-width:1100px;margin:6px auto 24px;padding:0 18px;font-size:12px;color:var(--mute)}
+.spot{position:fixed;inset:0;z-index:50;background:#0b0806f2;overflow-y:auto;overflow-x:hidden;display:flex;animation:fi .4s}
+@keyframes fi{from{opacity:0}}
+.sp-in{width:min(1000px,100%);margin:auto;padding:24px 16px 36px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.sp-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.sp-img{position:relative;border-radius:14px;overflow:hidden;line-height:0;background:#000;box-shadow:0 0 0 4px #e2b54a,0 0 50px 8px #e2b54a88;animation:zi .9s cubic-bezier(.2,.8,.2,1),glow 2.2s ease-in-out .9s infinite alternate}
+.sp-img img{display:block;max-width:min(940px,92vw);max-height:48vh}
+.sp-img .ph{width:min(600px,90vw);height:300px;display:flex;align-items:center;justify-content:center;padding:24px;line-height:1.4;background:radial-gradient(circle at 50% 40%,#5a4636,#231a14);color:#f3e6cf;text-align:center;font:600 22px "EB Garamond",Georgia,serif}
+.sp-img::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#fffa 50%,transparent 65%);transform:translateX(-130%);animation:shine 1.3s ease-in-out .8s 2}
+@keyframes zi{from{transform:scale(.45);opacity:0}}
+@keyframes glow{to{box-shadow:0 0 0 4px #e2b54a,0 0 90px 26px #e2b54acc}}
+@keyframes shine{to{transform:translateX(130%)}}
+.sp-fig figcaption{color:#f3e6cf;text-align:center;font-size:15px;max-width:760px}
+.sp-fig figcaption small{display:block;opacity:.7;font-size:12px;margin-top:2px}
+.sp-card{background:var(--card);color:var(--ink);border:3px solid #e2b54a;border-radius:16px;padding:20px 24px;width:min(720px,100%);text-align:center;animation:up .5s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.sp-step{font:700 14px Inter,sans-serif;color:#e2b54a;margin:0 0 8px}
+.sp-card .sp-step{color:var(--red)}
+.sp-text{font:500 23px/1.45 "EB Garamond",Georgia,serif;margin:0 0 16px}
+.sp-roll{width:100%;text-align:center}
+.lanes{position:relative;height:200px;overflow:hidden;width:100vw;margin-left:calc(50% - 50vw)}
+.chip{position:absolute;left:0;white-space:nowrap;text-align:left;background:#f6df9a;color:#2a1f19;border-radius:14px;padding:10px 18px;font-size:16px;box-shadow:0 0 26px #e2b54aaa;transform:translateX(100vw);animation:roll 4.6s linear forwards}
+.chip b{font:600 28px "EB Garamond",Georgia,serif}
+.chip .fm{color:#2a1f19;font-size:15px;padding-left:0}
+@keyframes roll{from{transform:translateX(100vw)}to{transform:translateX(-110%)}}
+.sp-list{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:4px 0 18px}
+.rw{background:#f6df9a;color:#2a1f19;border-radius:12px;padding:8px 14px;text-align:left;font-size:15px;box-shadow:0 0 18px #e2b54a77;animation:rise .8s cubic-bezier(.2,.8,.2,1) backwards}
+.rw b{font:600 22px "EB Garamond",Georgia,serif}
+.rw .fm{color:#2a1f19;padding-left:0;font-size:14px}
+@keyframes rise{from{opacity:0;transform:translateY(90px) scale(.9)}}
+.sp-list span{background:#f6df9a;color:#2a1f19;border-radius:10px;padding:6px 12px;font-size:15px;animation:up .4s backwards}
+.sp-list b{font:600 18px "EB Garamond",Georgia,serif}
+@media (prefers-reduced-motion:reduce){.spot,.sp-img,.sp-img::after,.sp-card,.sp-list span,.rw{animation:none}.sp-img::after{display:none}}
+#kb{position:absolute;opacity:0;width:1px;height:1px;left:-10px;top:0}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>AB URBE CONDITĀ</h1><p>Type the story of Rome in Livy's own words</p></div>
+  <span class="sp"></span>
+  <button class="btn" id="home" hidden>All stories</button>
+</header>
+<main>
+  <section id="menu">
+    <p class="lead">Livy wrote the history of Rome about 2,000 years ago. Pick a story and type his real Latin. Words you have learned light up as you type them.</p>
+    <div class="grid" id="eps"></div>
+  </section>
+
+  <section id="intro" hidden>
+    <div class="intro">
+      <div class="n" id="inNum" style="font:700 13px Inter;color:var(--red);letter-spacing:.08em;text-transform:uppercase"></div>
+      <h2 id="inTitle"></h2>
+      <p class="en" id="inEn"></p>
+      <p class="story" id="inStory"></p>
+      <button class="btn" id="go">Start typing</button>
+      <p class="how">Type the letters and spaces. You don't need capital letters or punctuation. Press Enter to start.</p>
+    </div>
+  </section>
+
+  <section id="play" hidden>
+    <div class="play">
+      <figure class="pic" id="pic" style="margin:0"></figure>
+      <div class="typecol">
+      <div>
+        <div class="meta"><span id="where"></span><span id="found" class="found"></span></div>
+        <div class="bar"><i id="prog"></i></div>
+      </div>
+      <div class="typebox" id="box" tabindex="0" aria-label="Typing area">
+        <div class="line" id="line"></div>
+        <textarea id="kb" autocapitalize="off" autocomplete="off" spellcheck="false" aria-hidden="true"></textarea>
+      </div>
+      <div class="hint" id="hint">Click here and start typing.</div>
+      </div>
+      <aside class="words" aria-live="polite">
+        <h3>Words you know</h3>
+        <p class="sub">Words from class light up as you type them. Type to uncover the picture!</p>
+        <ul class="wl" id="wl"></ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="end" hidden>
+    <div class="end">
+      <h2 id="enTitle"></h2>
+      <div class="stars" id="enStars"></div>
+      <div class="gal" id="enGal"></div>
+      <div class="nums">
+        <div><b id="enWpm"></b><span>words per minute</span></div>
+        <div><b id="enAcc"></b><span>accuracy</span></div>
+        <div><b id="enKnown"></b><span>words you knew</span></div>
+      </div>
+      <p style="text-align:center;margin:0 0 8px;color:var(--mute)">Words you know from this story:</p>
+      <div class="known" id="enList"></div>
+      <div class="row"><button class="btn alt" id="again">Play again</button><button class="btn" id="next">Next story</button></div>
+    </div>
+  </section>
+</main>
+<div class="spot" id="spot" hidden role="dialog" aria-modal="true" aria-label="Look at the picture">
+  <div class="sp-in">
+    <figure class="sp-fig"><div class="sp-img" id="spImg"></div><figcaption id="spCap"></figcaption></figure>
+    <div class="sp-card" id="spCard" hidden>
+      <p class="sp-step" id="spStep"></p>
+      <p class="sp-text" id="spText"></p>
+      <button class="btn" id="spNext">Next</button>
+    </div>
+    <div class="sp-roll" id="spRoll" hidden>
+      <p class="sp-step" id="spHead"></p>
+      <div class="lanes" id="lanes"></div>
+      <div class="sp-list" id="spList"></div>
+      <button class="btn" id="goOn" hidden>Keep typing</button>
+    </div>
+  </div>
+</div>
+<footer id="credits">Latin text: Livy, Ab Urbe Condita, Book 1 (Perseus Digital Library). Pictures: see the caption under each picture.</footer>
+
+<script>
+const EPS=[{"id": "lupa", "title": "Lupa", "titleEn": "The She-Wolf", "ref": "Livy 1.4", "intro": "A cruel king wants no one to take his throne. He orders two baby boys, the twins Romulus and Remus, thrown into the river Tiber.", "screens": [["sacerdos vincta in custodiam datur;", "coin"], ["pueros in profluentem aquam mitti iubet.", "coin"], ["ita, velut defuncti regis imperio,", "coin"], ["in proxima eluvie, ubi nunc ficus Ruminalis est,", "coin"], ["pueros exponunt.", "coin"], ["vastae tum in his locis solitudines erant.", "coin"], ["tenet fama, cum fluitantem alveum, quo expositi erant pueri,", "mosaic"], ["tenuis in sicco aqua destituisset,", "mosaic"], ["lupam sitientem ex montibus, qui circa sunt,", "mosaic"], ["ad puerilem vagitum cursum flexisse;", "mosaic"], ["eam summissas infantibus adeo mitem praebuisse mammas,", "mosaic"], ["ut lingua lambentem pueros magister regii pecoris invenerit —", "coin"], ["Faustulo fuisse nomen ferunt.", "coin"]]}, {"id": "condita", "title": "Roma Condita", "titleEn": "Rome Is Founded", "ref": "Livy 1.6–7", "intro": "Romulus and Remus grow up and decide to build a new city. But the twins cannot agree on who should be its king.", "screens": [["quoniam gemini essent", "plow"], ["nec aetatis verecundia discrimen facere posset,", "plow"], ["ut dii, quorum tutelae ea loca essent, auguriis legerent,", "plow"], ["qui nomen novae urbi daret, qui conditam imperio regeret,", "plow"], ["Palatium Romulus, Remus Aventinum ad inaugurandum templa capiunt.", "plow"], ["priori Remo augurium venisse fertur, sex vultures;", "plow"], ["iamque nuntiato augurio cum duplex numerus Romulo se ostendisset,", "plow"], ["utrumque regem sua multitudo consalutaverat.", "plow"], ["inde cum altercatione congressi certamine irarum ad caedem vertuntur;", "frieze"], ["ibi in turba ictus Remus cecidit.", "frieze"], ["vulgatior fama est ludibrio fratris Remum novos transiluisse muros;", "frieze"], ["inde ab irato Romulo, cum verbis quoque increpitans adiecisset,", "frieze"], ["“sic deinde, quicumque alius transiliet moenia mea,” interfectum.", "frieze"], ["ita solus potitus imperio Romulus;", "frieze"], ["condita urbs conditoris nomine appellata.", "frieze"]]}, {"id": "horatii", "title": "Horatii et Curiatii", "titleEn": "Three Brothers Against Three Brothers", "ref": "Livy 1.24–25", "intro": "Rome and the city of Alba Longa are at war. Instead of a big battle, each side picks three brothers to fight. The winners' city will rule the other.", "screens": [["forte in duobus tum exercitibus erant trigemini fratres", "oath"], ["nec aetate nec viribus dispares.", "oath"], ["Horatios Curiatiosque fuisse satis constat,", "oath"], ["nec ferme res antiqua alia est nobilior.", "oath"], ["cum trigeminis agunt reges, ut pro sua quisque patria dimicent ferro:", "oath"], ["ibi imperium fore, unde victoria fuerit.", "oath"], ["datur signum infestisque armis velut acies terni iuvenes", "fight"], ["magnorum exercituum animos gerentes concurrunt.", "fight"], ["duo Romani, super alium alius,", "fight"], ["vulneratis tribus Albanis expirantes corruerunt.", "fight"], ["forte is integer fuit,", "fight"], ["ut universis solus nequaquam par, sic adversus singulos ferox.", "fight"], ["ergo, ut segregaret pugnam eorum, capessit fugam.", "fight"], ["Romanus exsultans “duos” inquit “fratrum Manibus dedi;", "fight"], ["tertium causae belli huiusce, ut Romanus Albano imperet, dabo.”", "fight"]]}, {"id": "reges", "title": "Finis Regum", "titleEn": "The End of the Kings", "ref": "Livy 1.59–60", "intro": "Rome's seventh king, Tarquin the Proud, rules cruelly. A Roman named Brutus stands up in the Forum and turns the people against him.", "screens": [["incensam multitudinem perpulit,", "brutus"], ["ut imperium regi abrogaret", "brutus"], ["exulesque esse iuberet L. Tarquinium cum coniuge ac liberis.", "brutus"], ["Tarquinio clausae portae exiliumque indictum;", "brutus"], ["liberatorem urbis laeta castra accepere.", "brutus"], ["L. Tarquinius Superbus regnavit annos quinque et viginti.", "brutus"], ["regnatum Romae ab condita urbe ad liberatam annos ducentos quadraginta quattuor.", "brutus"], ["duo consules inde comitiis centuriatis a praefecto urbis ex commentariis Servi Tulli creati sunt,", "brutus"], ["L. Iunius Brutus et L. Tarquinius Conlatinus.", "brutus"]]}];
+const IMGS={
+"coin":{"file":"img/coin.jpg","kind":"ancient","cap":"Roman silver coin, 137 BC. The she-wolf feeds the twins under the fig tree. The shepherd Faustulus stands on the left.","credit":"Photo: Classical Numismatic Group (CNG), CC BY-SA 2.5, via Wikimedia Commons"},
+"mosaic":{"file":"img/mosaic.jpg","kind":"ancient","cap":"Floor mosaic from Roman Britain, about AD 300. The she-wolf with Romulus and Remus.","credit":"Leeds City Museum. Photo: Carole Raddato (Following Hadrian), CC BY-SA 2.0, via Wikimedia Commons"},
+"plow":{"file":"img/plow.jpg","kind":"later","cap":"Romulus plows a line around the Palatine Hill to mark where Rome's walls will go. Etching by Bartolomeo Pinelli, 1818.","credit":"Bartolomeo Pinelli. Rijksmuseum, Amsterdam, public domain (CC0), via Wikimedia Commons"},
+"frieze":{"file":"img/frieze.jpg","kind":"ancient","cap":"Marble frieze from a building in the Roman Forum, 1st century BC. Workers build Rome's first walls.","credit":"Museo Nazionale Romano, Rome. Photo: Marie-Lan Nguyen, CC BY 2.5, via Wikimedia Commons"},
+"oath":{"file":"img/oath.jpg","kind":"later","cap":"The three Horatii brothers swear to win or die for Rome. Etching by Bartolomeo Pinelli, 1817.","credit":"Bartolomeo Pinelli. Rijksmuseum, Amsterdam, public domain (CC0), via Wikimedia Commons"},
+"fight":{"file":"img/fight.jpg","kind":"later","cap":"The fight of the Horatii and the Curiatii. Etching by Bartolomeo Pinelli, 1817.","credit":"Bartolomeo Pinelli. Rijksmuseum, Amsterdam, public domain (CC0), via Wikimedia Commons"},
+"brutus":{"file":"img/brutus.jpg","kind":"ancient","cap":"Roman silver coin, 54 BC. Front: Libertas, the goddess of freedom. Back: Brutus, Rome's first consul, walks with his guards.","credit":"Photo: Classical Numismatic Group (CNG), CC BY-SA 3.0, via Wikimedia Commons"}
+}
+;
+const LEX={"in": {"h": "in", "en": "in, into"}, "datur": {"h": "dō, dare", "en": "I give"}, "pueros": {"h": "puer, puerī, m.", "en": "boy"}, "aquam": {"h": "aqua, aquae, f.", "en": "water"}, "mitti": {"h": "mittō, mittere", "en": "I send"}, "regis": {"h": "rēx, rēgis, m.", "en": "king"}, "imperio": {"h": "imperium, imperiī, n.", "en": "power"}, "ubi": {"h": "ubi", "en": "where"}, "nunc": {"h": "nunc", "en": "now"}, "est": {"h": "sum, esse", "en": "I am"}, "erant": {"h": "sum, esse", "en": "I am"}, "tenet": {"h": "teneō, tenēre", "en": "I hold"}, "fama": {"h": "fāma, fāmae, f.", "en": "fame"}, "pueri": {"h": "puer, puerī, m.", "en": "boy"}, "aqua": {"h": "aqua, aquae, f.", "en": "water"}, "ex": {"h": "ē, ex (+ abl.)", "en": "out of"}, "sunt": {"h": "sum, esse", "en": "I am"}, "ad": {"h": "ad (+ acc.)", "en": "to"}, "invenerit": {"h": "inveniō, invenīre", "en": "I find"}, "fuisse": {"h": "sum, esse", "en": "I am"}, "nomen": {"h": "nōmen, nōminis, n.", "en": "name"}, "ferunt": {"h": "ferō, ferre", "en": "I carry"}, "essent": {"h": "sum, esse", "en": "I am"}, "aetatis": {"h": "aetās, aetātis, f.", "en": "age"}, "facere": {"h": "faciō, facere", "en": "I make"}, "posset": {"h": "possum, posse", "en": "I am able"}, "dii": {"h": "deus, deī, m.", "en": "god"}, "novae": {"h": "novus, nova, novum", "en": "new"}, "urbi": {"h": "urbs, urbis, f.", "en": "city"}, "daret": {"h": "dō, dare", "en": "I give"}, "regeret": {"h": "regō, regere", "en": "I rule"}, "venisse": {"h": "veniō, venīre", "en": "I come"}, "fertur": {"h": "ferō, ferre", "en": "I carry"}, "regem": {"h": "rēx, rēgis, m.", "en": "king"}, "cum": {"h": "cum (+ abl.)", "en": "with"}, "novos": {"h": "novus, nova, novum", "en": "new"}, "ab": {"h": "ā, ab (+ abl.)", "en": "from"}, "verbis": {"h": "verbum, verbī, n.", "en": "word"}, "sic": {"h": "sīc", "en": "thus"}, "mea": {"h": "meus, mea, meum", "en": "my"}, "urbs": {"h": "urbs, urbis, f.", "en": "city"}, "nomine": {"h": "nōmen, nōminis, n.", "en": "name"}, "aetate": {"h": "aetās, aetātis, f.", "en": "age"}, "nobilior": {"h": "nōbilis, nōbile", "en": "noble"}, "agunt": {"h": "agō, agere", "en": "I do"}, "reges": {"h": "rēx, rēgis, m.", "en": "king"}, "pro": {"h": "prō (+ abl.)", "en": "for"}, "patria": {"h": "patria, patriae, f.", "en": "homeland"}, "imperium": {"h": "imperium, imperiī, n.", "en": "power"}, "fore": {"h": "sum, esse", "en": "I am"}, "fuerit": {"h": "sum, esse", "en": "I am"}, "iuvenes": {"h": "iuvenis, iuvenis, m.", "en": "young man"}, "magnorum": {"h": "magnus, magna, magnum", "en": "big"}, "super": {"h": "super (+ acc.)", "en": "over"}, "fuit": {"h": "sum, esse", "en": "I am"}, "dedi": {"h": "dō, dare", "en": "I give"}, "belli": {"h": "bellum, bellī, n.", "en": "war"}, "imperet": {"h": "imperō, imperāre", "en": "I order"}, "dabo": {"h": "dō, dare", "en": "I give"}, "regi": {"h": "rēx, rēgis, m.", "en": "king"}, "esse": {"h": "sum, esse", "en": "I am"}, "liberis": {"h": "līberī, līberōrum, m. pl.", "en": "children"}, "portae": {"h": "porta, portae, f.", "en": "gate"}, "urbis": {"h": "urbs, urbis, f.", "en": "city"}, "et": {"h": "et", "en": "and"}, "urbe": {"h": "urbs, urbis, f.", "en": "city"}, "a": {"h": "ā, ab (+ abl.)", "en": "from"}};
+const FORMS={"lupa|0|in": "preposition with accusative", "lupa|0|datur": "3rd person, singular, present, passive", "lupa|1|pueros": "accusative, plural", "lupa|1|in": "preposition with accusative", "lupa|1|aquam": "accusative, singular", "lupa|1|mitti": "present infinitive, passive", "lupa|2|regis": "genitive, singular", "lupa|2|imperio": "ablative, singular", "lupa|3|in": "preposition with ablative", "lupa|3|ubi": "adverb", "lupa|3|nunc": "adverb", "lupa|3|est": "3rd person, singular, present", "lupa|4|pueros": "accusative, plural", "lupa|5|in": "preposition with ablative", "lupa|5|erant": "3rd person, plural, imperfect", "lupa|6|tenet": "3rd person, singular, present", "lupa|6|fama": "nominative, singular", "lupa|6|erant": "3rd person, plural, imperfect; with expositi: pluperfect, passive", "lupa|6|pueri": "nominative, plural", "lupa|7|in": "preposition with ablative", "lupa|7|aqua": "nominative, singular", "lupa|8|ex": "preposition with ablative", "lupa|8|sunt": "3rd person, plural, present", "lupa|9|ad": "preposition with accusative", "lupa|11|pueros": "accusative, plural", "lupa|11|invenerit": "3rd person, singular, perfect, subjunctive", "lupa|12|fuisse": "perfect infinitive", "lupa|12|nomen": "accusative, singular", "lupa|12|ferunt": "3rd person, plural, present", "condita|0|essent": "3rd person, plural, imperfect, subjunctive", "condita|1|aetatis": "genitive, singular", "condita|1|facere": "present infinitive", "condita|1|posset": "3rd person, singular, imperfect, subjunctive", "condita|2|dii": "nominative, plural", "condita|2|essent": "3rd person, plural, imperfect, subjunctive", "condita|3|nomen": "accusative, singular", "condita|3|novae": "dative, singular, feminine", "condita|3|urbi": "dative, singular", "condita|3|daret": "3rd person, singular, imperfect, subjunctive", "condita|3|imperio": "ablative, singular", "condita|3|regeret": "3rd person, singular, imperfect, subjunctive", "condita|4|ad": "preposition with accusative", "condita|5|venisse": "perfect infinitive", "condita|5|fertur": "3rd person, singular, present, passive", "condita|7|regem": "accusative, singular", "condita|8|cum": "preposition with ablative", "condita|8|ad": "preposition with accusative", "condita|9|in": "preposition with ablative", "condita|10|fama": "nominative, singular", "condita|10|est": "3rd person, singular, present", "condita|10|novos": "accusative, plural, masculine", "condita|11|ab": "preposition with ablative", "condita|11|verbis": "ablative, plural", "condita|12|sic": "adverb", "condita|12|mea": "accusative, plural, neuter", "condita|13|imperio": "ablative, singular", "condita|14|urbs": "nominative, singular", "condita|14|nomine": "ablative, singular", "horatii|0|in": "preposition with ablative", "horatii|0|erant": "3rd person, plural, imperfect", "horatii|1|aetate": "ablative, singular", "horatii|2|fuisse": "perfect infinitive", "horatii|3|est": "3rd person, singular, present", "horatii|3|nobilior": "nominative, singular, comparative", "horatii|4|cum": "preposition with ablative", "horatii|4|agunt": "3rd person, plural, present", "horatii|4|reges": "nominative, plural", "horatii|4|pro": "preposition with ablative", "horatii|4|patria": "ablative, singular", "horatii|5|imperium": "accusative, singular", "horatii|5|fore": "future infinitive", "horatii|5|fuerit": "3rd person, singular, perfect, subjunctive", "horatii|6|datur": "3rd person, singular, present, passive", "horatii|6|iuvenes": "nominative, plural", "horatii|7|magnorum": "genitive, plural, masculine", "horatii|8|super": "preposition with accusative", "horatii|10|fuit": "3rd person, singular, perfect", "horatii|11|sic": "adverb", "horatii|13|dedi": "1st person, singular, perfect", "horatii|14|belli": "genitive, singular", "horatii|14|imperet": "3rd person, singular, present, subjunctive", "horatii|14|dabo": "1st person, singular, future", "reges|1|imperium": "accusative, singular", "reges|1|regi": "dative, singular", "reges|2|esse": "present infinitive", "reges|2|cum": "preposition with ablative", "reges|2|liberis": "ablative, plural", "reges|3|portae": "nominative, plural", "reges|4|urbis": "genitive, singular", "reges|5|et": "conjunction", "reges|6|ab": "preposition with ablative", "reges|6|urbe": "ablative, singular", "reges|6|ad": "preposition with accusative", "reges|7|a": "preposition with ablative", "reges|7|urbis": "genitive, singular", "reges|7|ex": "preposition with ablative", "reges|7|sunt": "3rd person, plural, present; with creati: perfect, passive", "reges|8|et": "conjunction"};
+const DESC={"coin": ["This silver coin was made in Rome in 137 BC. That is more than 2,100 years ago. Romans called this coin a denarius.", "Look at the right side. Find the she-wolf feeding the twins. Find the fig tree above them. Find the shepherd Faustulus on the left.", "The man who made this coin was named Fostlus. He said the shepherd Faustulus was his ancestor!"], "mosaic": ["This picture is made from thousands of tiny stones. It is called a mosaic. It was part of a floor in a Roman town in Britain, about AD 300.", "Find the twins, Romulus and Remus, under the wolf. Find the tree, like the fig tree in Livy's story.", "Britain is very far from Rome. People there still knew the story of the wolf and the twins."], "plow": ["An Italian artist, Bartolomeo Pinelli, made this picture in 1818. That is about 1,800 years after Livy wrote his history.", "Romulus points the way. Two oxen pull a plow. The plow cuts a line in the ground.", "The line shows where the walls of Rome will go. Soon Remus will jump over those walls."], "frieze": ["Romans carved this in marble about 2,000 years ago. It was on a big building in the Forum, the center of the city of Rome.", "Find the workers. They are lifting heavy stones to build a wall.", "Many pieces are broken or lost. The dark parts are where the stone is missing."], "oath": ["Pinelli made this picture in 1817. Three brothers, the Horatii, promise to win or die for Rome.", "The man in the long toga is their father. One brother holds up a sword. The fire on the altar means the gods are watching.", "Look at the statue at the top left. It is the she-wolf with the twins! Pinelli wants you to remember how Rome began."], "fight": ["Pinelli made this picture too. Three Roman brothers fight three brothers from the city of Alba Longa.", "Find the soldiers who have fallen. Find the one who is still fighting.", "Look behind the fighters. Both armies are watching. The city that wins this fight will rule the other."], "brutus": ["This silver coin was made in 54 BC by a man named Marcus Brutus. He said the Brutus in Livy's story was his ancestor.", "Look at the left side. This is Libertas, the goddess of freedom. Freedom from kings mattered a lot to Romans.", "Look at the right side. Brutus walks as Rome's first consul. The men with him carry rods called fasces. Find the word BRVTVS. Romans wrote U as V!", "Ten years later, this Marcus Brutus helped kill Julius Caesar. He said he was stopping Rome from getting a new king."]};
+const NOTLIT=new Set([["lupa", 6, "cum"], ["condita", 11, "cum"], ["condita", 6, "cum"]].map(a=>a.join("|")));
+const $=id=>document.getElementById(id);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const best=store.get("auc-best")||{};
+
+function show(id){for(const s of["menu","intro","play","end"])$(s).hidden=s!==id;$("home").hidden=id==="menu";window.scrollTo(0,0)}
+function starsFor(acc){return acc>=97?3:acc>=90?2:1}
+function starStr(n){return "★".repeat(n)+"☆".repeat(3-n)}
+
+function renderMenu(){
+  $("eps").innerHTML="";
+  EPS.forEach((e,i)=>{
+    const b=document.createElement("button");b.className="ep";
+    const st=best[e.id]?starStr(best[e.id].stars):"";
+    b.innerHTML=`<span class="n">Story ${i+1} · ${e.ref}</span><h2>${e.title}</h2><span class="en">${e.titleEn}</span><span class="stars">${st}</span>`;
+    b.onclick=()=>openIntro(i);
+    $("eps").appendChild(b);
+  });
+  show("menu");
+}
+
+let E=null,ei=0,si=0,req=[],pos=0,spans=[],words=[],errs=0,keys=0,t0=0,known=new Map(),curImg=null,curLayer=null,runs=[],shown=new Set(),paused=false,canGo=false,pauseT=0,pauseMs=0,phase="",cards=[],ci=0,cardAt=0,runW=new Map();
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function openIntro(i){
+  ei=i;E=EPS[i];
+  $("inNum").textContent=`Story ${i+1} of ${EPS.length} · ${E.ref}`;
+  $("inTitle").textContent=E.title;$("inEn").textContent=E.titleEn;$("inStory").textContent=E.intro;
+  show("intro");$("go").focus();
+  preload();
+}
+function imgURL(k){const f=IMGS[k]&&IMGS[k].file;if(!f)return "";return f.startsWith("data:")||f.startsWith("img/")||f.startsWith("http")?f:"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f)+"?width=1000"}
+function preload(){for(const [,k] of E.screens){const u=imgURL(k);if(u){const im=new Image();im.src=u}}}
+
+function setPic(k){
+  if(k===curImg)return;curImg=k;
+  const d=IMGS[k]||{cap:""};
+  const L=document.createElement("div");L.className="layer";
+  const u=imgURL(k);
+  const ph=`<div class="ph">${d.cap}</div>`;
+  L.innerHTML=(u?`<img alt="${d.cap.replace(/"/g,"&quot;")}" src="${u}">`:ph)+`<span class="tag">${d.kind==="ancient"?"Made by Romans":"Later artist"}</span><figcaption${u?"":" hidden"}>${d.cap}<small>${d.credit||""}</small></figcaption>`;
+  const im=L.querySelector("img");if(im)im.onerror=()=>{im.outerHTML=ph;L.querySelector("figcaption").hidden=true};
+  if(!shown.has(k)){const T=document.createElement("div");T.className="tiles";T.innerHTML="<i></i>".repeat(40);L.appendChild(T);
+    L.tl=[...T.children].map(t=>[Math.random(),t]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
+    const fit=()=>{const i=L.querySelector("img");if(!i||!i.naturalWidth){T.style.cssText="";return}
+      const W=$("pic").clientWidth,H=$("pic").clientHeight,s=Math.min(W/i.naturalWidth,H/i.naturalHeight),w=i.naturalWidth*s,h=i.naturalHeight*s;
+      T.style.cssText=`left:${(W-w)/2}px;top:${(H-h)/2}px;width:${w}px;height:${h}px;right:auto;bottom:auto;transform-origin:${W/2-(W-w)/2}px ${H/2-(H-h)/2}px`};
+    if(im){im.addEventListener("load",fit);if(im.complete)fit()}L.fit=fit}
+  curLayer=L;
+  const pic=$("pic");pic.appendChild(L);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>L.classList.add("on")));
+  [...pic.children].slice(0,-1).forEach(o=>{o.classList.remove("on");setTimeout(()=>o.remove(),1000)});
+}
+
+function start(){
+  si=0;errs=0;keys=0;t0=0;known=new Map();curImg=null;curLayer=null;shown=new Set();$("pic").innerHTML="";
+  runs=[];E.screens.forEach(([t,k],i)=>{const n=t.replace(/[^A-Za-z]/g,"").length,r=runs[runs.length-1];if(r&&r.k===k){r.end=i;r.total+=n}else runs.push({k,start:i,end:i,total:n,done:0})});
+  $("found").textContent="";renderWords();paused=false;canGo=false;pauseMs=0;phase="";runW=new Map();$("spot").hidden=true;
+  show("play");loadScreen();focusBox();
+}
+addEventListener("resize",()=>curLayer&&curLayer.fit&&curLayer.fit());
+function reveal(){
+  const r=runs.find(r=>si>=r.start&&si<=r.end);if(!r)return;
+  if(r.done>=r.total)shown.add(r.k);
+  if(!curLayer||!curLayer.tl)return;
+  const n=r.done>=r.total?curLayer.tl.length:Math.floor(r.done/Math.max(r.total,1)*curLayer.tl.length);
+  for(let i=0;i<n;i++)curLayer.tl[i].classList.add("off");
+}
+function fl(e){return e.forms.map(f=>`<span class="fm"><i>${f.w}</i>${f.l?` (${f.l})`:""}</span>`).join("")}
+function openSpot(){
+  paused=true;canGo=false;pauseT=performance.now();phase="shine";
+  const k=curImg,d=IMGS[k]||{cap:""},u=imgURL(k);
+  $("spImg").innerHTML=u?`<img alt="${d.cap.replace(/"/g,"&quot;")}" src="${u}">`:`<div class="ph">${d.cap}</div>`;
+  const im=$("spImg").querySelector("img");if(im)im.onerror=()=>{const p=document.createElement("div");p.className="ph";p.textContent=d.cap;im.replaceWith(p)};
+  $("spCap").innerHTML=`${d.cap}<small>${d.credit||""}</small>`;
+  cards=DESC[k]||[];ci=0;
+  $("spCard").hidden=true;$("spRoll").hidden=true;$("spot").hidden=false;$("spot").scrollTop=0;
+  setTimeout(()=>{if(phase!=="shine")return;phase="cards";cards.length?showCard():roll()},RM?300:2100);
+}
+function showCard(){
+  const c=$("spCard");c.hidden=false;c.style.animation="none";void c.offsetWidth;c.style.animation="";
+  $("spStep").textContent=`Look closely · ${ci+1} of ${cards.length}`;
+  $("spText").textContent=cards[ci];
+  $("spNext").textContent=ci<cards.length-1?"Next":"See your words";
+  cardAt=performance.now();$("spNext").focus({preventScroll:true});
+}
+function nextCard(){
+  if(phase!=="cards"||performance.now()-cardAt<1200)return;
+  ci++;if(ci<cards.length)showCard();else roll();
+}
+function roll(){
+  phase="roll";$("spCard").hidden=true;$("spRoll").hidden=false;
+  const W=[...runW.values()],L=$("lanes");
+  $("spHead").textContent=W.length?`Words you know from this picture: ${W.length}`:"No new words in this part. Keep going!";
+  L.innerHTML="";L.hidden=true;$("goOn").hidden=true;
+  $("spList").innerHTML=W.map((e,i)=>`<div class="rw" style="animation-delay:${RM?0:i*.7}s"><b>${e.h}</b> · ${e.en}${fl(e)}</div>`).join("");
+  const step=RM?0:700;
+  [...$("spList").children].forEach((c,i)=>setTimeout(()=>{if(phase==="roll")c.scrollIntoView({block:"nearest",behavior:RM?"auto":"smooth"})},i*step+300));
+  setTimeout(()=>{if(phase==="roll")rollDone(W)},W.length?(W.length-1)*step+(RM?0:1200):0);
+}
+function rollDone(W){
+  phase="done";
+  $("goOn").hidden=false;canGo=true;$("goOn").focus({preventScroll:true});$("goOn").scrollIntoView({block:"nearest",behavior:RM?"auto":"smooth"});
+}
+function resume(){
+  if(!paused||!canGo)return;
+  paused=false;canGo=false;phase="";pauseMs+=performance.now()-pauseT;$("spot").hidden=true;
+  nextScreen();if(!$("play").hidden)focusBox();
+}
+function renderWords(nh){
+  $("wl").innerHTML=[...known].reverse().map(([h,e])=>`<li${h===nh?' class="new"':""}><b>${h}</b> · ${e.en}<span class="f">In the story:</span>${fl(e)}</li>`).join("")||'<li class="empty">None yet. Keep typing!</li>';
+  $("wl").parentElement.scrollTop=0;
+}
+function isLetter(ch){return /[a-z]/i.test(ch)}
+function loadScreen(){
+  const [text,img]=E.screens[si];
+  if(runs.some(r=>r.start===si))runW=new Map();
+  setPic(img);
+  $("where").textContent=`${E.title} · line ${si+1} of ${E.screens.length}`;
+  $("prog").style.width=(si/E.screens.length*100)+"%";
+  // build spans by word
+  const line=$("line");line.innerHTML="";spans=[];words=[];req=[];
+  const parts=text.split(/(\s+)/);
+  let wi=0;
+  parts.forEach(p=>{
+    if(!p)return;
+    if(/^\s+$/.test(p)){const s=document.createElement("span");s.className="c";s.textContent=" ";line.appendChild(s);spans.push({el:s,ch:" ",w:-1});return}
+    const w=document.createElement("span");w.className="w";line.appendChild(w);
+    const letters=(p.match(/[A-Za-z]+/g)||[]).join("");
+    const key=letters.toLowerCase();
+    const lex=LEX[key]&&!NOTLIT.has([E.id,si,key].join("|"))?LEX[key]:null;
+    words.push({el:w,lex,word:letters,first:-1,last:-1});
+    for(const ch of p){const s=document.createElement("span");s.className="c";s.textContent=ch;w.appendChild(s);spans.push({el:s,ch,w:words.length-1})}
+  });
+  // required characters: letters, and single spaces between words that both have letters
+  let prevLetter=false,pendingSpace=-1;
+  spans.forEach((s,i)=>{
+    if(isLetter(s.ch)){
+      if(pendingSpace>=0&&prevLetter)req.push(pendingSpace);
+      pendingSpace=-1;req.push(i);prevLetter=true;
+      const W=words[s.w];if(W.first<0)W.first=req.length-1;W.last=req.length-1;
+    }else if(s.ch===" "){if(pendingSpace<0)pendingSpace=i}
+  });
+  // punctuation shown as already typed
+  spans.forEach((s,i)=>{if(!isLetter(s.ch)&&s.ch!==" ")s.el.classList.add("ok")});
+  pos=0;paint();
+}
+function paint(){
+  spans.forEach(s=>s.el.classList.remove("cur"));
+  if(pos<req.length)spans[req[pos]].el.classList.add("cur");
+  // mark skipped spaces before current as ok
+  for(let i=0;i<(pos<req.length?req[pos]:spans.length);i++){if(spans[i].ch===" ")spans[i].el.classList.add("ok")}
+}
+function onKey(ch){
+  if(!E||$("play").hidden||paused||pos>=req.length)return;
+  if(!t0)t0=performance.now();
+  const target=spans[req[pos]];
+  keys++;
+  if(ch.toLowerCase()===target.ch.toLowerCase()){
+    target.el.classList.remove("bad");target.el.classList.add("ok");
+    if(isLetter(target.ch)){const r=runs.find(r=>si>=r.start&&si<=r.end);if(r){r.done++;reveal()}}
+    // word done?
+    if(target.w>=0){const W=words[target.w];if(W.last===pos&&W.lex)light(W)}
+    pos++;paint();
+    if(pos>=req.length){
+      const r=runs.find(r=>si>=r.start&&si<=r.end);
+      if(r&&si===r.end&&curLayer&&curLayer.tl){paused=true;setTimeout(openSpot,900)}
+      else setTimeout(nextScreen,450);
+    }
+  }else{
+    errs++;target.el.classList.add("bad");
+    $("line").classList.remove("shake");void $("line").offsetWidth;$("line").classList.add("shake");
+  }
+}
+function light(W){
+  W.el.classList.add("lit");
+  document.querySelectorAll(".gl").forEach(x=>x.remove());
+  const g=document.createElement("span");g.className="gl";g.textContent=`${W.lex.h} — ${W.lex.en}`;W.el.appendChild(g);
+  setTimeout(()=>g.remove(),2300);
+  const h=W.lex.h,w=W.word.toLowerCase(),l=FORMS[[E.id,si,w].join("|")]||"",e=known.get(h)||{en:W.lex.en,forms:[]};
+  if(!e.forms.some(f=>f.w===w&&f.l===l))e.forms.push({w,l});
+  known.delete(h);known.set(h,e);renderWords(h);
+  const q=runW.get(h)||{h,en:W.lex.en,forms:[]};if(!q.forms.some(f=>f.w===w&&f.l===l))q.forms.push({w,l});runW.set(h,q);
+  $("found").textContent=`Words you knew: ${known.size}`;
+}
+function nextScreen(){
+  si++;
+  if(si>=E.screens.length){finish();return}
+  loadScreen();
+}
+function finish(){
+  $("prog").style.width="100%";
+  const mins=(performance.now()-t0-pauseMs)/60000;
+  const typed=E.screens.reduce((n,[t])=>n+t.replace(/[^A-Za-z ]/g,"").replace(/\s+/g," ").trim().length,0);
+  const wpm=Math.round(typed/5/Math.max(mins,0.05));
+  const acc=Math.round((keys-errs)/Math.max(keys,1)*100);
+  const st=starsFor(acc);
+  const prev=best[E.id];
+  if(!prev||st>prev.stars||(st===prev.stars&&wpm>prev.wpm)){best[E.id]={stars:st,wpm,acc};store.set("auc-best",best)}
+  $("enTitle").textContent=E.title;$("enStars").textContent=starStr(st);
+  $("enWpm").textContent=wpm;$("enAcc").textContent=acc+"%";$("enKnown").textContent=known.size;
+  $("enList").innerHTML=[...known].map(([h,e])=>`<span><b>${h}</b> · ${e.en}<span class="f">In the story:</span>${fl(e)}</span>`).join("")||"<span>None this time</span>";
+  $("enGal").innerHTML=[...new Set(E.screens.map(s=>s[1]))].map(k=>{const d=IMGS[k]||{cap:""},u=imgURL(k);
+    return `<figure>${u?`<img alt="${d.cap.replace(/"/g,"&quot;")}" src="${u}">`:`<div class="ph">${d.cap}</div>`}<figcaption>${d.cap}<small>${d.credit||""}</small></figcaption></figure>`}).join("");
+  $("enGal").querySelectorAll("img").forEach(im=>im.onerror=()=>{const p=document.createElement("div");p.className="ph";p.textContent=im.alt;im.replaceWith(p)});
+  $("next").hidden=ei>=EPS.length-1;
+  show("end");($("next").hidden?$("again"):$("next")).focus();
+}
+
+// keyboard
+function focusBox(){$("kb").value="";$("kb").focus({preventScroll:true});$("box").classList.add("focus");$("hint").textContent="Type the Latin. Capital letters and punctuation are done for you."}
+$("box").addEventListener("click",focusBox);
+$("kb").addEventListener("blur",()=>{$("box").classList.remove("focus");$("hint").textContent="Click here and keep typing."});
+$("kb").addEventListener("input",e=>{const v=$("kb").value;$("kb").value="";for(const ch of v)onKey(ch)});
+$("kb").addEventListener("keydown",e=>{if(e.key==="Backspace"||e.key==="Tab")e.preventDefault()});
+document.addEventListener("keydown",e=>{
+  if(!$("intro").hidden&&e.key==="Enter"){e.preventDefault();start()}
+  else if(!$("spot").hidden){if(e.key==="Enter"&&e.target.tagName!=="BUTTON"){e.preventDefault();phase==="cards"?nextCard():resume()}else if(e.key.length===1&&e.target.tagName!=="BUTTON")e.preventDefault()}
+  else if(!$("play").hidden&&document.activeElement!==$("kb")&&e.key.length===1&&!e.ctrlKey&&!e.metaKey){e.preventDefault();focusBox();onKey(e.key)}
+});
+$("go").onclick=start;
+$("goOn").onclick=resume;
+$("spNext").onclick=nextCard;
+$("home").onclick=()=>{E=null;renderMenu()};
+$("again").onclick=()=>openIntro(ei);
+$("next").onclick=()=>openIntro(ei+1);
+renderMenu();
+</script>
+</body>
+</html>

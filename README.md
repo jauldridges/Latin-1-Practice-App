@@ -1013,6 +1013,12 @@ Latin word game, is `static/games/verbum.html`; Serpens Grammaticus, the grammar
 snake game, is `static/games/serpens.html`; Prōvinciae, the Roman provinces map game,
 is `static/games/provinciae.html` (its map and clue data are built into the file;
 the source table is the teacher's "Roman provinces and their goods" Sheet).
+**Ab Urbe Conditā** (`static/games/ab-urbe-condita/index.html`) is the Livy typing
+game: students type four stories from Livy Book 1 while tiles uncover a picture;
+words from `vocab.yaml` light up with their dictionary entry and the grammar of
+the form in that sentence. The pictures and their credits sit beside it in
+`static/games/ab-urbe-condita/img/`; the text, words and picture cards are built
+into the HTML file.
 
 **Coniunctiones** (`static/games/coniunctiones.html`) is the daily Connections-style
 puzzle. Its puzzles are `static/games/coniunctiones-puzzles.json`, one per school

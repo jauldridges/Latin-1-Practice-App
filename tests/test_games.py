@@ -65,6 +65,22 @@ class TestGames(unittest.TestCase):
         urls = [g["url"] for g in self.server.load_games()]
         self.assertIn("https://magisters-practice-app.onrender.com/static/games/serpens.html", urls)
 
+    def test_ab_urbe_condita_is_served_with_its_pictures_and_listed(self):
+        client = self.server.app.test_client()
+        resp = client.get("/static/games/ab-urbe-condita/index.html")
+        self.assertEqual(resp.status_code, 200)
+        page = resp.data.decode()
+        self.assertIn("<title>Ab Urbe Condita</title>", page)
+        resp.close()
+        import re
+        for name in sorted(set(re.findall(r'"file":"img/([a-z]+\.jpg)"', page))):
+            pic = client.get("/static/games/ab-urbe-condita/img/" + name)
+            self.assertEqual(pic.status_code, 200, name)
+            pic.close()
+        self.assertEqual(len(set(re.findall(r'"file":"img/([a-z]+\.jpg)"', page))), 7)
+        urls = [g["url"] for g in self.server.load_games()]
+        self.assertIn("https://magisters-practice-app.onrender.com/static/games/ab-urbe-condita/index.html", urls)
+
     def test_provinciae_is_served_by_the_app_and_listed(self):
         resp = self.server.app.test_client().get("/static/games/provinciae.html")
         self.assertEqual(resp.status_code, 200)
