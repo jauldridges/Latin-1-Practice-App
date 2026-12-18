@@ -321,6 +321,52 @@
      ]
     }
    ]
+  },
+  {
+   "date": "2026-12-23",
+   "approved": false,
+   "groups": [
+    {
+     "la": "Hominēs Rōmānī",
+     "en": "Roles in Roman society",
+     "words": [
+      "patricius",
+      "tribūnus",
+      "patrōnus",
+      "prīnceps"
+     ]
+    },
+    {
+     "la": "Datīvī plūrālēs",
+     "en": "Dative plurals (“to/for the …”)",
+     "words": [
+      "puellīs",
+      "dominīs",
+      "rēgibus",
+      "corporibus"
+     ]
+    },
+    {
+     "la": "Orīginēs verbōrum Anglicōrum",
+     "en": "Gave English words: audience, invent, science, sentiment",
+     "words": [
+      "audiō",
+      "inveniō",
+      "sciō",
+      "sentiō"
+     ]
+    },
+    {
+     "la": "Verba tertiae coniugātiōnis in -iō",
+     "en": "3rd conjugation -iō verbs",
+     "words": [
+      "capiō",
+      "faciō",
+      "iaciō",
+      "fugiō"
+     ]
+    }
+   ]
   }
  ]
 }
