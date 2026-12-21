@@ -367,6 +367,52 @@
      ]
     }
    ]
+  },
+  {
+   "date": "2026-12-24",
+   "approved": false,
+   "groups": [
+    {
+     "la": "Nātūra",
+     "en": "Nature",
+     "words": [
+      "terra",
+      "mare",
+      "flūmen",
+      "silva"
+     ]
+    },
+    {
+     "la": "Coniūnctiōnēs",
+     "en": "Joining words (and, but, or, because)",
+     "words": [
+      "et",
+      "sed",
+      "aut",
+      "quod"
+     ]
+    },
+    {
+     "la": "Secunda persōna singulāris",
+     "en": "“you” (one person)",
+     "words": [
+      "es",
+      "poterās",
+      "mittis",
+      "audiēbās"
+     ]
+    },
+    {
+     "la": "Genitīvī singulārēs",
+     "en": "Genitive singulars (“of the …”)",
+     "words": [
+      "rēgis",
+      "corporis",
+      "puellae",
+      "dominī"
+     ]
+    }
+   ]
   }
  ]
 }
