@@ -413,6 +413,52 @@
      ]
     }
    ]
+  },
+  {
+   "date": "2026-12-25",
+   "approved": false,
+   "groups": [
+    {
+     "la": "Quī imperant",
+     "en": "People in charge",
+     "words": [
+      "rēx",
+      "rēgīna",
+      "dux",
+      "dominus"
+     ]
+    },
+    {
+     "la": "Accūsātīvī singulārēs",
+     "en": "Accusative singulars (direct objects)",
+     "words": [
+      "puellam",
+      "servum",
+      "mīlitem",
+      "urbem"
+     ]
+    },
+    {
+     "la": "Fōrmae verbī esse",
+     "en": "Forms of “to be” (sum)",
+     "words": [
+      "sum",
+      "erat",
+      "erimus",
+      "estis"
+     ]
+    },
+    {
+     "la": "Verba tertiae coniugātiōnis",
+     "en": "3rd conjugation verbs",
+     "words": [
+      "dūcō",
+      "regō",
+      "mittō",
+      "scrībō"
+     ]
+    }
+   ]
   }
  ]
 }
