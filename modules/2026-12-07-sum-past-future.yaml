@@ -1,0 +1,306 @@
+# A self-paced lesson. See modules/README.md for the format.
+#
+# Source: Latin I — Week 16, Day 1 (Monday December 7): the slide deck
+# (Latin1_Week16_Day1_Mon_Dec7), the class packet's Day 1 pages, and the
+# story "Fābula dē Marcellō" (readings/16a-marcellus.yaml).
+#
+# The Do Now is step 1; Straight from a Roman, Turn and Talk, To Be, The Chart
+# and Twins and Traps are the grammar, with the packet's Tier 1 and Tier 2
+# checks after them; Before You Read and the story are the reading; the exit
+# ticket is the packet's three questions plus one longer translation (story
+# sentence 4) with machine translations to flag. Class pages about the app and
+# the study plan are left out. There is no new-words step: the packet has no
+# Week 16 word list. Second-chance questions ("again") and the "Write the form"
+# questions were written for the app, with words already taught or glossed.
+# The model answer to the last exit question was written from the slides'
+# background notes: the slides don't give one.
+
+slug: 2026-12-07-sum-past-future
+title: "Was and will be: the story of Marcellus"
+date: 2026-12-07
+week: 2026-12-07
+source: "Week 16 Day 1 slides and class packet"
+teacher: Magister Sullivan
+goal: "You will be able to read and write Latin sentences with the imperfect and future of *sum*."
+intro: >
+  Say “was” and “will be” in Latin, then read about Marcellus, the young man
+  who was supposed to rule Rome after Augustus.
+
+sections:
+  - kind: learn
+    title: "Do Now: past and future endings"
+    minutes: 3
+    do: "Three verbs from your packet's Do Now. One is past, two are future. Type the whole verb."
+    why: "Today's verb, *sum*, makes its past and future without the signs you use here, so check that you know them first."
+    screens:
+      - check: type
+        ask: "“The farmers will stay in the fields.” Type the whole verb: *Agricolae in agrīs manē______.*"
+        answer: ["manēbunt"]
+        explain: "Future, “they”: *manē* + **-bunt**."
+        again:
+          ask: "“The farmers will have water.” Type the whole verb: *Agricolae aquam habē______.*"
+          answer: ["habēbunt"]
+          explain: "Future, “they”: *habē* + **-bunt**."
+      - check: type
+        ask: "“Augustus was ruling Rome.” Type the whole verb: *Augustus Rōmam regē______.*"
+        answer: ["regēbat"]
+        explain: "Past, “he”: *regē* + **-bat**."
+        again:
+          ask: "“The leader was sending soldiers.” Type the whole verb: *Dux mīlitēs mittē______.*"
+          answer: ["mittēbat"]
+          explain: "Past, “he”: *mittē* + **-bat**."
+      - check: type
+        ask: "“We will praise the princeps.” Type the whole verb: *Prīncipem laudā______.*"
+        answer: ["laudābimus"]
+        explain: "Future, “we”: *laudā* + **-bimus**."
+        again:
+          ask: "“We will carry water.” Type the whole verb: *Aquam portā______.*"
+          answer: ["portābimus"]
+          explain: "Future, “we”: *portā* + **-bimus**."
+
+  - kind: learn
+    title: "To be: past and future"
+    minutes: 12
+    do: >-
+      Read each page about *sum*, then answer the questions after it. They
+      start with telling past from future and end with writing the forms
+      yourself.
+    why: "“Was” and “will be” are in almost every story, and in Latin they can differ by one letter."
+    screens:
+      - page: |
+          ## Straight from a Roman
+
+          In the *Aeneid*, the poet Vergil sends his hero Aeneas to the underworld. There Aeneas sees
+          the Romans who will be born one day. One of them is a young man named Marcellus.
+        show_button: "Show me the quote"
+        reveal:
+          - la: "heu, miserande puer, sī quā fāta aspera rumpās, / tū Marcellus **eris**."
+            en: "Alas, poor boy, if somehow you could break the harsh fates, you **will be** Marcellus."
+            source: "Vergil, *Aeneid* 6.882–883, about 19 BCE"
+          - text: "Look at the last word, **eris**: “you will be.” That verb is today's lesson."
+      - page: |
+          ## Think about it
+
+          Finish both sentences in your head:
+
+          - “Last year I ______ in 8th or 9th grade.”
+          - “Next year I ______ in 10th or 11th grade.”
+        show_button: "What do you notice?"
+        reveal:
+          - text: "**was** and **will be**: both are the verb “to be,” and they look nothing alike."
+          - text: "“To be” breaks the rules in every language: English *am, was, will be*; Spanish *soy, era, seré*."
+      - page: |
+          ## How *sum* makes its past and future
+
+          Both start with **er-**.
+
+          - **Past** (imperfect): *er-* + **-am, -ās, -at, -āmus, -ātis, -ant**. No *-ba-*.
+          - **Future**: *er-* + **-ō, -is, -it, -imus, -itis, -unt**. No *-bi-*.
+      - page: |
+          ## The chart
+
+          | | Present | Past (was) | Future (will be) |
+          |---|---|---|---|
+          | I | *sum* | er**am** | er**ō** |
+          | you | *es* | er**ās** | er**is** |
+          | he, she, it | *est* | er**at** | er**it** |
+          | we | *sumus* | er**āmus** | er**imus** |
+          | you all | *estis* | er**ātis** | er**itis** |
+          | they | *sunt* | er**ant** | er**unt** |
+
+          Spanish kept the past almost exactly: *era, eras, era, éramos*.
+      - page: |
+          ## Twins and traps
+
+          - *erat* (was) and *erit* (will be) differ by one vowel.
+          - *erant* (they were) and *erunt* (they will be) differ by one vowel too.
+          - This is why we read the whole sentence first. Check the verb (usually at the end).
+      - check: choice
+        ask: "Past or future?"
+        latin: "magister erat īrātus  (magister = teacher, īrātus = angry)"
+        options: ["past", "future"]
+        answer: "past"
+        explain: "*erat* is past: “The teacher **was** angry.”"
+        again:
+          ask: "Past or future?"
+          latin: "fīlia erit misera"
+          options: ["past", "future"]
+          answer: "future"
+          explain: "*erit* is future: “The daughter **will be** unhappy.”"
+      - check: choice
+        ask: "Past or future?"
+        latin: "discipula erit laeta  (discipula = student, laeta = happy)"
+        options: ["past", "future"]
+        answer: "future"
+        explain: "*erit* is future: “The student **will be** happy.”"
+        again:
+          ask: "Past or future?"
+          latin: "rēgīna erat laeta  (laeta = happy)"
+          options: ["past", "future"]
+          answer: "past"
+          explain: "*erat* is past: “The queen **was** happy.”"
+      - check: choice
+        ask: "Past or future?"
+        latin: "puellae erant miserae"
+        options: ["past", "future"]
+        answer: "past"
+        explain: "*erant* is past: “The girls **were** unhappy.”"
+        again:
+          ask: "Past or future?"
+          latin: "nautae erunt clārī"
+          options: ["past", "future"]
+          answer: "future"
+          explain: "*erunt* is future: “The sailors **will be** famous.”"
+      - check: choice
+        ask: "Past or future?"
+        latin: "servī erunt līberī"
+        options: ["past", "future"]
+        answer: "future"
+        explain: "*erunt* is future: “The slaves **will be** free.”"
+        again:
+          ask: "Past or future?"
+          latin: "agricolae erant bonī"
+          options: ["past", "future"]
+          answer: "past"
+          explain: "*erant* is past: “The farmers **were** good.”"
+      - check: choice
+        ask: "What does it mean?"
+        latin: "pulcher erās"
+        options: ["You were handsome.", "You will be handsome.", "He was handsome."]
+        answer: "You were handsome."
+        explain: "*erās*: past, “you.” **You were handsome.**"
+        again:
+          ask: "What does it mean?"
+          latin: "bonus eris"
+          options: ["You will be good.", "You were good.", "He will be good."]
+          answer: "You will be good."
+          explain: "*eris*: future, “you.” **You will be good.**"
+      - check: choice
+        ask: "What does it mean?"
+        latin: "bonī erimus"
+        options: ["We will be good.", "We were good.", "They will be good."]
+        answer: "We will be good."
+        explain: "*erimus*: future, “we.” **We will be good.**"
+        again:
+          ask: "What does it mean?"
+          latin: "miserī erāmus"
+          options: ["We were unhappy.", "We will be unhappy.", "They were unhappy."]
+          answer: "We were unhappy."
+          explain: "*erāmus*: past, “we.” **We were unhappy.**"
+      - check: choice
+        ask: "Which form means “you all will be”?"
+        options: ["eritis", "erātis"]
+        answer: "eritis"
+        explain: "**-it-** is the future; **-āt-** is the past."
+        again:
+          ask: "Which form means “you all were”?"
+          options: ["erātis", "eritis"]
+          answer: "erātis"
+          explain: "**-āt-** is the past; **-it-** is the future."
+      - check: type
+        ask: "Write the form of *sum* that means “I was.” Macrons aren't needed."
+        answer: ["eram"]
+        explain: "*er-* + **-am**: *eram*."
+        again:
+          ask: "Write the form of *sum* that means “he was.”"
+          answer: ["erat"]
+          explain: "*er-* + **-at**: *erat*."
+      - check: type
+        ask: "Write the form of *sum* that means “they will be.”"
+        answer: ["erunt"]
+        explain: "*er-* + **-unt**: *erunt*."
+        again:
+          ask: "Write the form of *sum* that means “I will be.”"
+          answer: ["erō"]
+          explain: "*er-* + **-ō**: *erō*."
+      - check: choice
+        ask: "Translate: *Augustus erat prīnceps, et Rōma erat magna.*"
+        options: ["Augustus was the princeps, and Rome was great.", "Augustus will be the princeps, and Rome will be great.", "Augustus is the princeps, and Rome is great."]
+        answer: "Augustus was the princeps, and Rome was great."
+        explain: "*erat* twice: past both times."
+        again:
+          ask: "Translate: *Rōma erit magna, et populus erit līber.*"
+          options: ["Rome will be great, and the people will be free.", "Rome was great, and the people were free.", "Rome is great, and the people are free."]
+          answer: "Rome will be great, and the people will be free."
+          explain: "*erit* twice: future both times."
+      - check: choice
+        ask: "Translate: *Mox poētae clārī erunt.*"
+        options: ["Soon the poets will be famous.", "Once the poets were famous.", "Soon the poet will be famous."]
+        answer: "Soon the poets will be famous."
+        explain: "*mox* is “soon” and *erunt* is “they will be.”"
+        again:
+          ask: "Translate: *Ōlim poētae clārī erant.*"
+          options: ["Once the poets were famous.", "Soon the poets will be famous.", "Once the poet was famous."]
+          answer: "Once the poets were famous."
+          explain: "*ōlim* is “once” and *erant* is “they were.”"
+
+  - kind: reading
+    title: The story
+    minutes: 12
+    do: >-
+      Read the background. Then read “Fābula dē Marcellō” right here, one
+      sentence at a time: tap any word you don't know. Write your own
+      translation of each Core sentence and check it against a model; for
+      the others, the English comes in after a few seconds. Answer each
+      question when it comes.
+    why: "The story turns on two forms of *sum*: what Marcellus was, and what Rome hoped he would be."
+    screens:
+      - page: |
+          ## Before you read: Marcellus
+
+          - Augustus had no son. His only child was his daughter, Julia.
+          - Marcellus was the son of Augustus’s sister, Octavia. In 25 BCE he married Julia, and many
+            Romans thought he would rule next.
+          - In 23 BCE Marcellus fell sick and died. He was 19.
+          - Years later, in the *Aeneid*, Vergil’s hero Aeneas visits the underworld. His father,
+            Anchises, shows him the Romans who will be born one day. Marcellus is one of them.
+          - Roman writers say that when Vergil read these lines aloud, Octavia fainted.
+
+          As you read, ask: what did Rome lose? Why did Romans tell this story?
+      - page: |
+          ## How to read the story
+
+          Now you'll read **Fābula dē Marcellō**, one sentence per screen. For each sentence:
+
+          - Find the verb. Is it singular or plural?
+          - Find the subject, and make sure it agrees with the verb's ending.
+          - Find every form of *sum*: past (*era-*) or future (*erō, eri-, eru-*)?
+          - Translate.
+
+          Tap any word you don't know to see what it means. **Underlined** words are new in this story.
+          The five **Core sentences** (the number in a red box) you translate yourself.
+    stories: [marcellus]
+
+  - kind: exit
+    title: Exit ticket
+    minutes: 5
+    do: "Four questions, on your own. The last three you write yourself, in your own words."
+    why: "It shows Magister Sullivan what you learned today."
+    screens:
+      - check: choice
+        ask: "Which means “they will be”?"
+        options: ["erunt", "erant"]
+        answer: "erunt"
+        explain: "*erunt* is future; *erant* is “they were.”"
+      - check: written
+        ask: "Translate: *Marcellus iuvenis fortis erat.*"
+        model: "Marcellus was a brave young man."
+        also:
+          - "Marcellus was a strong young man."
+          - "Marcellus was a brave youth."
+      - check: written
+        ask: "Translate: *Rōmānī dīcēbant: “Marcellus erit prīnceps; Marcellus Rōmam servābit.”*"
+        model: "The Romans used to say: “Marcellus will be princeps; Marcellus will protect Rome.”"
+        also:
+          - "The Romans were saying: Marcellus will be princeps; Marcellus will save Rome."
+          - "The Romans used to say Marcellus will be the leader, Marcellus will save Rome."
+          - "The Romans were saying Marcellus will be first citizen and Marcellus will guard Rome."
+        # What machine translation gives for it, as best we can predict: add the
+        # real ones on the lesson's page (Teacher dashboard -> Self-paced lessons).
+        flag:
+          - "The Romans said: “Marcellus will be emperor; Marcellus will preserve Rome.”"
+          - "The Romans kept saying, “Marcellus will be the emperor; Marcellus will preserve Rome.”"
+        tells: ["emperor", "preserve"]
+      - check: written
+        ask: "Why did Octavia faint when Vergil read his poem? One sentence."
+        model: "Marcellus was her son, and the poem reminded her that he had died young."
