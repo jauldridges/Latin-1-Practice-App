@@ -459,6 +459,52 @@
      ]
     }
    ]
+  },
+  {
+   "date": "2026-12-28",
+   "approved": false,
+   "groups": [
+    {
+     "la": "Familia",
+     "en": "Family",
+     "words": [
+      "pater",
+      "māter",
+      "fīlia",
+      "līberī"
+     ]
+    },
+    {
+     "la": "Orīginēs verbōrum Anglicōrum",
+     "en": "Gave English words: binoculars, capital, nominate, popular",
+     "words": [
+      "oculus",
+      "caput",
+      "nōmen",
+      "populus"
+     ]
+    },
+    {
+     "la": "Tempus imperfectum",
+     "en": "Imperfect tense (“was/were …”)",
+     "words": [
+      "portābat",
+      "habēbant",
+      "erās",
+      "audiēbāmus"
+     ]
+    },
+    {
+     "la": "Tempus futūrum",
+     "en": "Future tense (“will …”)",
+     "words": [
+      "amābit",
+      "vidēbis",
+      "erunt",
+      "poterimus"
+     ]
+    }
+   ]
   }
  ]
 }
