@@ -1,0 +1,241 @@
+# A Reader passage. See readings.py for the format and README "Reader".
+#
+# Source: Latin I — Week 16, Day 1 (Monday December 7): the slide deck's
+# "The Story" slides, and the class packet's Day 1 pages.
+#   new:    the words the slides gloss beside each sentence, glossed as the
+#           slides gloss them.
+#   words:  every other word, so a student can tap anything. These glosses
+#           were added for the app; the slides don't have them. As in the
+#           Week 15 story, an imperfect verb is glossed "was ___ing, used to ___".
+#   core:   the packet's Core sentences (number in a red box): 1, 2, 4, 5, 10.
+#   en:     the slides' own translation of each sentence.
+#
+# Questions, in story order: p1, p2, p4, p5, p10 are the class packet's
+# Stretch questions, with the model answers from the slides; q1-q2 are the
+# app's own quick checks.
+
+slug: marcellus
+title: "Fābula dē Marcellō"
+source: "Latin I — Week 16 slides and class packet, Day 1 (Monday December 7)"
+week: 2026-12-07            # Monday of the week it was taught: a quiz on that week lists it
+paragraphs: [[1, 2, 3, 4], [5, 6, 7], [8, 9, 10], [11, 12]]
+
+sentences:
+  - n: 1
+    core: true
+    text: "Marcellus erat fīlius Octāviae, sorōris Augustī."
+    en: "Marcellus was the son of Octavia, Augustus’s sister."
+    new:
+      Octāviae: "of Octavia"
+      sorōris: "of the sister"
+    words:
+      Marcellus: "Marcellus · Subject, nominative"
+      erat: "was — from sum (imperfect)"
+      fīlius: "son · nominative"
+      Augustī: "of Augustus · genitive"
+
+  - n: 2
+    core: true
+    text: "Augustus fīlium nōn habēbat, sed Marcellum amābat."
+    en: "Augustus did not have a son, but he loved Marcellus."
+    words:
+      Augustus: "Augustus · Subject, nominative"
+      fīlium: "son · Direct Object, accusative"
+      nōn: "not"
+      habēbat: "had, was having — from habeō (imperfect)"
+      sed: "but"
+      Marcellum: "Marcellus · Direct Object, accusative"
+      amābat: "loved, used to love — from amō (imperfect)"
+
+  - n: 3
+    text: "Iūlia, fīlia Augustī, erat uxor Marcellī."
+    en: "Julia, Augustus’s daughter, was Marcellus’s wife."
+    new:
+      Iūlia: "Julia · Subject"
+      uxor: "wife"
+    words:
+      fīlia: "daughter · nominative"
+      Augustī: "of Augustus · genitive"
+      erat: "was — from sum (imperfect)"
+      Marcellī: "of Marcellus · genitive"
+
+  - n: 4
+    core: true
+    text: "Rōmānī dīcēbant: “Marcellus erit prīnceps; Marcellus Rōmam servābit.”"
+    en: "The Romans used to say: “Marcellus will be princeps; Marcellus will protect Rome.”"
+    words:
+      Rōmānī: "Romans · Subject, nominative plural"
+      dīcēbant: "were saying, used to say — from dīcō (imperfect)"
+      Marcellus: "Marcellus · Subject, nominative"
+      erit: "will be — from sum (future)"
+      prīnceps: "princeps, first citizen · nominative"
+      Rōmam: "Rome · Direct Object, accusative"
+      servābit: "will save, will protect — from servō (future)"
+
+  - n: 5
+    core: true
+    text: "Iuvenis bonus et fortis erat, et populus eum amābat."
+    en: "He was a good and brave young man, and the people loved him."
+    new:
+      eum: "him · Direct Object"
+    words:
+      Iuvenis: "young man · nominative"
+      bonus: "good — it describes iuvenis"
+      et: "and"
+      fortis: "brave, strong — it describes iuvenis"
+      erat: "was, he was — from sum (imperfect)"
+      populus: "the people · Subject, nominative"
+      amābat: "loved, used to love — from amō (imperfect)"
+
+  - n: 6
+    text: "Sed Marcellus aeger erat, et medicī eum nōn iuvābant."
+    en: "But Marcellus was sick, and the doctors were not helping him."
+    new:
+      aeger: "sick"
+      medicī: "doctors · Subject"
+      eum: "him · Direct Object"
+    words:
+      Sed: "but"
+      Marcellus: "Marcellus · Subject, nominative"
+      erat: "was — from sum (imperfect)"
+      et: "and"
+      nōn: "not"
+      iuvābant: "were helping, used to help — from iuvō (imperfect)"
+
+  - n: 7
+    text: "Iuvenis mortuus est; tōta urbs lacrimābat."
+    en: "The young man died; the whole city was weeping."
+    new:
+      mortuus est: "died"
+      tōta: "whole"
+      lacrimābat: "from lacrimō: weep"
+    words:
+      Iuvenis: "young man · Subject, nominative"
+      urbs: "city · Subject, nominative"
+
+  - n: 8
+    text: "Posteā Vergilius carmen dē Marcellō scrībit."
+    en: "Later Vergil writes a poem about Marcellus."
+    new:
+      Posteā: "later"
+    words:
+      Vergilius: "Vergil, the poet · Subject, nominative"
+      carmen: "poem, song · Direct Object, accusative"
+      dē: "about (+ abl.)"
+      Marcellō: "Marcellus · ablative, after dē"
+      scrībit: "writes — from scrībō"
+
+  - n: 9
+    text: "In carmine, Anchīsēs Aenēae Rōmānōs futūrōs mōnstrat."
+    en: "In the poem, Anchises shows Aeneas the Romans of the future."
+    new:
+      Anchīsēs: "Anchises, father of Aeneas · Subject"
+      Aenēae: "to Aeneas · dative"
+      futūrōs: "of the future"
+    words:
+      In: "in (+ abl.)"
+      carmine: "poem · ablative, after in"
+      Rōmānōs: "Romans · Direct Object, accusative plural"
+      mōnstrat: "shows — from mōnstrō"
+
+  - n: 10
+    core: true
+    text: "Anchīsēs iuvenem videt et lacrimat: “Tū Marcellus eris.”"
+    en: "Anchises sees the young man and weeps: “You will be Marcellus.”"
+    new:
+      lacrimat: "weeps"
+    words:
+      Anchīsēs: "Anchises, father of Aeneas · Subject, nominative"
+      iuvenem: "young man · Direct Object, accusative"
+      videt: "sees — from videō"
+      et: "and"
+      Tū: "you · Subject, nominative"
+      Marcellus: "Marcellus · nominative"
+      eris: "you will be — from sum (future)"
+
+  - n: 11
+    text: "Vergilius carmen Augustō et Octāviae legit; Octāvia verba audit et ad terram cadit."
+    en: "Vergil reads the poem to Augustus and Octavia; Octavia hears the words and falls to the ground."
+    new:
+      legit: "reads"
+      cadit: "falls"
+    words:
+      Vergilius: "Vergil, the poet · Subject, nominative"
+      carmen: "poem, song · Direct Object, accusative"
+      Augustō: "to Augustus · dative"
+      et: "and"
+      Octāviae: "to Octavia · dative"
+      Octāvia: "Octavia · Subject, nominative"
+      verba: "words · Direct Object, accusative plural"
+      audit: "hears — from audiō"
+      ad: "to, toward (+ acc.)"
+      terram: "ground, land · accusative, after ad"
+
+  - n: 12
+    text: "Rōmānī hanc fābulam nārrant: etiam prīnceps fāta nōn regit."
+    en: "The Romans tell this story: not even the princeps rules the fates."
+    new:
+      hanc fābulam: "this story · Direct Object"
+      etiam: "even"
+      fāta: "the fates · Direct Object"
+    words:
+      Rōmānī: "Romans · Subject, nominative plural"
+      nārrant: "tell — from nārrō"
+      prīnceps: "princeps, first citizen · Subject, nominative"
+      nōn: "not"
+      regit: "rules — from regō"
+
+questions:
+  - id: p1
+    ask: "How was Marcellus related to Augustus?"
+    look: [1]
+    hint: {1: "fīlius Octāviae, sorōris Augustī"}
+    model: "He was the son of Augustus’s sister: his nephew."
+
+  - id: p2
+    ask: "Augustus had no son. Why does that make Marcellus important?"
+    look: [2]
+    hint: {2: "Augustus fīlium nōn habēbat"}
+    model: >-
+      Augustus needed someone to rule after him. Marcellus was the closest
+      young man in his family.
+
+  - id: p4
+    ask: "What did the Romans expect Marcellus to become?"
+    look: [4]
+    hint: {4: "Marcellus erit prīnceps"}
+    model: "The next princeps, who would protect Rome."
+
+  - id: p5
+    ask: "What kind of young man was Marcellus? How did the people feel about him?"
+    look: [5]
+    hint: {5: "Iuvenis bonus et fortis erat"}
+    model: "Good and brave. The people loved him."
+
+  - id: q1
+    ask: "Sentence 6: Why couldn’t Marcellus be saved?"
+    look: [6]
+    hint: {6: "medicī eum nōn iuvābant"}
+    options:
+      a: "He was sick, and the doctors were not helping him"
+      b: "He was fighting far from Rome"
+      c: "The people did not love him"
+      d: "Augustus sent the doctors away"
+    answer: a
+
+  - id: q2
+    ask: "Sentence 11: What does Octavia do when she hears the poem?"
+    look: [11]
+    hint: {11: "ad terram cadit"}
+    options:
+      a: "She falls to the ground"
+      b: "She praises Vergil"
+      c: "She reads the poem to Augustus"
+      d: "She walks out of the city"
+    answer: a
+
+  - id: p10
+    ask: "Anchises weeps while he says “You will be Marcellus.” Why weep about the future? Use sentences 7 and 12."
+    look: [7, 10, 12]
+    hint: {7: "Iuvenis mortuus est", 10: "Tū Marcellus eris", 12: "etiam prīnceps fāta nōn regit"}
+    model: "He knows Marcellus will die young. Not even the princeps rules the fates."
