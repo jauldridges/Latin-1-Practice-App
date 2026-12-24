@@ -505,6 +505,52 @@
      ]
     }
    ]
+  },
+  {
+   "date": "2026-12-29",
+   "approved": false,
+   "groups": [
+    {
+     "la": "Verba dīcendī",
+     "en": "Verbs of speaking (say, tell, call, announce)",
+     "words": [
+      "dīcō",
+      "nārrō",
+      "vocō",
+      "nūntiō"
+     ]
+    },
+    {
+     "la": "Praepositiōnēs cum accūsātīvō",
+     "en": "Prepositions with the accusative",
+     "words": [
+      "inter",
+      "super",
+      "contrā",
+      "ante"
+     ]
+    },
+    {
+     "la": "Nōmina in -er",
+     "en": "Nouns ending in -er",
+     "words": [
+      "puer",
+      "ager",
+      "pater",
+      "frāter"
+     ]
+    },
+    {
+     "la": "Adiectīva in -er",
+     "en": "Adjectives ending in -er",
+     "words": [
+      "pulcher",
+      "miser",
+      "noster",
+      "vester"
+     ]
+    }
+   ]
   }
  ]
 }
