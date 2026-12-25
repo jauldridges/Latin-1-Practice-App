@@ -551,6 +551,52 @@
      ]
     }
    ]
+  },
+  {
+   "date": "2026-12-30",
+   "approved": false,
+   "groups": [
+    {
+     "la": "Puerī et virī",
+     "en": "Boys and men, young to old",
+     "words": [
+      "puer",
+      "iuvenis",
+      "vir",
+      "senex"
+     ]
+    },
+    {
+     "la": "Fōrmae verbī posse",
+     "en": "Forms of “to be able, can” (possum)",
+     "words": [
+      "possum",
+      "potes",
+      "potest",
+      "possunt"
+     ]
+    },
+    {
+     "la": "Verba secundae coniugātiōnis",
+     "en": "2nd conjugation verbs",
+     "words": [
+      "videō",
+      "habeō",
+      "teneō",
+      "maneō"
+     ]
+    },
+    {
+     "la": "Datīvī singulārēs",
+     "en": "Can be dative singular (“to/for the …”)",
+     "words": [
+      "terrae",
+      "oppidō",
+      "urbī",
+      "nōminī"
+     ]
+    }
+   ]
   }
  ]
 }
