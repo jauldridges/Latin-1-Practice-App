@@ -114,6 +114,10 @@ yet. The imperfect and future topics (MS-094-096, 098, 099, 101) were moved
 to that week to match the packet; there are no grammar questions for them
 yet. Part B's meanings (carmen ... mox) were written for the app and need
 checking against the Day 2 slides.
+Week 16 (week of Dec 7) is in too: the Day 1 story (`readings/16a-marcellus.yaml`),
+Monday's lesson on the past and future of *sum*
+(`modules/2026-12-07-sum-past-future.yaml`), and eight questions for MS-097 and
+MS-100 (`latin1-items-unit03-sum.yaml`). Its packet has no new word list.
 
 **DI mode** (`di.py`, `di_run.py`, `di/first-declension.yaml`, the **Steps**
 tab) teaches the first declension in 13 lessons from my plan "DI Mode: First

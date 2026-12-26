@@ -2798,3 +2798,37 @@ nodes:
     when_wrong: >
       Look for cum first. With cum it's accompaniment; without it, and with a
       thing rather than a person, it's means.
+
+  # --- Week 16 (Monday December 7): the past and future of sum ---
+
+  MS-097:
+    status: draft
+    label: Imperfect of sum
+    explain: >
+      The past of sum is irregular. It starts with er- and adds -am, -ās, -at,
+      -āmus, -ātis, -ant, with no -ba-. So “I was” is eram and “they were” is
+      erant.
+    examples:
+      - "eram (I was), erās (you were), erat (he, she, it was)"
+      - "erāmus (we were), erātis (you all were), erant (they were)"
+      - "Puellae erant miserae: the girls were unhappy"
+    when_wrong: >
+      Look at the vowel after er-. An a means past: erat, he was. An i, ō or u
+      means future: erit, he will be. If you added -ba-, take it out: sum
+      doesn't use it.
+
+  MS-100:
+    status: draft
+    label: Future of sum
+    explain: >
+      The future of sum also starts with er-, and adds -ō, -is, -it, -imus,
+      -itis, -unt, with no -bi-. So “I will be” is erō and “they will be” is
+      erunt.
+    examples:
+      - "erō (I will be), eris (you will be), erit (he, she, it will be)"
+      - "erimus (we will be), eritis (you all will be), erunt (they will be)"
+      - "Mox poētae clārī erunt: soon the poets will be famous"
+    when_wrong: >
+      Look at the vowel after er-. An i, ō or u means future: erunt, they will
+      be. An a means past: erant, they were. The “they” form is erunt, with a
+      u.

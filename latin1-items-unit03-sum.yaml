@@ -1,0 +1,269 @@
+# Latin I — the imperfect and future of sum (written December 2026)
+#
+# Taught Monday December 7 (Week 16, Day 1):
+#   MS-097 Imperfect of sum: eram, erās, erat, erāmus, erātis, erant
+#   MS-100 Future of sum: erō, eris, erit, erimus, eritis, erunt
+#
+# Four questions a node, all recall or produce, as the spec asks of both.
+# The two sets differ by a vowel (erat / erit, erant / erunt), so the
+# what-went-wrong menus send a mix-up to the other tense's node.
+#
+# As in every bank file, recall is a write-in box, the right answer is option
+# a (the app shuffles the options per student), and Latin that isn't on the
+# vocabulary list is glossed in [brackets]. New questions arrive unreviewed.
+
+items:
+
+# ---------- MS-097 — imperfect of sum ----------
+
+  - id: MS097-RECALL-01
+    node: MS-097
+    assess: recall
+    tier: 2
+    format: boxes
+    paper_ok: true
+    macron_matters: false
+    stem: "Write all six imperfect (past) forms of sum, in order."
+    order_matters: true
+    boxes:
+      - label: "I was"
+        answer: ["eram"]
+      - label: "you were"
+        answer: ["eras", "erās"]
+      - label: "he/she/it was"
+        answer: ["erat"]
+      - label: "we were"
+        answer: ["eramus", "erāmus"]
+      - label: "you all were"
+        answer: ["eratis", "erātis"]
+      - label: "they were"
+        answer: ["erant"]
+    touches: [MS-040, MS-100]
+    what_went_wrong:
+      - text: "I wrote the future (erō, eris, erit ...)"
+        node: MS-100
+      - text: "I wrote the present (sum, es, est ...)"
+        node: MS-040
+      - text: "I tried to use -ba-"
+        node: MS-097
+    note: "er- plus -am, -ās, -at, -āmus, -ātis, -ant. No -ba-."
+    versions:
+      v2: {change: "Placeholder 'one word' in each box."}
+      v3:
+        change: "Cut to the two most important boxes (I was, they were) plus a word bank."
+        boxes:
+          - {label: "I was", answer: ["eram"]}
+          - {label: "they were", answer: ["erant"]}
+        word_bank: ["eram", "erant", "erō", "erunt"]
+    teaching: ''
+
+  - id: MS097-PRODUCE-01
+    node: MS-097
+    assess: produce
+    tier: 1
+    format: boxes
+    paper_ok: true
+    macron_matters: false
+    stem: "Write the Latin for 'we were' (one word, a form of sum)."
+    boxes:
+      - label: "we were"
+        answer: ["eramus", "erāmus"]
+    touches: [MS-040, MS-100]
+    what_went_wrong:
+      - text: "I wrote 'we will be' (erimus)"
+        node: MS-100
+      - text: "I wrote 'we are' (sumus)"
+        node: MS-040
+    note: "erāmus is past; erimus is future. The vowel after er- is the whole difference."
+    versions:
+      v2: {change: "Placeholder 'one word'."}
+      v3:
+        change: "Four-option choice from the answer plus other forms of sum."
+        format: choice
+        options: {a: "erāmus", b: "erimus", c: "sumus", d: "erant"}
+        answer: a
+    teaching: ''
+
+  - id: MS097-PRODUCE-02
+    node: MS-097
+    assess: produce
+    tier: 2
+    format: boxes
+    paper_ok: true
+    macron_matters: false
+    stem: "Fill in the form of sum so the sentence means 'The girls were unhappy': Puellae miserae ______."
+    boxes:
+      - label: "were"
+        answer: ["erant"]
+    touches: [MS-040, MS-100]
+    what_went_wrong:
+      - text: "I wrote the singular (erat)"
+        node: MS-097
+      - text: "I wrote the future (erunt)"
+        node: MS-100
+    note: "Puellae is plural, so erant, not erat."
+    versions:
+      v2: {change: "puellae [girls] and miserae [unhappy] glossed; placeholder 'one word'."}
+      v3:
+        change: "Four-option choice from the answer plus the singular, future and present."
+        format: choice
+        options: {a: "erant", b: "erat", c: "erunt", d: "sunt"}
+        answer: a
+    teaching: ''
+
+  - id: MS097-PRODUCE-03
+    node: MS-097
+    assess: produce
+    tier: 2
+    format: choice
+    paper_ok: true
+    macron_matters: false
+    stem: "Choose the verb that finishes the sentence 'Once the city was small': Ōlim urbs parva ______."
+    options:
+      a: "erat"
+      b: "erit"
+      c: "est"
+      d: "erant"
+    answer: a
+    touches: [MS-040, MS-100]
+    what_went_wrong:
+      - text: "I mixed up erat and erit"
+        node: MS-100
+      - text: "I picked the present"
+        node: MS-040
+      - text: "I picked the plural"
+        node: MS-097
+    note: "urbs is singular and the time is past: erat."
+    versions:
+      v2: {change: "ōlim [once, long ago], urbs [city] and parva [small] glossed; one option per line."}
+      v3:
+        change: "Two options: past and future."
+        options: {a: "erat", b: "erit"}
+    teaching: ''
+
+# ---------- MS-100 — future of sum ----------
+
+  - id: MS100-RECALL-01
+    node: MS-100
+    assess: recall
+    tier: 2
+    format: boxes
+    paper_ok: true
+    macron_matters: false
+    stem: "Write all six future forms of sum, in order."
+    order_matters: true
+    boxes:
+      - label: "I will be"
+        answer: ["ero", "erō"]
+      - label: "you will be"
+        answer: ["eris"]
+      - label: "he/she/it will be"
+        answer: ["erit"]
+      - label: "we will be"
+        answer: ["erimus"]
+      - label: "you all will be"
+        answer: ["eritis"]
+      - label: "they will be"
+        answer: ["erunt"]
+    touches: [MS-040, MS-097]
+    what_went_wrong:
+      - text: "I wrote the past (eram, erās, erat ...)"
+        node: MS-097
+      - text: "I wrote erint for 'they will be'"
+        node: MS-100
+      - text: "I tried to use -bi-"
+        node: MS-100
+    note: "er- plus -ō, -is, -it, -imus, -itis, -unt. No -bi-. The odd one is erunt."
+    versions:
+      v2: {change: "Placeholder 'one word' in each box."}
+      v3:
+        change: "Cut to the two most important boxes (I will be, they will be) plus a word bank."
+        boxes:
+          - {label: "I will be", answer: ["ero", "erō"]}
+          - {label: "they will be", answer: ["erunt"]}
+        word_bank: ["erō", "erunt", "eram", "erant"]
+    teaching: ''
+
+  - id: MS100-PRODUCE-01
+    node: MS-100
+    assess: produce
+    tier: 1
+    format: boxes
+    paper_ok: true
+    macron_matters: false
+    stem: "Write the Latin for 'you all will be' (one word, a form of sum)."
+    boxes:
+      - label: "you all will be"
+        answer: ["eritis"]
+    touches: [MS-040, MS-097]
+    what_went_wrong:
+      - text: "I wrote 'you all were' (erātis)"
+        node: MS-097
+      - text: "I wrote the singular 'you will be' (eris)"
+        node: MS-100
+    note: "-it- is the future; -āt- is the past."
+    versions:
+      v2: {change: "Placeholder 'one word'."}
+      v3:
+        change: "Four-option choice from the answer plus other forms of sum."
+        format: choice
+        options: {a: "eritis", b: "erātis", c: "estis", d: "eris"}
+        answer: a
+    teaching: ''
+
+  - id: MS100-PRODUCE-02
+    node: MS-100
+    assess: produce
+    tier: 2
+    format: boxes
+    paper_ok: true
+    macron_matters: false
+    stem: "Fill in the form of sum so the sentence means 'Soon the farmer will be free': Mox agricola līber ______."
+    boxes:
+      - label: "will be"
+        answer: ["erit"]
+    touches: [MS-040, MS-097]
+    what_went_wrong:
+      - text: "I wrote the past (erat)"
+        node: MS-097
+      - text: "I wrote the plural (erunt)"
+        node: MS-100
+    note: "agricola is singular and mox (soon) points to the future: erit."
+    versions:
+      v2: {change: "mox [soon], agricola [farmer] and līber [free] glossed; placeholder 'one word'."}
+      v3:
+        change: "Four-option choice from the answer plus the past, plural and present."
+        format: choice
+        options: {a: "erit", b: "erat", c: "erunt", d: "est"}
+        answer: a
+    teaching: ''
+
+  - id: MS100-PRODUCE-03
+    node: MS-100
+    assess: produce
+    tier: 2
+    format: choice
+    paper_ok: true
+    macron_matters: false
+    stem: "Choose the verb that finishes the sentence 'Soon the slaves will be free': Mox servī līberī ______."
+    options:
+      a: "erunt"
+      b: "erant"
+      c: "erit"
+      d: "sunt"
+    answer: a
+    touches: [MS-040, MS-097]
+    what_went_wrong:
+      - text: "I mixed up erunt and erant"
+        node: MS-097
+      - text: "I picked the singular"
+        node: MS-100
+      - text: "I picked the present"
+        node: MS-040
+    note: "servī is plural and the time is future: erunt. erant and erunt differ by one vowel."
+    versions:
+      v2: {change: "mox [soon], servī [slaves] and līberī [free] glossed; one option per line."}
+      v3:
+        change: "Two options: future and past."
+        options: {a: "erunt", b: "erant"}
+    teaching: ''

@@ -104,6 +104,22 @@ negative_command:
   - noli
   - nolite
 
+# Past and future of sum (Week 16 packet): irregular, so listed form by form.
+# Grammar, not vocabulary: here so the vocabulary check knows they are taught.
+sum_past_future:
+  - eram
+  - eras
+  - erat
+  - eramus
+  - eratis
+  - erant
+  - ero
+  - eris
+  - erit
+  - erimus
+  - eritis
+  - erunt
+
 # Supporting words these questions lean on, all standard first-year.
 supporting:
   - filia        # daughter

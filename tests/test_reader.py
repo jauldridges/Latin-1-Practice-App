@@ -99,6 +99,16 @@ class TestThePassages(unittest.TestCase):
                 if x["kind"] == "word":
                     self.assertTrue(x["gloss"], (s["n"], x["text"]))
 
+    def test_the_week_16_story_and_its_core_sentences(self):
+        r = ALL["marcellus"]
+        self.assertEqual(readings.problems(r), [])
+        self.assertEqual([x["n"] for x in r["sentences"] if x.get("core")], [1, 2, 4, 5, 10])
+        self.assertEqual(len(r["sentences"]), 12)
+        self.assertTrue(all(x.get("en") for x in r["sentences"]))
+        packet = [q for q in r["questions"] if q["id"].startswith("p")]
+        self.assertEqual([q["id"] for q in packet], ["p1", "p2", "p4", "p5", "p10"])
+        self.assertTrue(all(readings.is_open(q) for q in packet))
+
     def test_the_week_9_stories_list_in_teaching_order(self):
         self.assertEqual(list(ALL), ["cincinnatus", "dei-primi", "liberi-iovis",
                                      "ceres-proserpina", "cornelia", "cornelia-filii",
@@ -106,7 +116,7 @@ class TestThePassages(unittest.TestCase):
                                      "marius", "sulla", "pompeius", "cicero",
                                      "caesar", "idus-martiae", "octavius",
                                      "antonius-octavius", "antonius-cleopatra", "actium",
-                                     "alexandria", "augustus"])
+                                     "alexandria", "augustus", "marcellus"])
         self.assertEqual([len(ALL[s]["sentences"]) for s in list(ALL)[1:4]], [20, 18, 18])
         # the packet's underlined words are underlined on screen
         p = [x for x in ALL["ceres-proserpina"]["by_n"][13]["pieces"] if x["kind"] == "word"]
