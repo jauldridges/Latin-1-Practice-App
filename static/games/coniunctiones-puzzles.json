@@ -370,7 +370,7 @@
   },
   {
    "date": "2026-12-24",
-   "approved": false,
+   "approved": true,
    "groups": [
     {
      "la": "Nātūra",
@@ -416,7 +416,7 @@
   },
   {
    "date": "2026-12-25",
-   "approved": false,
+   "approved": true,
    "groups": [
     {
      "la": "Quī imperant",
@@ -462,7 +462,7 @@
   },
   {
    "date": "2026-12-28",
-   "approved": false,
+   "approved": true,
    "groups": [
     {
      "la": "Familia",
@@ -508,7 +508,7 @@
   },
   {
    "date": "2026-12-29",
-   "approved": false,
+   "approved": true,
    "groups": [
     {
      "la": "Verba dīcendī",
@@ -554,7 +554,7 @@
   },
   {
    "date": "2026-12-30",
-   "approved": false,
+   "approved": true,
    "groups": [
     {
      "la": "Puerī et virī",
