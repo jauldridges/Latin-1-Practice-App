@@ -597,6 +597,52 @@
      ]
     }
    ]
+  },
+  {
+   "date": "2026-12-31",
+   "approved": false,
+   "groups": [
+    {
+     "la": "Artēs et officia",
+     "en": "Jobs people do",
+     "words": [
+      "nauta",
+      "agricola",
+      "poēta",
+      "mīles"
+     ]
+    },
+    {
+     "la": "Īnfīnītīvī",
+     "en": "Infinitives (“to …”)",
+     "words": [
+      "amāre",
+      "habēre",
+      "dūcere",
+      "audīre"
+     ]
+    },
+    {
+     "la": "Modus imperātīvus",
+     "en": "Commands to one person",
+     "words": [
+      "laudā",
+      "vidē",
+      "scrībe",
+      "venī"
+     ]
+    },
+    {
+     "la": "Nōmina fēminīna prīmae dēclīnātiōnis",
+     "en": "1st declension feminine nouns",
+     "words": [
+      "porta",
+      "vīta",
+      "fāma",
+      "pecūnia"
+     ]
+    }
+   ]
   }
  ]
 }
