@@ -643,6 +643,52 @@
      ]
     }
    ]
+  },
+  {
+   "date": "2027-01-01",
+   "approved": false,
+   "groups": [
+    {
+     "la": "Rēs pūblica",
+     "en": "Government",
+     "words": [
+      "lēx",
+      "imperium",
+      "populus",
+      "tribūnus"
+     ]
+    },
+    {
+     "la": "Orīginēs verbōrum Anglicōrum",
+     "en": "Gave English words: longitude, altitude, novelty, multitude",
+     "words": [
+      "longus",
+      "altus",
+      "novus",
+      "multus"
+     ]
+    },
+    {
+     "la": "Tertia persōna singulāris",
+     "en": "“he, she, it” (one person or thing)",
+     "words": [
+      "vincit",
+      "mūtat",
+      "manēbit",
+      "audiēbat"
+     ]
+    },
+    {
+     "la": "Nōmina neutra tertiae dēclīnātiōnis",
+     "en": "3rd declension neuter nouns",
+     "words": [
+      "tempus",
+      "corpus",
+      "nōmen",
+      "flūmen"
+     ]
+    }
+   ]
   }
  ]
 }
