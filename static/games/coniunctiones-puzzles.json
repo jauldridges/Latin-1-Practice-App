@@ -689,6 +689,52 @@
      ]
     }
    ]
+  },
+  {
+   "date": "2027-01-04",
+   "approved": false,
+   "groups": [
+    {
+     "la": "Carmina et fābulae",
+     "en": "Songs and stories",
+     "words": [
+      "carmen",
+      "fābula",
+      "poēta",
+      "canō"
+     ]
+    },
+    {
+     "la": "Tempus futūrum, prīma persōna singulāris",
+     "en": "Future tense, “I will …”",
+     "words": [
+      "amābō",
+      "habēbō",
+      "erō",
+      "poterō"
+     ]
+    },
+    {
+     "la": "Nōminātīvī plūrālēs",
+     "en": "Can be nominative plural (subjects, more than one)",
+     "words": [
+      "virī",
+      "stēllae",
+      "mīlitēs",
+      "oppida"
+     ]
+    },
+    {
+     "la": "Nōmina tertiae dēclīnātiōnis, genitīvus plūrālis in -ium",
+     "en": "3rd declension i-stems (genitive plural in -ium)",
+     "words": [
+      "cīvis",
+      "pars",
+      "turris",
+      "animal"
+     ]
+    }
+   ]
   }
  ]
 }
