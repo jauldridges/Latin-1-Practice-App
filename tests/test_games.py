@@ -123,6 +123,11 @@ class TestGames(unittest.TestCase):
                 self.assertTrue(g["la"].strip() and g["en"].strip(), p["date"])
                 self.assertEqual(len(g["words"]), 4, (p["date"], g["en"]))
                 words += g["words"]
+                # What each word means, in the same order: shown once the group is found.
+                self.assertEqual(len(g["means"]), 4, (p["date"], g["en"]))
+                for m in g["means"]:
+                    self.assertTrue(m.strip(), (p["date"], g["en"]))
+                    self.assertFalse(re.search(r"[<>&\"]", m), m)
             self.assertEqual(len(set(words)), 16, "%s repeats a word" % p["date"])
             for w in words:
                 self.assertFalse(re.search(r"[<>&\"]", w), w)

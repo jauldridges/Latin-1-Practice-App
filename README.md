@@ -1023,7 +1023,9 @@ into the HTML file.
 **Coniunctiones** (`static/games/coniunctiones.html`) is the daily Connections-style
 puzzle. Its puzzles are `static/games/coniunctiones-puzzles.json`, one per school
 day: a `date` (YYYY-MM-DD), `approved` (true or false) and four `groups`, easiest
-first, each with a Latin name `la`, an English name `en` and four `words`.
+first, each with a Latin name `la`, an English name `en`, four `words` and four
+`means` (what each word means in that form, in the same order). Students see the
+meanings only once a group is found, or when the puzzle ends.
 Students see only approved puzzles dated today or earlier: the newest is today's,
 and the six before it stay playable. A scheduled task drafts each puzzle three
 school days ahead with `approved: false` and puts a review task on the teacher's

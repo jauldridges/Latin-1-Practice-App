@@ -12,6 +12,12 @@
       "aqua",
       "lūna",
       "stēlla"
+     ],
+     "means": [
+      "forest",
+      "water",
+      "moon",
+      "star"
      ]
     },
     {
@@ -22,6 +28,12 @@
       "māter",
       "frāter",
       "fīlia"
+     ],
+     "means": [
+      "father",
+      "mother",
+      "brother",
+      "daughter"
      ]
     },
     {
@@ -32,6 +44,12 @@
       "servōs",
       "agrōs",
       "viās"
+     ],
+     "means": [
+      "girls",
+      "slaves",
+      "fields",
+      "roads"
      ]
     },
     {
@@ -42,6 +60,12 @@
       "veniō",
       "inveniō",
       "sentiō"
+     ],
+     "means": [
+      "I hear",
+      "I come",
+      "I find",
+      "I feel"
      ]
     }
    ]
@@ -58,6 +82,12 @@
       "dominō",
       "rēge",
       "bellō"
+     ],
+     "means": [
+      "by/with the girl",
+      "by/with the master",
+      "by/with the king",
+      "by/with war"
      ]
     },
     {
@@ -68,6 +98,12 @@
       "vidēbant",
       "dūcēbam",
       "audiēbātis"
+     ],
+     "means": [
+      "he/she was carrying",
+      "they were seeing",
+      "I was leading",
+      "you all were hearing"
      ]
     },
     {
@@ -78,6 +114,12 @@
       "habēbunt",
       "erit",
       "monēbō"
+     ],
+     "means": [
+      "he/she will love",
+      "they will have",
+      "he/she/it will be",
+      "I will warn"
      ]
     },
     {
@@ -88,6 +130,12 @@
       "capiunt",
       "veniunt",
       "sunt"
+     ],
+     "means": [
+      "they conquer",
+      "they take",
+      "they come",
+      "they are"
      ]
     }
    ]
@@ -104,6 +152,12 @@
       "bonus",
       "novus",
       "altus"
+     ],
+     "means": [
+      "big",
+      "good",
+      "new",
+      "high, deep"
      ]
     },
     {
@@ -114,6 +168,12 @@
       "dux",
       "lēx",
       "pāx"
+     ],
+     "means": [
+      "king",
+      "leader",
+      "law",
+      "peace"
      ]
     },
     {
@@ -124,6 +184,12 @@
       "servus",
       "populus",
       "equus"
+     ],
+     "means": [
+      "master",
+      "slave",
+      "people",
+      "horse"
      ]
     },
     {
@@ -134,6 +200,12 @@
       "tempus",
       "caput",
       "carmen"
+     ],
+     "means": [
+      "body",
+      "time",
+      "head",
+      "song"
      ]
     }
    ]
@@ -150,6 +222,12 @@
       "tuus",
       "noster",
       "vester"
+     ],
+     "means": [
+      "my",
+      "your (one person’s)",
+      "our",
+      "your (you all’s)"
      ]
     },
     {
@@ -160,6 +238,12 @@
       "sine",
       "dē",
       "prō"
+     ],
+     "means": [
+      "with",
+      "without",
+      "down from, about",
+      "for, on behalf of"
      ]
     },
     {
@@ -170,6 +254,12 @@
       "per",
       "trāns",
       "post"
+     ],
+     "means": [
+      "to, toward",
+      "through",
+      "across",
+      "after, behind"
      ]
     },
     {
@@ -180,6 +270,12 @@
       "noceō",
       "pāreō",
       "placeō"
+     ],
+     "means": [
+      "I believe, trust",
+      "I harm",
+      "I obey",
+      "I please"
      ]
     }
    ]
@@ -196,6 +292,12 @@
       "eram",
       "audiēbam",
       "vidēbō"
+     ],
+     "means": [
+      "I carry",
+      "I was",
+      "I was hearing",
+      "I will see"
      ]
     },
     {
@@ -206,6 +308,12 @@
       "amāmus",
       "dūcimus",
       "capiēbāmus"
+     ],
+     "means": [
+      "we are",
+      "we love",
+      "we lead",
+      "we were taking"
      ]
     },
     {
@@ -216,6 +324,12 @@
       "habent",
       "vincunt",
       "erant"
+     ],
+     "means": [
+      "they are",
+      "they have",
+      "they conquer",
+      "they were"
      ]
     },
     {
@@ -226,6 +340,12 @@
       "laudātis",
       "mittitis",
       "vidēbitis"
+     ],
+     "means": [
+      "you all are",
+      "you all praise",
+      "you all send",
+      "you all will see"
      ]
     }
    ]
@@ -242,6 +362,12 @@
       "bellum",
       "pugnō",
       "dux"
+     ],
+     "means": [
+      "soldier",
+      "war",
+      "I fight",
+      "leader"
      ]
     },
     {
@@ -252,6 +378,12 @@
       "lūna",
       "aqua",
       "scrībō"
+     ],
+     "means": [
+      "city",
+      "moon",
+      "water",
+      "I write"
      ]
     },
     {
@@ -262,6 +394,12 @@
       "amīcōrum",
       "rēgum",
       "corporum"
+     ],
+     "means": [
+      "of the women",
+      "of the friends",
+      "of the kings",
+      "of the bodies"
      ]
     },
     {
@@ -272,6 +410,12 @@
       "fer",
       "audī",
       "mitte"
+     ],
+     "means": [
+      "say!",
+      "carry!",
+      "listen!",
+      "send!"
      ]
     }
    ]
@@ -288,6 +432,12 @@
       "saepe",
       "semper",
       "mox"
+     ],
+     "means": [
+      "now",
+      "often",
+      "always",
+      "soon"
      ]
     },
     {
@@ -298,6 +448,12 @@
       "prōvincia",
       "oppidum",
       "urbs"
+     ],
+     "means": [
+      "island",
+      "province",
+      "town",
+      "city"
      ]
     },
     {
@@ -308,6 +464,12 @@
       "dōna",
       "verba",
       "nōmina"
+     ],
+     "means": [
+      "wars",
+      "gifts",
+      "words",
+      "names"
      ]
     },
     {
@@ -318,6 +480,12 @@
       "servō",
       "mīlite",
       "corpore"
+     ],
+     "means": [
+      "by/with the woman",
+      "by/with the slave",
+      "by/with the soldier",
+      "by/with the body"
      ]
     }
    ]
@@ -334,6 +502,12 @@
       "tribūnus",
       "patrōnus",
       "prīnceps"
+     ],
+     "means": [
+      "patrician, noble",
+      "tribune",
+      "patron",
+      "leader, first citizen"
      ]
     },
     {
@@ -344,6 +518,12 @@
       "dominīs",
       "rēgibus",
       "corporibus"
+     ],
+     "means": [
+      "to/for the girls",
+      "to/for the masters",
+      "to/for the kings",
+      "to/for the bodies"
      ]
     },
     {
@@ -354,6 +534,12 @@
       "inveniō",
       "sciō",
       "sentiō"
+     ],
+     "means": [
+      "I hear",
+      "I find",
+      "I know",
+      "I feel"
      ]
     },
     {
@@ -364,6 +550,12 @@
       "faciō",
       "iaciō",
       "fugiō"
+     ],
+     "means": [
+      "I take",
+      "I make, do",
+      "I throw",
+      "I flee"
      ]
     }
    ]
@@ -380,6 +572,12 @@
       "mare",
       "flūmen",
       "silva"
+     ],
+     "means": [
+      "land",
+      "sea",
+      "river",
+      "forest"
      ]
     },
     {
@@ -390,6 +588,12 @@
       "sed",
       "aut",
       "quod"
+     ],
+     "means": [
+      "and",
+      "but",
+      "or",
+      "because"
      ]
     },
     {
@@ -400,6 +604,12 @@
       "poterās",
       "mittis",
       "audiēbās"
+     ],
+     "means": [
+      "you are",
+      "you were able",
+      "you send",
+      "you were hearing"
      ]
     },
     {
@@ -410,6 +620,12 @@
       "corporis",
       "puellae",
       "dominī"
+     ],
+     "means": [
+      "of the king",
+      "of the body",
+      "of the girl",
+      "of the master"
      ]
     }
    ]
@@ -426,6 +642,12 @@
       "rēgīna",
       "dux",
       "dominus"
+     ],
+     "means": [
+      "king",
+      "queen",
+      "leader",
+      "master"
      ]
     },
     {
@@ -436,6 +658,12 @@
       "servum",
       "mīlitem",
       "urbem"
+     ],
+     "means": [
+      "girl",
+      "slave",
+      "soldier",
+      "city"
      ]
     },
     {
@@ -446,6 +674,12 @@
       "erat",
       "erimus",
       "estis"
+     ],
+     "means": [
+      "I am",
+      "he/she/it was",
+      "we will be",
+      "you all are"
      ]
     },
     {
@@ -456,6 +690,12 @@
       "regō",
       "mittō",
       "scrībō"
+     ],
+     "means": [
+      "I lead",
+      "I rule",
+      "I send",
+      "I write"
      ]
     }
    ]
@@ -472,6 +712,12 @@
       "māter",
       "fīlia",
       "līberī"
+     ],
+     "means": [
+      "father",
+      "mother",
+      "daughter",
+      "children"
      ]
     },
     {
@@ -482,6 +728,12 @@
       "caput",
       "nōmen",
       "populus"
+     ],
+     "means": [
+      "eye",
+      "head",
+      "name",
+      "people"
      ]
     },
     {
@@ -492,6 +744,12 @@
       "habēbant",
       "erās",
       "audiēbāmus"
+     ],
+     "means": [
+      "he/she was carrying",
+      "they had, were having",
+      "you were",
+      "we were hearing"
      ]
     },
     {
@@ -502,6 +760,12 @@
       "vidēbis",
       "erunt",
       "poterimus"
+     ],
+     "means": [
+      "he/she will love",
+      "you will see",
+      "they will be",
+      "we will be able"
      ]
     }
    ]
@@ -518,6 +782,12 @@
       "nārrō",
       "vocō",
       "nūntiō"
+     ],
+     "means": [
+      "I say",
+      "I tell",
+      "I call",
+      "I announce"
      ]
     },
     {
@@ -528,6 +798,12 @@
       "super",
       "contrā",
       "ante"
+     ],
+     "means": [
+      "between, among",
+      "over, above",
+      "against",
+      "before"
      ]
     },
     {
@@ -538,6 +814,12 @@
       "ager",
       "pater",
       "frāter"
+     ],
+     "means": [
+      "boy",
+      "field",
+      "father",
+      "brother"
      ]
     },
     {
@@ -548,6 +830,12 @@
       "miser",
       "noster",
       "vester"
+     ],
+     "means": [
+      "beautiful",
+      "wretched, sad",
+      "our",
+      "your (you all’s)"
      ]
     }
    ]
@@ -564,6 +852,12 @@
       "iuvenis",
       "vir",
       "senex"
+     ],
+     "means": [
+      "boy",
+      "young man",
+      "man",
+      "old man"
      ]
     },
     {
@@ -574,6 +868,12 @@
       "potes",
       "potest",
       "possunt"
+     ],
+     "means": [
+      "I can, am able",
+      "you can",
+      "he/she/it can",
+      "they can"
      ]
     },
     {
@@ -584,6 +884,12 @@
       "habeō",
       "teneō",
       "maneō"
+     ],
+     "means": [
+      "I see",
+      "I have",
+      "I hold",
+      "I remain"
      ]
     },
     {
@@ -594,6 +900,12 @@
       "oppidō",
       "urbī",
       "nōminī"
+     ],
+     "means": [
+      "to/for the land",
+      "to/for the town",
+      "to/for the city",
+      "to/for the name"
      ]
     }
    ]
@@ -610,6 +922,12 @@
       "agricola",
       "poēta",
       "mīles"
+     ],
+     "means": [
+      "sailor",
+      "farmer",
+      "poet",
+      "soldier"
      ]
     },
     {
@@ -620,6 +938,12 @@
       "habēre",
       "dūcere",
       "audīre"
+     ],
+     "means": [
+      "to love",
+      "to have",
+      "to lead",
+      "to hear"
      ]
     },
     {
@@ -630,6 +954,12 @@
       "vidē",
       "scrībe",
       "venī"
+     ],
+     "means": [
+      "praise!",
+      "see!",
+      "write!",
+      "come!"
      ]
     },
     {
@@ -640,6 +970,12 @@
       "vīta",
       "fāma",
       "pecūnia"
+     ],
+     "means": [
+      "gate",
+      "life",
+      "fame, rumor",
+      "money"
      ]
     }
    ]
@@ -656,6 +992,12 @@
       "imperium",
       "populus",
       "tribūnus"
+     ],
+     "means": [
+      "law",
+      "power, command",
+      "people",
+      "tribune"
      ]
     },
     {
@@ -666,6 +1008,12 @@
       "altus",
       "novus",
       "multus"
+     ],
+     "means": [
+      "long",
+      "high, deep",
+      "new",
+      "much, many"
      ]
     },
     {
@@ -676,6 +1024,12 @@
       "mūtat",
       "manēbit",
       "audiēbat"
+     ],
+     "means": [
+      "he/she/it conquers",
+      "he/she/it changes",
+      "he/she/it will remain",
+      "he/she was hearing"
      ]
     },
     {
@@ -686,6 +1040,12 @@
       "corpus",
       "nōmen",
       "flūmen"
+     ],
+     "means": [
+      "time",
+      "body",
+      "name",
+      "river"
      ]
     }
    ]
@@ -702,6 +1062,12 @@
       "fābula",
       "poēta",
       "canō"
+     ],
+     "means": [
+      "song",
+      "story",
+      "poet",
+      "I sing"
      ]
     },
     {
@@ -712,6 +1078,12 @@
       "habēbō",
       "erō",
       "poterō"
+     ],
+     "means": [
+      "I will love",
+      "I will have",
+      "I will be",
+      "I will be able"
      ]
     },
     {
@@ -722,6 +1094,12 @@
       "stēllae",
       "mīlitēs",
       "oppida"
+     ],
+     "means": [
+      "men",
+      "stars",
+      "soldiers",
+      "towns"
      ]
     },
     {
@@ -731,6 +1109,12 @@
       "cīvis",
       "pars",
       "turris",
+      "animal"
+     ],
+     "means": [
+      "citizen",
+      "part",
+      "tower",
       "animal"
      ]
     }

@@ -38,6 +38,8 @@ main{max-width:560px;margin:0 auto;padding:14px 12px 24px;display:flex;flex-dire
 .grp b{display:block;font:700 17px/1.2 Cinzel,serif}
 .grp em{display:block;font-style:normal;font-weight:600;font-size:15px}
 .grp span{display:block;font-size:15px;margin-top:2px}
+.grp ul{list-style:none;margin:6px auto 0;padding:0;max-width:460px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 14px;font-size:15px;line-height:1.3;text-align:left}
+.grp li strong{font-weight:700}
 @keyframes pop{0%{transform:scale(.9);opacity:.3}100%{transform:none;opacity:1}}
 #grid.shake .t.s{animation:shake .4s}
 @keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
@@ -85,10 +87,14 @@ function load(n){
   $("msg").textContent="";$("play").hidden=false;$("after").hidden=true;$("lives").hidden=false;
   render();
 }
+// The words of a found group with what each one means (never shown before the group is found).
+const wordList=X=>X.means&&X.means.length===4
+  ?'<ul>'+X.words.map((w,i)=>'<li><strong lang="la">'+w+'</strong> = '+X.means[i]+'</li>').join("")+'</ul>'
+  :'<span>'+X.words.join(", ")+'</span>';
 function render(){
   const first=Math.max(0,PUZ.length-7);
   $("picker").innerHTML=PUZ.slice(first).map((q,k)=>{const i=first+k;return '<button data-p="'+i+'" class="'+(i===p?"on ":"")+(won.includes(q.date)?"won":"")+'">'+nice(q.date).slice(0,3)+" "+q.date.slice(8).replace(/^0/,"")+'</button>'}).join("");
-  const bars=solved.map(g=>{const X=G()[g];return '<div class="grp" style="background:'+COLORS[g]+'"><b>'+X.la+'</b><em>'+X.en+'</em><span>'+X.words.join(", ")+'</span></div>'}).join("");
+  const bars=solved.map(g=>{const X=G()[g];return '<div class="grp" style="background:'+COLORS[g]+'"><b>'+X.la+'</b><em>'+X.en+'</em>'+wordList(X)+'</div>'}).join("");
   $("grid").innerHTML=bars+tiles.map(w=>'<button class="t'+(sel.includes(w)?" s":"")+'" data-w="'+w+'">'+w+'</button>').join("");
   $("dots").innerHTML=[0,1,2,3].map(i=>'<i class="'+(i<lives?"":"gone")+'"></i>').join("");
   $("submit").disabled=sel.length!==4||done;
