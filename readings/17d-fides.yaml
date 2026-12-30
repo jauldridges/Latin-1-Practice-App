@@ -1,0 +1,160 @@
+# A Reader passage. See readings.py for the format and README "Reader".
+#
+# Source: Latin1_CatchUp_Packet (January 2027), Day 4, "The Story".
+#   new:    the packet's NEW WORDS for this story, with the packet's meaning;
+#           the note after the dot names the form in this sentence.
+#   words:  every other word, so a student can tap anything. These glosses
+#           were added for the app; the packet doesn't have them.
+#   core:   the packet's ★ Core sentences: 1, 2, 4, 5.
+#   en:     a model translation of each sentence, written for the app (the
+#           packet has none): for the teacher to check.
+#
+# Questions: p1 is the packet's Stretch question, in its words; its model
+# answer was written for the app. q1, q2 ... are the app's own quick checks.
+
+slug: fides
+title: "Fidēs"
+source: "Latin I — Catch-up packet, Day 4 (Monday January 11)"
+week: 2027-01-11            # Monday of the week it is taught: a quiz on that week lists it
+paragraphs: [[1, 2, 3], [4, 5], [6, 7]]
+
+sentences:
+  - n: 1
+    core: true
+    text: "Sextus et rēgīna ad rēgem veniunt."
+    en: "Sextus and the queen come to the king."
+    words:
+      Sextus: "Sextus, a sailor · Subject, nominative"
+      et: "and"
+      rēgīna: "queen · Subject, nominative"
+      ad: "to, toward (+ acc.)"
+      rēgem: "king · accusative, after ad"
+      veniunt: "come — from veniō"
+
+  - n: 2
+    core: true
+    text: "Rēx mīlitēs et ducēs habet, sed cōnsilium nōn habet."
+    en: "The king has soldiers and generals, but he does not have a plan."
+    words:
+      Rēx: "king · Subject, nominative"
+      mīlitēs: "soldiers · Direct Object, accusative plural"
+      et: "and"
+      ducēs: "generals, leaders · Direct Object, accusative plural"
+      habet: "has — from habeō"
+      sed: "but"
+      cōnsilium: "plan · Direct Object, accusative"
+      nōn: "not"
+
+  - n: 3
+    text: "Rēgīna rēgī epistulam poētae dat."
+    en: "The queen gives the poet’s letter to the king."
+    new:
+      poētae: "poet · genitive: of the poet"
+      dat: "give · from dō, dare (present)"
+    words:
+      Rēgīna: "queen · Subject, nominative"
+      rēgī: "to the king · dative"
+      epistulam: "letter · Direct Object, accusative"
+
+  - n: 4
+    core: true
+    text: "Rēx epistulam legit et clāmat: “Mīlitēs, servāte urbem! Iuvāte hominēs urbis!”"
+    en: "The king reads the letter and shouts: “Soldiers, save the city! Help the people of the city!”"
+    words:
+      Rēx: "king · Subject, nominative"
+      epistulam: "letter · Direct Object, accusative"
+      legit: "reads — from legō"
+      et: "and"
+      clāmat: "shouts — from clāmō"
+      Mīlitēs: "soldiers · Vocative: he is speaking to them"
+      servāte: "save!, keep safe! · command to more than one, from servō"
+      urbem: "city · Direct Object, accusative"
+      Iuvāte: "help! · command to more than one, from iuvō"
+      hominēs: "people · Direct Object, accusative plural"
+      urbis: "of the city · genitive"
+
+  - n: 5
+    core: true
+    text: "Ducēs rēgis urbem cum mīlitibus dēfendunt, et urbs tūta est."
+    en: "The king’s generals defend the city with the soldiers, and the city is safe."
+    words:
+      Ducēs: "generals, leaders · Subject, nominative plural"
+      rēgis: "of the king · genitive"
+      urbem: "city · Direct Object, accusative"
+      cum: "with (+ abl.)"
+      mīlitibus: "soldiers · ablative plural, after cum"
+      dēfendunt: "defend — from dēfendō"
+      et: "and"
+      urbs: "city · Subject, nominative"
+      tūta: "safe — it describes urbs"
+      est: "is — from sum"
+
+  - n: 6
+    text: "Rēx Sextum laudat: “Tū epistulam per ventōs portābās. Fīdus es!”"
+    en: "The king praises Sextus: “You were carrying the letter through the winds. You are loyal!”"
+    new:
+      laudat: "praise · from laudō, laudāre (present)"
+      Tū: "you · Subject, nominative"
+      per: "through · (+ acc.)"
+      ventōs: "wind · accusative plural, after per"
+      portābās: "carry · from portō, portāre (imperfect)"
+      Fīdus: "loyal · nominative: it describes Sextus"
+    words:
+      Rēx: "king · Subject, nominative"
+      Sextum: "Sextus · Direct Object, accusative"
+      epistulam: "letter · Direct Object, accusative"
+      es: "you are — from sum"
+
+  - n: 7
+    text: "Fābula docet: fidēs urbem servat."
+    en: "The story teaches: keeping your word saves the city."
+    new:
+      Fābula: "story · Subject, nominative"
+      docet: "teach · from doceō, docēre (present)"
+      fidēs: "loyalty, keeping your word · Subject, nominative"
+    words:
+      urbem: "city · Direct Object, accusative"
+      servat: "saves, keeps safe — from servō"
+
+questions:
+  - id: q1
+    ask: "Sentence 2: What does the king not have?"
+    look: [2]
+    hint: {2: "cōnsilium nōn habet"}
+    options:
+      a: "A plan"
+      b: "Soldiers"
+      c: "Generals"
+      d: "A city"
+    answer: a
+
+  - id: q2
+    ask: "Sentence 3: What does the queen give the king?"
+    look: [3]
+    hint: {3: "epistulam poētae"}
+    options:
+      a: "The poet’s letter"
+      b: "Money for the soldiers"
+      c: "A ship"
+      d: "A gift from her sons"
+    answer: a
+
+  - id: q3
+    ask: "Sentence 5: Who defends the city?"
+    look: [5]
+    hint: {5: "Ducēs rēgis urbem cum mīlitibus dēfendunt"}
+    options:
+      a: "The king’s generals, with the soldiers"
+      b: "The king, alone"
+      c: "Sextus, with the sailors"
+      d: "The queen’s sons, with the poets"
+    answer: a
+
+  - id: p1
+    ask: "What did Sextus do that showed fidēs? When has keeping your word mattered to you?"
+    look: [6, 7]
+    hint: {6: "Tū epistulam per ventōs portābās"}
+    model: >-
+      He carried the letter through the great winds and kept it safe, as he
+      promised. The second part is about you: name a promise you kept and why
+      it mattered.

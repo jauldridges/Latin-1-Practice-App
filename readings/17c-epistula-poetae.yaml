@@ -1,0 +1,145 @@
+# A Reader passage. See readings.py for the format and README "Reader".
+#
+# Source: Latin1_CatchUp_Packet (January 2027), Day 3, "The Story".
+#   new:    the packet's NEW WORDS for this story, with the packet's meaning;
+#           the note after the dot names the form in this sentence.
+#   words:  every other word, so a student can tap anything. These glosses
+#           were added for the app; the packet doesn't have them.
+#   core:   the packet's ★ Core sentences: 1, 3, 4, 6.
+#   en:     a model translation of each sentence, written for the app (the
+#           packet has none): for the teacher to check.
+#
+# Questions: p1 is the packet's Stretch question, in its words; its model
+# answer was written for the app. q1, q2 ... are the app's own quick checks.
+
+slug: epistula-poetae
+title: "Epistula Poētae"
+source: "Latin I — Catch-up packet, Day 3 (Friday January 8)"
+week: 2027-01-04            # Monday of the week it is taught: a quiz on that week lists it
+paragraphs: [[1, 2, 3], [4, 5, 6]]
+
+sentences:
+  - n: 1
+    core: true
+    text: "Rēgīna venit, et Sextus rēgīnae epistulam dat."
+    en: "The queen comes, and Sextus gives the letter to the queen."
+    words:
+      Rēgīna: "queen · Subject, nominative"
+      venit: "comes — from veniō"
+      et: "and"
+      Sextus: "Sextus, a sailor · Subject, nominative"
+      rēgīnae: "to the queen · dative"
+      epistulam: "letter · Direct Object, accusative"
+      dat: "gives — from dō"
+
+  - n: 2
+    text: "Rēgīna epistulam legit et fīliīs nārrat:"
+    en: "The queen reads the letter and tells her sons:"
+    new:
+      legit: "read · from legō, legere (present)"
+      nārrat: "tell · from nārrō, nārrāre (present)"
+    words:
+      Rēgīna: "queen · Subject, nominative"
+      epistulam: "letter · Direct Object, accusative"
+      et: "and"
+      fīliīs: "to (her) sons · dative plural"
+
+  - n: 3
+    core: true
+    text: "“Virgilius nōbīs scrībit: ‘Bellum venit! Parāte urbem, Rōmānī!’”"
+    en: "“Virgilius writes to us: ‘War is coming! Prepare the city, Romans!’”"
+    words:
+      Virgilius: "Virgilius (a poet) · Subject, nominative"
+      nōbīs: "to us · dative"
+      scrībit: "writes — from scrībō"
+      Bellum: "war · Subject, nominative"
+      venit: "comes, is coming — from veniō"
+      Parāte: "prepare! · command to more than one, from parō"
+      urbem: "city · Direct Object, accusative"
+      Rōmānī: "Romans · Vocative: he is speaking to them"
+
+  - n: 4
+    core: true
+    text: "Fīliī timent. Rēgīna fīliīs clāmat: “Nōlīte timēre, fīliī! Iuvāte mīlitēs!”"
+    en: "The sons are afraid. The queen shouts to her sons: “Don’t be afraid, sons! Help the soldiers!”"
+    words:
+      Fīliī: "sons · nominative plural (Subject); vocative when the queen speaks to them"
+      timent: "fear, are afraid — from timeō"
+      Rēgīna: "queen · Subject, nominative"
+      fīliīs: "to (her) sons · dative plural"
+      clāmat: "shouts — from clāmō"
+      Nōlīte: "don’t! · command to more than one (+ infinitive)"
+      timēre: "to fear, to be afraid · infinitive, from timeō"
+      Iuvāte: "help! · command to more than one, from iuvō"
+      mīlitēs: "soldiers · Direct Object, accusative plural"
+
+  - n: 5
+    text: "Tum rēgīna Sextō dīcit: “Venī mēcum, nauta. Tū mihi auxilium dabis.”"
+    en: "Then the queen says to Sextus: “Come with me, sailor. You will give me help.”"
+    new:
+      Tum: "then"
+      dīcit: "say · from dīcō, dīcere (present)"
+      mēcum: "with me"
+      nauta: "sailor · Vocative: she is speaking to him"
+      Tū: "you · Subject, nominative"
+      mihi: "to me · dative"
+      auxilium: "help · Direct Object, accusative"
+    words:
+      rēgīna: "queen · Subject, nominative"
+      Sextō: "to Sextus · dative"
+      Venī: "come! · command to one person, from veniō"
+      dabis: "you will give — from dō (future)"
+
+  - n: 6
+    core: true
+    text: "Sextus rēgīnae pāret, quod rēgīnae crēdit."
+    en: "Sextus obeys the queen, because he trusts the queen."
+    words:
+      Sextus: "Sextus, a sailor · Subject, nominative"
+      rēgīnae: "queen · dative, with pāret and crēdit"
+      pāret: "obeys (+ dative) — from pāreō"
+      quod: "because"
+      crēdit: "trusts (+ dative) — from crēdō"
+
+questions:
+  - id: q1
+    ask: "Sentence 1: Who receives the letter?"
+    look: [1]
+    hint: {1: "rēgīnae epistulam dat"}
+    options:
+      a: "The queen"
+      b: "Sextus"
+      c: "The queen’s sons"
+      d: "The poet"
+    answer: a
+
+  - id: q2
+    ask: "Sentence 3: What does the poet’s letter tell the Romans to do?"
+    look: [3]
+    hint: {3: "Parāte urbem, Rōmānī"}
+    options:
+      a: "Prepare the city, because war is coming"
+      b: "Leave the city, because war is coming"
+      c: "Write to the poet"
+      d: "Give money to the soldiers"
+    answer: a
+
+  - id: q3
+    ask: "Sentence 4: What two commands does the queen give her sons?"
+    look: [4]
+    hint: {4: "Nōlīte timēre, fīliī! Iuvāte mīlitēs"}
+    options:
+      a: "Don’t be afraid, and help the soldiers"
+      b: "Don’t help the soldiers, and be afraid"
+      c: "Read the letter, and prepare the city"
+      d: "Come with me, and give me help"
+    answer: a
+
+  - id: p1
+    ask: "Why does Sextus obey the queen? Is trusting someone a good reason to obey them?"
+    look: [6]
+    hint: {6: "quod rēgīnae crēdit"}
+    model: >-
+      He obeys because he trusts her. The second part is your opinion. Strong
+      answers give a reason: for example, trust is a good reason when the
+      person has earned it, but you should still think about what they ask.

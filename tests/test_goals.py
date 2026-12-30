@@ -415,9 +415,13 @@ class TestTheWeekOfNovember16(_App):
         self.assertNotIn("Fābula dē Caesare", page)               # a different week
 
     def test_every_story_knows_its_week(self):
+        import datetime
         import readings
         for slug, r in readings.load_all().items():
-            self.assertRegex(str(r.get("week")), r"^2026-\d\d-\d\d$", slug)
+            self.assertRegex(str(r.get("week")), r"^202[67]-\d\d-\d\d$", slug)
+            week = datetime.datetime.strptime(str(r["week"]), "%Y-%m-%d").date()
+            self.assertEqual(week.weekday(), 0, slug)             # a Monday
+            self.assertTrue(datetime.date(2026, 8, 17) <= week <= datetime.date(2027, 6, 30), slug)
 
 
 class TestTheEntryOnTheAnswerScreen(_App):

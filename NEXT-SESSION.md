@@ -118,6 +118,9 @@ Week 16 (week of Dec 7) is in too: the Day 1 story (`readings/16a-marcellus.yaml
 Monday's lesson on the past and future of *sum*
 (`modules/2026-12-07-sum-past-future.yaml`), and eight questions for MS-097 and
 MS-100 (`latin1-items-unit03-sum.yaml`). Its packet has no new word list.
+The January catch-up packet's four Sextus stories are in the Reader
+(`readings/17a-…` to `17d-…`, taught January 6 to 11); its four lessons are not
+in yet -- I bring those files separately.
 
 **DI mode** (`di.py`, `di_run.py`, `di/first-declension.yaml`, the **Steps**
 tab) teaches the first declension in 13 lessons from my plan "DI Mode: First
