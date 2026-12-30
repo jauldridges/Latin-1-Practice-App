@@ -109,6 +109,20 @@ class TestThePassages(unittest.TestCase):
         self.assertEqual([q["id"] for q in packet], ["p1", "p2", "p4", "p5", "p10"])
         self.assertTrue(all(readings.is_open(q) for q in packet))
 
+    def test_the_catch_up_stories_and_their_core_sentences(self):
+        slugs = ("sextus-in-aqua", "domus-reginae", "epistula-poetae", "fides")
+        core = {slug: [x["n"] for x in ALL[slug]["sentences"] if x.get("core")] for slug in slugs}
+        self.assertEqual(core, {"sextus-in-aqua": [1, 2, 5, 6], "domus-reginae": [1, 2, 4, 5],
+                                "epistula-poetae": [1, 3, 4, 6], "fides": [1, 2, 4, 5]})
+        self.assertEqual([len(ALL[s]["sentences"]) for s in slugs], [6, 6, 6, 7])
+        for slug in slugs:
+            self.assertEqual(readings.problems(ALL[slug]), [], slug)
+            self.assertTrue(all(x.get("en") for x in ALL[slug]["sentences"]), slug)
+            # the packet's one Stretch question is there, as a written answer
+            packet = [q for q in ALL[slug]["questions"] if q["id"].startswith("p")]
+            self.assertEqual([q["id"] for q in packet], ["p1"], slug)
+            self.assertTrue(readings.is_open(packet[0]), slug)
+
     def test_the_week_9_stories_list_in_teaching_order(self):
         self.assertEqual(list(ALL), ["cincinnatus", "dei-primi", "liberi-iovis",
                                      "ceres-proserpina", "cornelia", "cornelia-filii",
@@ -116,7 +130,9 @@ class TestThePassages(unittest.TestCase):
                                      "marius", "sulla", "pompeius", "cicero",
                                      "caesar", "idus-martiae", "octavius",
                                      "antonius-octavius", "antonius-cleopatra", "actium",
-                                     "alexandria", "augustus", "marcellus"])
+                                     "alexandria", "augustus", "marcellus",
+                                     "sextus-in-aqua", "domus-reginae",
+                                     "epistula-poetae", "fides"])
         self.assertEqual([len(ALL[s]["sentences"]) for s in list(ALL)[1:4]], [20, 18, 18])
         # the packet's underlined words are underlined on screen
         p = [x for x in ALL["ceres-proserpina"]["by_n"][13]["pieces"] if x["kind"] == "word"]

@@ -1,0 +1,149 @@
+# A Reader passage. See readings.py for the format and README "Reader".
+#
+# Source: Latin1_CatchUp_Packet (January 2027), Day 2, "The Story".
+#   new:    the packet's NEW WORDS for this story, with the packet's meaning;
+#           the note after the dot names the form in this sentence.
+#   words:  every other word, so a student can tap anything. These glosses
+#           were added for the app; the packet doesn't have them.
+#   core:   the packet's ★ Core sentences: 1, 2, 4, 5.
+#   en:     a model translation of each sentence, written for the app (the
+#           packet has none): for the teacher to check.
+#
+# Questions: p1 is the packet's Stretch question, in its words; its model
+# answer was written for the app. q1, q2 ... are the app's own quick checks.
+#
+# Sentence 6: veniet is a 4th conjugation future, which class has only been
+# shown, and the packet doesn't gloss it. The text is unchanged; the gloss
+# gives the whole meaning.
+
+slug: domus-reginae
+title: "Domus Rēgīnae"
+source: "Latin I — Catch-up packet, Day 2 (Thursday January 7)"
+week: 2027-01-04            # Monday of the week it is taught: a quiz on that week lists it
+paragraphs: [[1, 2, 3], [4, 5, 6]]
+
+sentences:
+  - n: 1
+    core: true
+    text: "Sextus nauta ad domum Iūliae rēgīnae venit."
+    en: "Sextus the sailor comes to the house of Queen Julia."
+    words:
+      Sextus: "Sextus, a sailor · Subject, nominative"
+      nauta: "sailor · nominative: it tells who Sextus is"
+      ad: "to, toward (+ acc.)"
+      domum: "house · accusative, after ad"
+      Iūliae: "of Julia · genitive"
+      rēgīnae: "of the queen · genitive: it tells who Julia is"
+      venit: "comes — from veniō"
+
+  - n: 2
+    core: true
+    text: "In domō sunt fīliī rēgīnae et amīcī poētārum."
+    en: "In the house are the queen’s sons and the poets’ friends."
+    words:
+      In: "in, on (+ abl.)"
+      domō: "house · ablative, after in"
+      sunt: "are, there are — from sum"
+      fīliī: "sons · Subject, nominative plural"
+      rēgīnae: "of the queen · genitive"
+      et: "and"
+      amīcī: "friends · Subject, nominative plural"
+      poētārum: "of the poets · genitive plural"
+
+  - n: 3
+    text: "Fīlia rēgīnae Sextum videt et rogat: “Quid portās?”"
+    en: "The queen’s daughter sees Sextus and asks: “What are you carrying?”"
+    new:
+      Fīlia: "daughter · Subject, nominative"
+      videt: "see · from videō, vidēre (present)"
+      rogat: "ask · from rogō, rogāre (present)"
+      Quid: "what · Direct Object"
+      portās: "carry · from portō, portāre (present)"
+    words:
+      rēgīnae: "of the queen · genitive"
+      Sextum: "Sextus · Direct Object, accusative"
+      et: "and"
+
+  - n: 4
+    core: true
+    text: "Sextus respondet: “Epistula est dōnum Virgiliī.”"
+    en: "Sextus answers: “The letter is a gift of Virgilius.”"
+    words:
+      Sextus: "Sextus, a sailor · Subject, nominative"
+      respondet: "answers — from respondeō"
+      Epistula: "letter · Subject, nominative"
+      est: "is — from sum"
+      dōnum: "gift · nominative"
+      Virgiliī: "of Virgilius (a poet) · genitive"
+
+  - n: 5
+    core: true
+    text: "Fīliī rēgīnae rīdent: “Nauta nihil pecūniae habet, sed epistulam poētae habet!”"
+    en: "The queen’s sons laugh: “The sailor has no money, but he has a poet’s letter!”"
+    words:
+      Fīliī: "sons · Subject, nominative plural"
+      rēgīnae: "of the queen · genitive"
+      rīdent: "laugh — from rīdeō"
+      Nauta: "sailor · Subject, nominative"
+      nihil: "nothing · Direct Object"
+      pecūniae: "of money · genitive: nihil pecūniae = nothing of money, no money"
+      habet: "has — from habeō"
+      sed: "but"
+      epistulam: "letter · Direct Object, accusative"
+      poētae: "of the poet · genitive"
+
+  - n: 6
+    text: "Sextus exspectat; rēgīna mox veniet."
+    en: "Sextus waits; the queen will come soon."
+    new:
+      exspectat: "wait · from exspectō, exspectāre (present)"
+      mox: "soon"
+    words:
+      Sextus: "Sextus, a sailor · Subject, nominative"
+      rēgīna: "queen · Subject, nominative"
+      veniet: "will come — from veniō (future)"
+
+questions:
+  - id: q1
+    ask: "Sentence 1: Whose house does Sextus come to?"
+    look: [1]
+    hint: {1: "domum Iūliae rēgīnae"}
+    options:
+      a: "Queen Julia’s"
+      b: "The poet’s"
+      c: "The queen’s daughter’s"
+      d: "His own"
+    answer: a
+
+  - id: q2
+    ask: "Sentence 2: Who is in the house?"
+    look: [2]
+    hint: {2: "fīliī rēgīnae et amīcī poētārum"}
+    options:
+      a: "The queen’s sons and the poets’ friends"
+      b: "The queen’s friends and the poets’ sons"
+      c: "The queen and the poet"
+      d: "The sailors and their sons"
+    answer: a
+
+  - id: q3
+    ask: "Sentence 4: What does Sextus say the letter is?"
+    look: [4]
+    hint: {4: "Epistula est dōnum Virgiliī"}
+    options:
+      a: "A gift from Virgilius"
+      b: "A gift for Virgilius"
+      c: "A letter from the queen"
+      d: "Money for the queen’s sons"
+    answer: a
+
+  - id: p1
+    ask: >-
+      Why do the queen’s sons laugh at Sextus? Is the poet’s letter worth more
+      than money? Explain.
+    look: [4, 5]
+    hint: {5: "Nauta nihil pecūniae habet, sed epistulam poētae habet"}
+    model: >-
+      They laugh because Sextus has no money, only a letter. The second part is
+      your opinion. Strong answers give a reason: for example, a poet’s words
+      can matter to many people, or carry news that money can’t buy.

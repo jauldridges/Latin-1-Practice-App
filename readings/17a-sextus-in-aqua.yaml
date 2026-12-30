@@ -1,0 +1,141 @@
+# A Reader passage. See readings.py for the format and README "Reader".
+#
+# Source: Latin1_CatchUp_Packet (January 2027), Day 1, "The Story".
+#   new:    the packet's NEW WORDS for this story, with the packet's meaning;
+#           the note after the dot names the form in this sentence.
+#   words:  every other word, so a student can tap anything. These glosses
+#           were added for the app; the packet doesn't have them.
+#   core:   the packet's ★ Core sentences: 1, 2, 5, 6.
+#   en:     a model translation of each sentence, written for the app (the
+#           packet has none): for the teacher to check.
+#
+# Questions: p1 is the packet's Stretch question, in its words; its model
+# answer was written for the app. q1, q2 ... are the app's own quick checks.
+
+slug: sextus-in-aqua
+title: "Sextus in Aquā"
+source: "Latin I — Catch-up packet, Day 1 (Wednesday January 6)"
+week: 2027-01-04            # Monday of the week it is taught: a quiz on that week lists it
+paragraphs: [[1, 2, 3], [4, 5, 6]]
+
+sentences:
+  - n: 1
+    core: true
+    text: "Ōlim Sextus nauta in aquā labōrābat."
+    en: "Long ago Sextus the sailor was working on the water."
+    words:
+      Ōlim: "once, long ago"
+      Sextus: "Sextus, a sailor · Subject, nominative"
+      nauta: "sailor · nominative: it tells who Sextus is"
+      in: "in, on (+ abl.)"
+      aquā: "water · ablative, after in"
+      labōrābat: "was working, used to work — from labōrō (imperfect)"
+
+  - n: 2
+    core: true
+    text: "Sextus epistulam in nāve portābat."
+    en: "Sextus was carrying a letter on the ship."
+    words:
+      Sextus: "Sextus, a sailor · Subject, nominative"
+      epistulam: "letter · Direct Object, accusative"
+      in: "in, on (+ abl.)"
+      nāve: "ship · ablative, after in"
+      portābat: "was carrying, used to carry — from portō (imperfect)"
+
+  - n: 3
+    text: "Virgilius poēta in urbe exspectābat."
+    en: "Virgilius the poet was waiting in the city."
+    new:
+      Virgilius: "Virgilius (a poet) · Subject, nominative"
+      poēta: "poet · nominative: it tells who Virgilius is"
+      exspectābat: "wait · from exspectō, exspectāre (imperfect)"
+    words:
+      in: "in, on (+ abl.)"
+      urbe: "city · ablative, after in"
+
+  - n: 4
+    text: "Subitō ventī magnī veniunt, et nautae timent."
+    en: "Suddenly great winds come, and the sailors are afraid."
+    new:
+      Subitō: "suddenly"
+      ventī: "wind · Subject, nominative plural"
+      magnī: "big, great · it describes ventī"
+      veniunt: "come · from veniō, venīre (present)"
+    words:
+      et: "and"
+      nautae: "sailors · Subject, nominative plural"
+      timent: "fear, are afraid — from timeō"
+
+  - n: 5
+    core: true
+    text: "Sextus clāmat: “Epistulam servābō! Mox ad urbem nāvigābimus!”"
+    en: "Sextus shouts: “I will keep the letter safe! Soon we will sail to the city!”"
+    words:
+      Sextus: "Sextus, a sailor · Subject, nominative"
+      clāmat: "shouts — from clāmō"
+      Epistulam: "letter · Direct Object, accusative"
+      servābō: "I will keep safe, I will save — from servō (future)"
+      Mox: "soon"
+      ad: "to, toward (+ acc.)"
+      urbem: "city · accusative, after ad"
+      nāvigābimus: "we will sail — from nāvigō (future)"
+
+  - n: 6
+    core: true
+    text: "“Nautae nōn timēbunt,” inquit Sextus, “et deī nōs iuvābunt.”"
+    en: "“The sailors will not be afraid,” says Sextus, “and the gods will help us.”"
+    words:
+      Nautae: "sailors · Subject, nominative plural"
+      nōn: "not"
+      timēbunt: "will fear, will be afraid — from timeō (future)"
+      inquit: "says"
+      Sextus: "Sextus, a sailor · Subject, nominative"
+      et: "and"
+      deī: "gods · Subject, nominative plural"
+      nōs: "us · Direct Object, accusative"
+      iuvābunt: "will help — from iuvō (future)"
+
+questions:
+  - id: q1
+    ask: "Sentence 2: What was Sextus doing?"
+    look: [2]
+    hint: {2: "epistulam in nāve portābat"}
+    options:
+      a: "Carrying a letter on the ship"
+      b: "Writing a letter in the city"
+      c: "Building a ship"
+      d: "Waiting for a poet"
+    answer: a
+
+  - id: q2
+    ask: "Sentence 4: Why are the sailors afraid?"
+    look: [4]
+    hint: {4: "ventī magnī veniunt"}
+    options:
+      a: "Great winds come"
+      b: "The letter is lost"
+      c: "The gods are angry"
+      d: "The city is far away"
+    answer: a
+
+  - id: p1
+    ask: >-
+      The winds are great and the sailors are afraid. Why does Sextus say he
+      will keep the letter safe? What does that tell you about him?
+    look: [4, 5]
+    hint: {4: "nautae timent", 5: "Epistulam servābō"}
+    model: >-
+      Carrying the letter is his job, and the storm puts it in danger, so he
+      promises to protect it. It tells you he is brave and keeps his word:
+      he thinks of the letter while others are afraid.
+
+  - id: q3
+    ask: "Sentence 6: Who does Sextus say will help them?"
+    look: [6]
+    hint: {6: "deī nōs iuvābunt"}
+    options:
+      a: "The gods"
+      b: "The poet"
+      c: "The other sailors"
+      d: "The people of the city"
+    answer: a
