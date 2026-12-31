@@ -1119,6 +1119,76 @@
      ]
     }
    ]
+  },
+  {
+   "date": "2027-01-05",
+   "approved": false,
+   "groups": [
+    {
+     "la": "Nōmina fēminārum",
+     "en": "Words for women and girls",
+     "words": [
+      "puella",
+      "fēmina",
+      "rēgīna",
+      "domina"
+     ],
+     "means": [
+      "girl",
+      "woman",
+      "queen",
+      "mistress, lady"
+     ]
+    },
+    {
+     "la": "Praepositiōnēs cum accūsātīvō",
+     "en": "Prepositions with the accusative",
+     "words": [
+      "circum",
+      "ante",
+      "prope",
+      "trāns"
+     ],
+     "means": [
+      "around",
+      "before",
+      "near",
+      "across"
+     ]
+    },
+    {
+     "la": "Orīginēs verbōrum Anglicōrum",
+     "en": "Gave English words: verbal, donation, pacifist, legal",
+     "words": [
+      "verbum",
+      "dōnum",
+      "pāx",
+      "lēx"
+     ],
+     "means": [
+      "word",
+      "gift",
+      "peace",
+      "law"
+     ]
+    },
+    {
+     "la": "Modus imperātīvus, numerus plūrālis",
+     "en": "Commands to more than one person",
+     "words": [
+      "amāte",
+      "vidēte",
+      "dūcite",
+      "venīte"
+     ],
+     "means": [
+      "love! (you all)",
+      "see! (you all)",
+      "lead! (you all)",
+      "come! (you all)"
+     ]
+    }
+   ]
   }
  ]
 }
