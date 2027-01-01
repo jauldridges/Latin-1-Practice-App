@@ -1189,6 +1189,76 @@
      ]
     }
    ]
+  },
+  {
+   "date": "2027-01-06",
+   "approved": false,
+   "groups": [
+    {
+     "la": "Rēs rūstica",
+     "en": "Life on the farm",
+     "words": [
+      "agricola",
+      "ager",
+      "equus",
+      "colō"
+     ],
+     "means": [
+      "farmer",
+      "field",
+      "horse",
+      "I farm"
+     ]
+    },
+    {
+     "la": "Tempus imperfectum",
+     "en": "Imperfect tense (“was/were …”)",
+     "words": [
+      "erās",
+      "poterant",
+      "vidēbam",
+      "dūcēbat"
+     ],
+     "means": [
+      "you were",
+      "they were able",
+      "I was seeing",
+      "he/she was leading"
+     ]
+    },
+    {
+     "la": "Verba prīmae coniugātiōnis",
+     "en": "1st conjugation verbs",
+     "words": [
+      "spectō",
+      "superō",
+      "mōnstrō",
+      "iuvō"
+     ],
+     "means": [
+      "I look at",
+      "I overcome",
+      "I show",
+      "I help"
+     ]
+    },
+    {
+     "la": "Nōmina fēminīna tertiae dēclīnātiōnis",
+     "en": "3rd declension feminine nouns",
+     "words": [
+      "urbs",
+      "māter",
+      "vōx",
+      "aetās"
+     ],
+     "means": [
+      "city",
+      "mother",
+      "voice",
+      "age"
+     ]
+    }
+   ]
   }
  ]
 }
